@@ -1,0 +1,1876 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ببساطة | اختبار المعلمين الإلكتروني المحاكي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FBF8F1;
+  --paper-line:#E6E0CE;
+  --card:#FFFFFF;
+  --ink:#1D2B28;
+  --ink-soft:#5B6B65;
+  --accent:#1F6F5C;
+  --accent-soft:#E4F0EC;
+  --margin:#C1443A;
+  --gold:#C99A3B;
+  --good:#1F6F5C;
+  --bad:#C1443A;
+  --shadow: 0 10px 30px rgba(29,43,40,.08);
+  --radius: 18px;
+}
+[data-theme="dark"]{
+  --paper:#0E1613;
+  --paper-line:#20302A;
+  --card:#16211D;
+  --ink:#ECE7DA;
+  --ink-soft:#96A39C;
+  --accent:#3FBE9E;
+  --accent-soft:#173029;
+  --margin:#E06A5E;
+  --gold:#D9AE5C;
+  --good:#3FBE9E;
+  --bad:#E06A5E;
+  --shadow: 0 10px 30px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'Tajawal',sans-serif;
+  min-height:100vh;
+  transition:background .35s ease,color .35s ease;
+  background-image:
+    linear-gradient(var(--paper-line) 1px, transparent 1px);
+  background-size: 100% 42px;
+}
+h1,h2,h3,.display{font-family:'Cairo',sans-serif;}
+.wrap{max-width:1080px;margin:0 auto;padding:22px 18px 90px;}
+
+/* ===== Header ===== */
+header.topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:14px;margin-bottom:26px;flex-wrap:wrap;
+}
+.brand{display:flex;align-items:center;gap:14px;}
+.stamp{
+  width:88px;height:88px;border-radius:50%;
+  border:3px dashed var(--accent);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cairo',sans-serif;font-weight:900;font-size:18px;
+  color:var(--accent);flex:none;transform:rotate(-6deg);
+  background:var(--accent-soft);
+}
+.brand-text .name{font-family:'Cairo',sans-serif;font-weight:900;font-size:26px;line-height:1.1;}
+.brand-text .by{font-size:12.5px;color:var(--ink-soft);margin-top:3px;}
+.top-actions{display:flex;gap:10px;align-items:center;}
+.icon-btn{
+  width:44px;height:44px;border-radius:50%;border:1.5px solid var(--paper-line);
+  background:var(--card);display:flex;align-items:center;justify-content:center;
+  cursor:pointer;box-shadow:var(--shadow);transition:.2s;font-size:19px;
+}
+.icon-btn:hover{transform:translateY(-2px);}
+
+/* ===== Home grid ===== */
+.hero{
+  text-align:center;margin:10px 0 34px;
+}
+.hero-logo{
+  width:clamp(140px,22vw,220px);height:clamp(140px,22vw,220px);
+  border-radius:50%;margin:0 auto 22px;
+  border:4px dashed var(--accent);
+  background:var(--accent-soft);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cairo',sans-serif;font-weight:900;
+  font-size:clamp(26px,4vw,42px);color:var(--accent);
+  transform:rotate(-4deg);box-shadow:var(--shadow);
+}
+.hero .eyebrow{
+  display:inline-block;font-family:'Cairo',sans-serif;font-weight:700;font-size:13px;
+  color:var(--accent);background:var(--accent-soft);padding:6px 16px;border-radius:30px;
+  letter-spacing:.5px;margin-bottom:14px;
+}
+.hero h1{font-size:clamp(26px,4vw,38px);margin:0 0 10px;font-weight:900;}
+.hero p{color:var(--ink-soft);max-width:560px;margin:0 auto;font-size:15.5px;line-height:1.9;}
+
+.grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:18px;
+}
+.full-exam-banner{
+  background:linear-gradient(135deg,var(--ink),var(--accent));
+  color:#fff;border-radius:20px;padding:26px 28px;margin-bottom:28px;
+  display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;
+  border-inline-end:6px solid var(--gold);
+}
+.full-exam-banner .txt h2{margin:0 0 8px;font-size:22px;}
+.full-exam-banner .txt p{margin:0;font-size:14px;opacity:.9;line-height:1.9;max-width:520px;}
+.full-exam-banner .btn{width:auto;background:var(--gold);color:var(--ink);padding:14px 26px;flex:none;}
+.card{
+  position:relative;background:var(--card);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:24px 22px 22px;overflow:hidden;
+  border-inline-end:5px solid var(--margin);
+  transition:.25s;
+}
+.card:hover{transform:translateY(-4px);}
+.card .tag{
+  font-family:'Cairo',sans-serif;font-weight:800;font-size:12px;color:var(--gold);
+  letter-spacing:.5px;margin-bottom:8px;
+}
+.card h3{margin:0 0 8px;font-size:20px;font-weight:800;}
+.card .meta{color:var(--ink-soft);font-size:13.5px;margin-bottom:18px;display:flex;gap:14px;}
+.card .meta span{display:flex;align-items:center;gap:5px;}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  font-family:'Cairo',sans-serif;font-weight:800;font-size:15px;
+  padding:12px 20px;border-radius:12px;border:none;cursor:pointer;
+  background:var(--accent);color:#fff;transition:.2s;width:100%;
+}
+.btn:hover{filter:brightness(1.08);transform:translateY(-1px);}
+.btn.ghost{background:transparent;border:2px solid var(--accent);color:var(--accent);}
+.btn.small{width:auto;padding:10px 18px;font-size:13.5px;}
+
+/* ===== Quiz screen ===== */
+.quiz-head{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap;
+}
+.quiz-title{font-family:'Cairo',sans-serif;font-weight:900;font-size:20px;}
+.progress-wrap{flex:1;min-width:180px;}
+.progress-bar{height:8px;background:var(--paper-line);border-radius:20px;overflow:hidden;}
+.progress-fill{height:100%;background:var(--accent);border-radius:20px;transition:width .3s;}
+.progress-label{font-size:12.5px;color:var(--ink-soft);margin-top:6px;}
+
+.timer{
+  position:relative;width:64px;height:64px;flex:none;
+}
+.timer svg{transform:rotate(-90deg);width:64px;height:64px;}
+.timer circle{fill:none;stroke-width:6;}
+.timer .bg{stroke:var(--paper-line);}
+.timer .fg{stroke:var(--good);stroke-linecap:round;transition:stroke-dashoffset 1s linear, stroke .3s;}
+.timer .num{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-family:'Cairo',sans-serif;font-weight:800;font-size:17px;
+}
+
+.q-card{
+  background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:30px 26px;border-inline-end:6px solid var(--margin);position:relative;margin-bottom:20px;
+}
+.q-num{
+  font-family:'Cairo',sans-serif;font-weight:900;color:var(--gold);font-size:13px;margin-bottom:10px;
+  letter-spacing:.5px;
+}
+.q-text{font-size:19px;font-weight:700;line-height:1.85;margin-bottom:24px;}
+.options{display:grid;gap:12px;}
+.opt{
+  display:flex;align-items:center;gap:12px;text-align:right;
+  padding:14px 16px;border-radius:12px;border:1.6px solid var(--paper-line);
+  background:var(--paper);cursor:pointer;font-size:15.5px;font-weight:500;transition:.15s;
+}
+.opt:hover{border-color:var(--accent);}
+.opt .bullet{
+  width:26px;height:26px;border-radius:50%;border:1.6px solid var(--ink-soft);
+  display:flex;align-items:center;justify-content:center;flex:none;font-size:12.5px;
+  font-family:'Cairo',sans-serif;font-weight:800;color:var(--ink-soft);
+}
+.opt.correct{background:var(--accent-soft);border-color:var(--good);}
+.opt.correct .bullet{background:var(--good);border-color:var(--good);color:#fff;}
+.opt.wrong{background:rgba(193,68,58,.08);border-color:var(--bad);}
+.opt.wrong .bullet{background:var(--bad);border-color:var(--bad);color:#fff;}
+.opt.disabled{cursor:default;}
+
+.explain{
+  margin-top:20px;padding:16px 18px;border-radius:12px;background:var(--accent-soft);
+  border-inline-start:4px solid var(--accent);font-size:14.5px;line-height:1.9;
+  display:none;
+}
+.explain b{font-family:'Cairo',sans-serif;color:var(--accent);}
+.explain.show{display:block;}
+
+.quiz-actions{display:flex;justify-content:space-between;align-items:center;gap:14px;}
+.quit-link{color:var(--ink-soft);font-size:13.5px;cursor:pointer;text-decoration:underline;}
+
+/* ===== Break / intermission screen (between chained exams) ===== */
+.break-card{
+  background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:44px 26px;text-align:center;border-inline-end:6px solid var(--gold);
+}
+.break-card .badge{
+  font-family:'Cairo',sans-serif;font-weight:800;font-size:13px;color:var(--gold);
+  background:var(--accent-soft);display:inline-block;padding:6px 16px;border-radius:30px;margin-bottom:18px;
+}
+.break-card h2{margin:0 0 10px;font-size:24px;}
+.break-card .prev-score{color:var(--ink-soft);font-size:14.5px;margin-bottom:26px;}
+.break-ring{
+  width:150px;height:150px;position:relative;margin:0 auto 22px;
+}
+.break-ring svg{transform:rotate(-90deg);width:150px;height:150px;}
+.break-ring circle{fill:none;stroke-width:9;}
+.break-ring .bg{stroke:var(--paper-line);}
+.break-ring .fg{stroke:var(--gold);stroke-linecap:round;transition:stroke-dashoffset 1s linear;}
+.break-ring .num{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-family:'Cairo',sans-serif;font-weight:900;font-size:38px;
+}
+.break-card .next-title{font-family:'Cairo',sans-serif;font-weight:800;font-size:17px;margin-bottom:6px;}
+.break-card .mandatory{font-size:12.5px;color:var(--ink-soft);}
+
+/* ===== Results ===== */
+.results{
+  background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:36px 26px;text-align:center;border-inline-end:6px solid var(--margin);
+}
+.score-stamp{
+  width:150px;height:150px;border-radius:50%;margin:0 auto 20px;
+  border:4px dashed var(--gold);display:flex;flex-direction:column;
+  align-items:center;justify-content:center;transform:rotate(-4deg);
+  font-family:'Cairo',sans-serif;
+}
+.score-stamp .pct{font-size:36px;font-weight:900;color:var(--accent);}
+.score-stamp .word{font-size:13px;font-weight:800;color:var(--gold);margin-top:2px;}
+.stats-row{display:flex;justify-content:center;gap:26px;margin:22px 0 30px;flex-wrap:wrap;}
+.stat{text-align:center;}
+.stat .n{font-family:'Cairo',sans-serif;font-weight:900;font-size:24px;}
+.stat .l{font-size:12.5px;color:var(--ink-soft);}
+.stat.good .n{color:var(--good);}
+.stat.bad .n{color:var(--bad);}
+.res-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:10px;}
+.res-actions .btn{width:auto;padding:13px 26px;}
+
+.review{margin-top:34px;text-align:right;}
+.review h3{font-family:'Cairo',sans-serif;margin-bottom:14px;}
+.rev-item{
+  background:var(--paper);border-radius:12px;padding:16px 18px;margin-bottom:10px;
+  border-inline-end:4px solid var(--paper-line);
+}
+.rev-item.ok{border-inline-end-color:var(--good);}
+.rev-item.no{border-inline-end-color:var(--bad);}
+.rev-item .rq{font-weight:700;margin-bottom:8px;}
+.rev-item .ra{font-size:13.5px;color:var(--ink-soft);margin-bottom:4px;}
+.rev-item .re{font-size:13.5px;line-height:1.8;margin-top:8px;background:var(--card);padding:10px 12px;border-radius:8px;}
+
+.cta-banner{
+  margin-top:32px;background:linear-gradient(135deg,var(--accent),var(--good));
+  color:#fff;border-radius:16px;padding:22px 24px;display:flex;align-items:center;
+  justify-content:space-between;gap:16px;flex-wrap:wrap;text-align:right;
+}
+.cta-banner h4{margin:0 0 6px;font-family:'Cairo',sans-serif;font-size:18px;}
+.cta-banner p{margin:0;font-size:13.5px;opacity:.92;}
+.cta-banner .btn{width:auto;background:#fff;color:var(--accent);padding:12px 22px;}
+
+.contact-prompt{
+  margin-top:32px;background:linear-gradient(135deg,var(--accent),var(--good));
+  color:#fff;border-radius:16px;padding:26px 24px;text-align:center;
+}
+.contact-prompt .cp-question{
+  font-family:'Cairo',sans-serif;font-weight:800;font-size:18px;margin:0 0 6px;
+}
+.contact-prompt .cp-sub{font-size:13.5px;opacity:.92;margin:0 0 18px;}
+.cp-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+.cp-actions .btn{width:auto;background:#fff;color:var(--accent);padding:12px 26px;}
+.cp-actions .btn.ghost2{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.6);}
+.contact-prompt.hidden{display:none !important;}
+
+.score-stamp.pass{border-color:var(--good);}
+.score-stamp.fail{border-color:var(--bad);}
+.score-stamp.pass .pct{color:var(--good);}
+.score-stamp.fail .pct{color:var(--bad);}
+.pass-msg{font-family:'Cairo',sans-serif;font-weight:900;font-size:20px;margin:0 0 6px;}
+.pass-msg.pass{color:var(--good);}
+.pass-msg.fail{color:var(--bad);}
+.farewell{font-size:15px;color:var(--ink-soft);margin:0 0 24px;line-height:1.9;}
+.cat-breakdown{display:grid;gap:10px;text-align:right;margin:0 0 10px;}
+.cat-row{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  background:var(--paper);padding:12px 16px;border-radius:12px;border-inline-end:4px solid var(--paper-line);
+}
+.cat-row.ok{border-inline-end-color:var(--good);}
+.cat-row.no{border-inline-end-color:var(--bad);}
+.cat-row .cname{font-weight:700;font-size:14.5px;}
+.cat-row .cpct{font-family:'Cairo',sans-serif;font-weight:900;}
+.cat-row.ok .cpct{color:var(--good);}
+.cat-row.no .cpct{color:var(--bad);}
+
+/* ===== WhatsApp float ===== */
+.wa-float{
+  position:fixed;bottom:22px;left:22px;z-index:50;
+  background:#25D366;color:#fff;width:60px;height:60px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(37,211,102,.45);
+  cursor:pointer;text-decoration:none;transition:.2s;
+}
+.wa-float:hover{transform:scale(1.08);}
+.wa-float svg{width:30px;height:30px;fill:#fff;}
+
+.fab-stack{
+  position:fixed;bottom:22px;left:22px;z-index:50;
+  display:flex;flex-direction:column-reverse;gap:14px;align-items:center;
+}
+.fab-stack .wa-float{position:static;}
+.support-float{
+  background:#2E7BD6;box-shadow:0 8px 22px rgba(46,123,214,.45);
+}
+.fab-label{
+  position:absolute;inset-inline-end:72px;bottom:14px;background:var(--ink);color:var(--paper);
+  font-family:'Cairo',sans-serif;font-size:12px;font-weight:700;padding:8px 14px;
+  border-radius:8px;white-space:normal;width:200px;line-height:1.6;text-align:right;
+  opacity:0;pointer-events:none;transition:.2s;box-shadow:var(--shadow);
+}
+.wa-float:hover .fab-label{opacity:1;}
+
+.home-float{
+  position:fixed;bottom:22px;right:22px;z-index:50;
+  background:var(--card);color:var(--accent);width:60px;height:60px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow);
+  cursor:pointer;border:2px solid var(--accent);font-size:26px;transition:.2s;
+}
+.home-float:hover{transform:scale(1.08);background:var(--accent);color:#fff;}
+
+/* ===== Trial badge ===== */
+.trial-badge{
+  position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:60;
+  background:var(--ink);color:var(--paper);font-family:'Cairo',sans-serif;font-weight:800;
+  font-size:12.5px;padding:8px 16px;border-radius:30px;box-shadow:var(--shadow);
+  display:flex;align-items:center;gap:6px;letter-spacing:.3px;
+}
+.trial-badge b{color:var(--gold);font-size:13px;}
+
+/* ===== Lock overlay ===== */
+.lock-overlay{
+  position:fixed;inset:0;z-index:9999;background:rgba(10,14,12,.78);
+  backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;padding:20px;
+}
+.lock-card{
+  background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:36px 28px;max-width:420px;width:100%;text-align:center;
+  border-inline-end:6px solid var(--gold);
+}
+.lock-card .lock-icon{font-size:42px;margin-bottom:6px;}
+.lock-card h2{margin:0 0 10px;font-size:21px;}
+.lock-card p{color:var(--ink-soft);font-size:14px;line-height:1.9;margin:0 0 20px;}
+.lock-input{
+  width:100%;padding:14px 16px;border-radius:12px;border:1.6px solid var(--paper-line);
+  background:var(--paper);color:var(--ink);font-size:19px;text-align:center;letter-spacing:6px;
+  margin-bottom:10px;font-family:'Cairo',sans-serif;font-weight:800;
+}
+.lock-error{color:var(--bad);font-size:13px;margin:0 0 14px;display:none;font-weight:700;}
+.lock-error.show{display:block;}
+.lock-card .btn{margin-bottom:16px;}
+.lock-divider{
+  display:flex;align-items:center;gap:10px;color:var(--ink-soft);font-size:12.5px;
+  margin:6px 0 16px;
+}
+.lock-divider::before,.lock-divider::after{content:"";flex:1;height:1px;background:var(--paper-line);}
+.lock-sub-btns{display:flex;gap:10px;}
+.lock-sub-btns .btn{margin:0;font-size:13px;padding:12px 10px;}
+
+footer{
+  text-align:center;color:var(--ink-soft);font-size:12.5px;margin-top:50px;
+}
+
+.hidden{display:none !important;}
+
+@media(max-width:560px){
+  .q-text{font-size:16.5px;}
+  .card{padding:20px 16px;}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <div class="stamp">ببساطة</div>
+      <div class="brand-text">
+        <div class="name">ببساطة</div>
+        <div class="by">اختبار محاكي — إعداد مستر محمد سيد ومس نورهان ابراهيم</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <div class="icon-btn" id="themeBtn" title="الوضع الليلي / النهاري">🌙</div>
+    </div>
+  </header>
+
+  <!-- HOME -->
+  <section id="homeView">
+    <div class="hero">
+      <div class="hero-logo">ببساطة</div>
+      <span class="eyebrow">مراجعة ما قبل الامتحان</span>
+      <h1>اختبر نفسك درسًا درسًا</h1>
+      <p>اختر أحد الدروس العشرين وابدأ اختبارًا محاكيًا من أسئلة الدرس، لكل سؤال 30 ثانية فقط، مع تصحيح تلقائي وشرح فوري لكل إجابة.</p>
+    </div>
+
+    <div class="full-exam-banner">
+      <div class="txt">
+        <h2>🏆 الاختبار الشامل المرتبط (20 درسًا متتاليًا)</h2>
+        <p>تجربة الامتحان الحقيقي: تنتقل تلقائيًا من درس إلى الدرس التالي، مع فاصل إجباري 10 ثوانٍ فقط بين كل درس والذي يليه. في النهاية تظهر نتيجتك الإجمالية على كل أسئلة الدروس العشرين، ويلزم الحصول على 75% فأكثر لاجتياز الاختبار الشامل.</p>
+      </div>
+      <button class="btn" id="startFullExamBtn">ابدأ الاختبار الشامل الآن</button>
+    </div>
+
+    <div class="grid" id="cardsGrid"></div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quizView" class="hidden">
+    <div class="quiz-head">
+      <div>
+        <div class="quiz-title" id="quizTitle"></div>
+        <div class="progress-wrap">
+          <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+          <div class="progress-label" id="progressLabel"></div>
+        </div>
+      </div>
+      <div class="timer">
+        <svg viewBox="0 0 64 64">
+          <circle class="bg" cx="32" cy="32" r="27"></circle>
+          <circle class="fg" id="timerRing" cx="32" cy="32" r="27"></circle>
+        </svg>
+        <div class="num" id="timerNum">30</div>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-num" id="qNum">السؤال ١ من ٣٠</div>
+      <div class="q-text" id="qText"></div>
+      <div class="options" id="qOptions"></div>
+      <div class="explain" id="qExplain"></div>
+    </div>
+
+    <div class="quiz-actions">
+      <span class="quit-link" id="quitLink">إنهاء الاختبار والعودة للرئيسية</span>
+      <button class="btn small" id="nextBtn" style="display:none;">السؤال التالي ←</button>
+    </div>
+  </section>
+
+  <!-- BREAK / INTERMISSION (chained exam only) -->
+  <section id="breakView" class="hidden">
+    <div class="break-card">
+      <span class="badge">فاصل إجباري بين المحاور</span>
+      <h2>أحسنت! أنهيت هذا الدرس 👏</h2>
+      <div class="prev-score" id="breakPrevScore"></div>
+      <div class="break-ring">
+        <svg viewBox="0 0 150 150">
+          <circle class="bg" cx="75" cy="75" r="65"></circle>
+          <circle class="fg" id="breakRing" cx="75" cy="75" r="65"></circle>
+        </svg>
+        <div class="num" id="breakNum">60</div>
+      </div>
+      <div class="next-title" id="breakNextTitle"></div>
+      <div class="mandatory" style="margin-bottom:6px;">🕌 صلِّ على النبي محمد ﷺ</div>
+      <div class="mandatory">خذ نفسًا واسترح قليلًا... سيبدأ الدرس التالي تلقائيًا ولا يمكن تخطي هذا الفاصل.</div>
+    </div>
+  </section>
+
+  <!-- FINAL COMBINED RESULTS (chained exam only) -->
+  <section id="finalView" class="hidden">
+    <div class="results">
+      <div class="score-stamp" id="finalStamp">
+        <div class="pct" id="finalPct">0%</div>
+        <div class="word" id="finalWord">النتيجة الإجمالية</div>
+      </div>
+      <div class="pass-msg" id="finalPassMsg"></div>
+      <div class="stats-row">
+        <div class="stat good"><div class="n" id="finalCorrect">0</div><div class="l">إجابات صحيحة</div></div>
+        <div class="stat bad"><div class="n" id="finalWrong">0</div><div class="l">إجابات خاطئة</div></div>
+        <div class="stat"><div class="n" id="finalTotal">0</div><div class="l">إجمالي الأسئلة</div></div>
+      </div>
+
+      <div class="cat-breakdown" id="finalBreakdown"></div>
+
+      <p class="farewell">صفحة ببساطة تتمنى لكم دوام التوفيق 🌿</p>
+
+      <div class="res-actions">
+        <button class="btn small" id="retryFullBtn">إعادة الاختبار الشامل</button>
+        <button class="btn small ghost" id="homeFromFinalBtn">العودة للرئيسية</button>
+      </div>
+
+      <div class="contact-prompt" id="contactPromptFinal">
+        <p class="cp-question">هل تريد التواصل مع مستر محمد سيد للاشتراك في المعسكر؟</p>
+        <p class="cp-sub">اشتراك 100ج فقط لجميع الملفات والاختبارات الخاصة بصفحة ببساطة</p>
+        <div class="cp-actions">
+          <a class="btn" id="ctaWaFinal" href="#" target="_blank">نعم، أريد التواصل والاشتراك</a>
+          <button class="btn ghost2" id="ctaNoThanksFinal">لا شكرًا</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="resultsView" class="hidden">
+    <div class="results">
+      <div class="score-stamp">
+        <div class="pct" id="scorePct">0%</div>
+        <div class="word" id="scoreWord">نتيجتك</div>
+      </div>
+      <h2 id="resTitle" style="font-family:'Cairo',sans-serif;"></h2>
+      <div class="stats-row">
+        <div class="stat good"><div class="n" id="statCorrect">0</div><div class="l">إجابات صحيحة</div></div>
+        <div class="stat bad"><div class="n" id="statWrong">0</div><div class="l">إجابات خاطئة</div></div>
+        <div class="stat"><div class="n" id="statSkip">0</div><div class="l">بدون إجابة</div></div>
+      </div>
+      <div class="res-actions">
+        <button class="btn small" id="retryBtn">إعادة هذا الاختبار</button>
+        <button class="btn small ghost" id="homeBtn">العودة للرئيسية</button>
+      </div>
+
+      <div class="review" id="reviewList"></div>
+
+      <div class="contact-prompt" id="contactPrompt">
+        <p class="cp-question">هل تريد التواصل مع مستر محمد سيد للاشتراك في المعسكر؟</p>
+        <p class="cp-sub">اشتراك 100ج فقط لجميع الملفات والاختبارات الخاصة بصفحة ببساطة</p>
+        <div class="cp-actions">
+          <a class="btn" id="ctaWa" href="#" target="_blank">نعم، أريد التواصل والاشتراك</a>
+          <button class="btn ghost2" id="ctaNoThanks">لا شكرًا</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>صفحة ببساطة — إعداد مستر محمد سيد ومس نورهان ابراهيم © جميع الحقوق محفوظة</footer>
+</div>
+
+<div class="fab-stack">
+  <a class="wa-float" id="waFloat" href="#" target="_blank" title="تواصل معنا على واتساب">
+    <span class="fab-label">اشترك في المعسكر بـ 100ج لكل الملفات والاختبارات</span>
+    <svg viewBox="0 0 32 32"><path d="M16.001 3C9.373 3 4 8.373 4 15c0 2.386.7 4.607 1.902 6.47L4 29l7.72-1.87A11.93 11.93 0 0 0 16 27c6.628 0 12-5.373 12-12S22.629 3 16.001 3zm0 21.8c-1.98 0-3.82-.58-5.37-1.58l-.385-.24-4.58 1.11 1.13-4.47-.25-.4A9.77 9.77 0 0 1 5.2 15c0-5.96 4.84-10.8 10.8-10.8S26.8 9.04 26.8 15 21.96 24.8 16 24.8zm5.98-8.1c-.33-.17-1.94-.96-2.24-1.07-.3-.11-.52-.17-.73.17-.22.33-.85 1.07-1.04 1.29-.19.22-.38.24-.71.08-.33-.17-1.4-.51-2.66-1.63-.98-.87-1.65-1.95-1.84-2.28-.19-.33-.02-.5.15-.67.15-.15.33-.38.5-.58.17-.19.22-.33.33-.55.11-.22.06-.42-.03-.58-.08-.17-.73-1.75-1-2.4-.26-.62-.53-.54-.73-.55h-.62c-.22 0-.58.08-.88.42-.3.33-1.15 1.12-1.15 2.75s1.18 3.2 1.34 3.42c.17.22 2.32 3.55 5.63 4.98.79.34 1.4.55 1.88.7.79.25 1.51.21 2.08.13.63-.1 1.94-.79 2.22-1.56.28-.77.28-1.42.19-1.56-.08-.14-.3-.22-.63-.39z"/></svg>
+  </a>
+  <a class="wa-float support-float" id="supportFloat" href="#" target="_blank" title="إرسال رسالة دعم لمستر محمد سيد">
+    <span class="fab-label">إرسال رسالة دعم لمستر محمد سيد</span>
+    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.03 2 11c0 2.25 1 4.27 2.62 5.83L4 22l5.44-1.43C10.24 20.85 11.1 21 12 21c5.52 0 10-4.03 10-9s-4.48-10-10-10zm0 2c4.41 0 8 3.59 8 8s-3.59 7-8 7c-.86 0-1.68-.14-2.44-.4l-.42-.14-2.98.78.8-2.86-.27-.42C6.14 15.06 5.5 13.6 5.5 12c0-4.41 2.09-8 6.5-8z"/></svg>
+  </a>
+</div>
+
+<div class="home-float" id="homeFloat" title="العودة للصفحة الرئيسية">🏠</div>
+
+<div class="trial-badge hidden" id="trialBadge">⏳ فترة تجريبية مجانية: <b id="trialCount">100</b> ث</div>
+
+<div class="lock-overlay hidden" id="lockOverlay">
+  <div class="lock-card">
+    <div class="lock-icon">🔒</div>
+    <h2>انتهت الفترة التجريبية</h2>
+    <p>جربت التطبيق مجانًا، وللاستمرار في استخدام كل الدروس والاختبارات برجاء إدخال كلمة السر.</p>
+    <input type="password" id="lockPassInput" class="lock-input" placeholder="كلمة السر" inputmode="numeric" autocomplete="off">
+    <div class="lock-error" id="lockError">كلمة السر غير صحيحة، حاول مرة أخرى.</div>
+    <button class="btn" id="lockSubmitBtn">دخول ✔️</button>
+    <div class="lock-divider">مفيش كلمة سر؟ اشترك دلوقتي</div>
+    <div class="lock-sub-btns">
+      <a class="btn" id="lockWaMonthly" href="#" target="_blank">شهري 50ج</a>
+      <a class="btn ghost" id="lockWaLifetime" href="#" target="_blank">دائم 100ج</a>
+    </div>
+  </div>
+</div>
+
+<script>
+const WA_NUMBER = "201505191893";
+const SUPPORT_NUMBER = "201063657404";
+const waLink = (msg, num=WA_NUMBER) => `https://wa.me/${num}?text=${encodeURIComponent(msg)}`;
+document.getElementById('waFloat').href = waLink("أنا مدرّس/ة وأريد الاشتراك في معسكر ببساطة باشتراك 100 جنيه لجميع الملفات والاختبارات الخاصة بصفحة ببساطة");
+document.getElementById('ctaWa').href = waLink("عايز أشترك في معسكر ببساطة باشتراك 100 جنيه لجميع الملفات والاختبارات الخاصة بصفحة ببساطة");
+document.getElementById('ctaWaFinal').href = waLink("عايز أشترك في معسكر ببساطة باشتراك 100 جنيه لجميع الملفات والاختبارات الخاصة بصفحة ببساطة");
+document.getElementById('supportFloat').href = waLink("السلام عليكم مستر محمد سيد، أريد إرسال رسالة دعم بخصوص اختبار ببساطة الإلكتروني", SUPPORT_NUMBER);
+
+/* ================= HOME FLOAT (works from anywhere) ================= */
+document.getElementById('homeFloat').addEventListener('click', ()=>{
+  clearInterval(state.timer);
+  clearInterval(state.breakTimer);
+  fullExamSession = null;
+  quizView.classList.add('hidden');
+  resultsView.classList.add('hidden');
+  breakView.classList.add('hidden');
+  finalView.classList.add('hidden');
+  homeView.classList.remove('hidden');
+});
+
+/* ================= VOICE MESSAGES ================= */
+function speakText(text){
+  if(!('speechSynthesis' in window)) return;
+  try{
+    const msg = new SpeechSynthesisUtterance(text);
+    const arVoice = window.speechSynthesis.getVoices().find(v => v.lang && v.lang.startsWith('ar'));
+    if(arVoice) msg.voice = arVoice;
+    msg.lang = 'ar-SA';
+    msg.rate = 0.95;
+    msg.pitch = 1;
+    window.speechSynthesis.speak(msg);
+  }catch(e){ /* speech not supported, ignore silently */ }
+}
+
+let welcomed = false;
+function playWelcome(){
+  if(welcomed) return;
+  welcomed = true;
+  speakText("أهلاً بكم في صفحة ببساطة، بيتكم الثاني");
+}
+window.addEventListener('load', ()=>{
+  // Voices sometimes load asynchronously
+  if(window.speechSynthesis && window.speechSynthesis.getVoices().length===0){
+    window.speechSynthesis.addEventListener('voiceschanged', playWelcome, {once:true});
+  }
+  playWelcome();
+});
+// Fallback: some browsers block audio before user interaction — play on first touch/click
+document.addEventListener('click', playWelcome, {once:true});
+document.addEventListener('touchstart', playWelcome, {once:true});
+
+/* ================= THEME ================= */
+const themeBtn = document.getElementById('themeBtn');
+function setTheme(t){
+  document.documentElement.setAttribute('data-theme', t);
+  themeBtn.textContent = t === 'dark' ? '☀️' : '🌙';
+  try{ window.__theme = t; }catch(e){}
+}
+setTheme('light');
+themeBtn.addEventListener('click', ()=>{
+  const cur = document.documentElement.getAttribute('data-theme');
+  setTheme(cur === 'dark' ? 'light' : 'dark');
+});
+
+/* ================= DATA ================= */
+const CATEGORIES = [
+  {id:"tashbih", tag:"درس 01", title:"التشبيه", icon:"🌙"},
+  {id:"majaz", tag:"درس 02", title:"المجاز والاستعارة", icon:"🔥"},
+  {id:"kinaya", tag:"درس 03", title:"الكناية", icon:"🗝️"},
+  {id:"marfouat", tag:"درس 04", title:"المرفوعات", icon:"⬆️"},
+  {id:"mansoubat", tag:"درس 05", title:"المنصوبات", icon:"↘️"},
+  {id:"majrourat", tag:"درس 06", title:"المجرورات", icon:"⬇️"},
+  {id:"nawasekh", tag:"درس 07", title:"النواسخ (كان وإنّ وأخواتهما)", icon:"🔗"},
+  {id:"asalib", tag:"درس 08", title:"الأساليب النحوية", icon:"🗣️"},
+  {id:"mamnou", tag:"درس 09", title:"الممنوع من الصرف والعدد", icon:"🚫"},
+  {id:"imla", tag:"درس 10", title:"الإملاء وعلامات الترقيم", icon:"✍️"},
+  {id:"modari", tag:"درس 11", title:"إعراب الفعل المضارع", icon:"⚡"},
+  {id:"hal", tag:"درس 12", title:"الحال", icon:"🎭"},
+  {id:"istithna", tag:"درس 13", title:"الاستثناء", icon:"➖"},
+  {id:"tawabi", tag:"درس 14", title:"التوابع (نعت، توكيد، بدل، عطف)", icon:"🔗"},
+  {id:"mushtaqqat", tag:"درس 15", title:"إعمال المشتقات", icon:"🌱"},
+  {id:"nidaa", tag:"درس 16", title:"النداء والمنادى", icon:"📢"},
+  {id:"binaa", tag:"درس 17", title:"المبني للمعلوم والمبني للمجهول", icon:"🔄"},
+  {id:"idafa", tag:"درس 18", title:"الإضافة (المضاف والمضاف إليه)", icon:"➕"},
+  {id:"shart", tag:"درس 19", title:"أسلوب الشرط", icon:"🔀"},
+  {id:"damaer", tag:"درس 20", title:"الضمائر", icon:"👤"},
+  {id:"muthanna", tag:"درس 21", title:"المثنى وجمع المذكر والمؤنث السالمين", icon:"👥"},
+  {id:"asmaFilaKhamsa", tag:"درس 22", title:"الأسماء الخمسة والأفعال الخمسة", icon:"5️⃣"},
+  {id:"ismFailMaful", tag:"درس 23", title:"اسم الفاعل واسم المفعول وصيغ المبالغة", icon:"🎯"},
+  {id:"tamyizMafaeel", tag:"درس 24", title:"التمييز والمفعول لأجله والمفعول معه", icon:"📏"},
+  {id:"jumlaIsmiyyaFiliyya", tag:"درس 25", title:"الجملة الاسمية والجملة الفعلية", icon:"🏛️"},
+];
+
+const QUESTIONS = {
+
+tashbih:[
+{q:"عناصر التشبيه الأربعة هي؟",options:["المشبَّه - المشبَّه به - أداة التشبيه - وجه الشبه", "المشبَّه - الفاعل - المفعول - الخبر", "المبتدأ - الخبر - الأداة - الوجه", "الاستعارة - الكناية - المجاز - التشبيه"],c:0,e:"تُبنى صورة التشبيه على هذه العناصر الأربعة الأساسية."},
+{q:"التشبيه الذي حُذفت منه الأداة فقط ويُذكر فيه وجه الشبه يسمى؟",options:["مؤكَّد مفصَّل", "مرسل مجمل", "بليغ", "تمثيلي"],c:0,e:"حذف الأداة يفيد التوكيد، وذكر وجه الشبه يفيد التفصيل، فيسمى مؤكدًا مفصلاً."},
+{q:"التشبيه الذي حُذف منه وجه الشبه فقط وذُكرت الأداة يسمى؟",options:["مرسل مجمل", "مؤكد مفصل", "بليغ", "ضمني"],c:0,e:"ذكر الأداة يجعله مرسلاً، وحذف وجه الشبه يجعله مجملاً."},
+{q:"التشبيه الذي حُذفت منه الأداة ووجه الشبه معًا يسمى؟",options:["بليغًا (مؤكدًا مجملاً)", "مرسلاً مفصلاً", "تمثيليًا", "ضمنيًا"],c:0,e:"حذف الأداة والوجه معًا هو أعلى درجات التشبيه بلاغة ويسمى البليغ."},
+{q:"مثال «العلمُ نورٌ» يمثل تشبيهًا؟",options:["بليغًا", "مرسلاً مفصلاً", "تمثيليًا", "ضمنيًا"],c:0,e:"لا أداة ولا وجه شبه مذكورين، فهو تشبيه بليغ."},
+{q:"مثال «الفتاة كالقمر جمالًا» يمثل تشبيهًا؟",options:["مرسلاً مفصلاً", "مرسلاً مجملاً", "بليغًا", "مؤكدًا مجملاً"],c:0,e:"الأداة (الكاف) ووجه الشبه (جمالًا) مذكوران معًا فهو مرسل مفصل."},
+{q:"مثال «الفتاة كالقمر» دون ذكر وجه الشبه يمثل تشبيهًا؟",options:["مرسلاً مجملاً", "مرسلاً مفصلاً", "بليغًا", "مؤكدًا مفصلاً"],c:0,e:"الأداة مذكورة ووجه الشبه محذوف فهو مرسل مجمل."},
+{q:"مثال «زيدٌ أسدٌ في الشجاعة» يمثل تشبيهًا؟",options:["مؤكدًا مفصلاً", "مرسلاً مجملاً", "بليغًا", "تمثيليًا"],c:0,e:"الأداة محذوفة (مؤكد) ووجه الشبه مذكور وهو الشجاعة (مفصل)."},
+{q:"التشبيه الذي يكون طرفاه صورتين مركبتين من عدة أمور يسمى؟",options:["تمثيليًا", "ضمنيًا", "بليغًا", "مقلوبًا"],c:0,e:"التشبيه التمثيلي يكون وجه الشبه فيه صورة منتزعة من متعدد لا من مفرد."},
+{q:"التشبيه الذي لا يُذكر فيه المشبه والمشبه به صراحة على هيئة تشبيه، بل يُفهم من السياق، يسمى؟",options:["التشبيه الضمني", "التشبيه المرسل", "التشبيه البليغ", "التشبيه المقلوب"],c:0,e:"يُلمح فيه إلى التشبيه دون التصريح بأركانه الظاهرة."},
+{q:"من أدوات التشبيه الحرفية؟",options:["الكاف وكأنّ", "مثل وشبه", "يشبه ويحاكي", "الفتحة والضمة"],c:0,e:"الكاف وكأنّ من أدوات التشبيه التي هي حروف."},
+{q:"من أدوات التشبيه الاسمية؟",options:["مثل وشبه ونظير", "الكاف", "كأنّ", "حتى"],c:0,e:"مثل وشبه ونظير أسماء تفيد التشبيه."},
+{q:"من أدوات التشبيه الفعلية؟",options:["يشبه ويماثل ويحاكي", "الكاف وكأنّ", "مثل وشبه", "إلا وغير"],c:0,e:"هذه أفعال تدل على التشبيه صراحة."},
+{q:"وجه الشبه هو؟",options:["الصفة المشتركة بين المشبه والمشبه به", "اسم المشبه فقط", "اسم المشبه به فقط", "أداة التشبيه"],c:0,e:"وجه الشبه هو الوصف الذي يجمع بين طرفي التشبيه."},
+{q:"المشبه به يكون في الغالب أقوى من المشبه في؟",options:["وجه الشبه", "الجمال فقط", "المعنى العام", "الحجم"],c:0,e:"يُقصد بالتشبيه إلحاق المشبه بالمشبه به لقوة وجه الشبه فيه."},
+{q:"الغرض البلاغي الأساسي من التشبيه هو؟",options:["توضيح حال المشبه وبيان صفته وتقريبها للذهن", "إخفاء المعنى", "تعقيد الأسلوب", "حذف المعنى الأصلي"],c:0,e:"التشبيه أسلوب توضيحي يقرّب الصورة إلى ذهن السامع."},
+{q:"حذف أداة التشبيه من الصورة يفيد بلاغيًا؟",options:["المبالغة والتوكيد باتحاد الطرفين", "الإطالة فقط", "التعقيد اللفظي", "إضعاف المعنى"],c:0,e:"حذف الأداة يوهم أن المشبه هو عين المشبه به فيقوى المعنى."},
+{q:"ذكر وجه الشبه في التشبيه يفيد؟",options:["التوضيح وبيان جهة الشبه بدقة", "الإجمال والغموض", "إخفاء المعنى", "التعقيد"],c:0,e:"ذكر وجه الشبه يحدد للسامع الجهة المقصودة من التشبيه بدقة."},
+{q:"حذف وجه الشبه في التشبيه يفيد؟",options:["الإجمال وترك مجال للخيال في تصور الشبه", "التوضيح التام", "التكرار", "التعقيد اللفظي"],c:0,e:"حذف وجه الشبه يفتح الباب لتعدد وجوه الشبه المحتملة في ذهن المتلقي."},
+{q:"مثال «كأنّ قلبه حجرٌ» يمثل تشبيهًا؟",options:["مرسلاً مجملاً", "مرسلاً مفصلاً", "بليغًا", "تمثيليًا"],c:0,e:"الأداة (كأنّ) مذكورة ووجه الشبه محذوف، فهو مرسل مجمل."},
+{q:"التشبيه المقلوب هو أن يُجعل؟",options:["المشبه به مشبهًا والمشبه مشبهًا به لغرض بلاغي", "المشبه أداة", "الأداة مشبهًا به", "وجه الشبه مشبهًا"],c:0,e:"يُقصد به قلب الطرفين لإفادة أن المشبه فاق المشبه به في الصفة."},
+{q:"«العلمُ كالنورِ يهدي الحائرين» وجه الشبه فيه هو؟",options:["يهدي الحائرين", "العلم", "النور", "الكاف"],c:0,e:"وجه الشبه هنا جملة فعلية تبين الصفة المشتركة بين العلم والنور."},
+{q:"التشبيه البليغ يُسمى أيضًا؟",options:["المؤكد المجمل", "المرسل المفصل", "المؤكد المفصل", "المرسل المجمل"],c:0,e:"لأنه اجتمع فيه حذف الأداة (توكيد) وحذف وجه الشبه (إجمال)."},
+{q:"«الفتاة قمرٌ» تشبيه من نوع؟",options:["بليغ", "مرسل مفصل", "مرسل مجمل", "تمثيلي"],c:0,e:"لا أداة ولا وجه شبه فهو تشبيه بليغ."},
+{q:"التشبيه الذي يُذكر فيه المشبه به وحده ويُفهم المشبه من السياق دون ذكره صراحة، أقرب ما يكون إلى باب؟",options:["الاستعارة التصريحية لا التشبيه الصريح", "التشبيه المفصل", "التشبيه المجمل", "التشبيه الضمني فقط"],c:0,e:"حذف أحد طرفي التشبيه (المشبه) وذكر المشبه به وحده يخرج التركيب من التشبيه الصريح إلى الاستعارة."},
+{q:"عند المقارنة بين طرفي التشبيه، يكون المشبه هو؟",options:["الطرف الذي يُراد إلحاقه بالمشبه به في الصفة", "الطرف الأقوى في الصفة دائمًا", "الأداة", "وجه الشبه"],c:0,e:"المشبه هو الطرف الذي نريد بيان حاله بإلحاقه بالمشبه به."},
+{q:"من فوائد التشبيه في الأسلوب العربي؟",options:["تقريب المعنى للذهن وتقوية الصورة الفنية", "تعقيد المعنى", "إخفاء الفكرة", "إطالة الجملة بلا داعٍ"],c:0,e:"التشبيه أداة بلاغية لتقريب المعاني المجردة أو المعقدة."},
+{q:"مثال «صوته كالرعد قوةً» يمثل تشبيهًا؟",options:["مرسلاً مفصلاً", "مرسلاً مجملاً", "بليغًا", "مؤكدًا مفصلاً"],c:0,e:"الأداة (الكاف) ووجه الشبه (قوة) مذكوران معًا."},
+{q:"مثال «هو كالأسد» بلا ذكر وجه الشبه يمثل تشبيهًا؟",options:["مرسلاً مجملاً", "مرسلاً مفصلاً", "بليغًا", "تمثيليًا"],c:0,e:"الأداة مذكورة (الكاف) ووجه الشبه محذوف."},
+{q:"«الحياة كالبحر أمواجًا وأمواجه أحداث» أقرب إلى تشبيه؟",options:["تمثيلي لتعدد عناصر الصورة المركبة", "مرسل مجمل بسيط", "بليغ بسيط", "ضمني فقط"],c:0,e:"تعدد عناصر الصورة (البحر والأمواج والأحداث) يجعلها صورة تمثيلية مركبة."},
+],
+
+majaz:[
+{q:"المجاز اللغوي هو استعمال اللفظ في غير معناه الأصلي لعلاقة مع وجود؟",options:["قرينة تمنع إرادة المعنى الأصلي", "سياق تاريخي", "تشكيل صرفي مختلف", "حذف حرف من الكلمة"],c:0,e:"لا بد من علاقة وقرينة معًا لتحقق المجاز."},
+{q:"المجاز اللغوي ينقسم إلى قسمين رئيسيين هما؟",options:["المجاز المرسل والاستعارة", "التشبيه والكناية", "المرسل والمفصل", "البليغ والمجمل"],c:0,e:"هذان القسمان الأساسيان للمجاز اللغوي."},
+{q:"علاقة المجاز في الاستعارة هي؟",options:["المشابهة", "السببية", "الجزئية", "المحلية"],c:0,e:"الاستعارة تقوم أساسًا على علاقة المشابهة بين المعنيين."},
+{q:"علاقة المجاز المرسل هي علاقة؟",options:["غير المشابهة (كالسببية والجزئية والكلية)", "المشابهة فقط", "التضاد", "الترادف"],c:0,e:"يفارق المجاز المرسل الاستعارة بكون علاقته غير المشابهة."},
+{q:"الاستعارة التصريحية هي ما صُرِّح فيها بلفظ؟",options:["المشبه به وحُذف المشبه", "المشبه وحُذف المشبه به", "وجه الشبه فقط", "الأداة فقط"],c:0,e:"في التصريحية يُذكر المشبه به صراحة ويُحذف المشبه."},
+{q:"الاستعارة المكنية هي ما حُذف فيها؟",options:["المشبه به ورُمز له بشيء من لوازمه", "المشبه ورُمز له بشيء من لوازمه", "وجه الشبه فقط", "الأداة فقط"],c:0,e:"يُحذف المشبه به وتُذكر إحدى صفاته أو لوازمه فقط."},
+{q:"مثال «رأيت أسدًا يتكلم في الاجتماع» (يُقصد رجلًا شجاعًا) يمثل استعارة؟",options:["تصريحية", "مكنية", "تمثيلية", "مرسلة"],c:0,e:"صُرِّح بلفظ المشبه به (أسدًا) وحُذف المشبه (الرجل)."},
+{q:"مثال «أظفار المنية نشبت به» يمثل استعارة؟",options:["مكنية", "تصريحية", "تمثيلية", "مرسلة"],c:0,e:"حُذف المشبه به (الحيوان المفترس) ورُمز له بالأظفار وهي من لوازمه."},
+{q:"القرينة في الاستعارة المكنية غالبًا تكون؟",options:["لفظًا من لوازم المشبه به", "لفظًا من لوازم المشبه", "حرف جر", "أداة تشبيه"],c:0,e:"تدل القرينة على المحذوف (المشبه به) من خلال لازمة له."},
+{q:"علاقة الجزئية في المجاز المرسل تعني؟",options:["ذكر الجزء وإرادة الكل", "ذكر الكل وإرادة الجزء", "ذكر السبب وإرادة المسبب", "ذكر المحل وإرادة الحال"],c:0,e:"كأن يُذكر جزء من الشيء ويُراد به الشيء كاملًا."},
+{q:"علاقة الكلية في المجاز المرسل تعني؟",options:["ذكر الكل وإرادة الجزء", "ذكر الجزء وإرادة الكل", "ذكر المسبب وإرادة السبب", "اعتبار ما يكون"],c:0,e:"يُذكر الاسم الكلي ويُراد به جزء منه فقط."},
+{q:"علاقة السببية في المجاز المرسل تعني؟",options:["ذكر السبب وإرادة المسبب", "ذكر المسبب وإرادة السبب", "ذكر المحل وإرادة الحال", "ذكر الحال وإرادة المحل"],c:0,e:"يُذكر السبب ويُراد النتيجة المترتبة عليه."},
+{q:"علاقة المسببية في المجاز المرسل تعني؟",options:["ذكر المسبب وإرادة السبب", "ذكر السبب وإرادة المسبب", "اعتبار ما كان", "اعتبار ما يكون"],c:0,e:"عكس علاقة السببية، إذ يُذكر الأثر ويُراد السبب."},
+{q:"مثال «شربتُ ماء النيل» علاقته في المجاز المرسل؟",options:["المحلية (ذكر المحل النيل وإرادة الحال الماء)", "الحالية", "السببية", "الجزئية"],c:0,e:"النيل محل للماء، فذكر المحل وأُريد ما فيه من الحال."},
+{q:"«اعتبار ما كان» من علاقات المجاز المرسل تعني تسمية الشيء باسمه؟",options:["السابق قبل تغيره", "الحالي", "المستقبل", "المجاور له"],c:0,e:"مثل تسمية من كان يتيمًا يتيمًا وإن بلغ، اعتبارًا لحاله السابقة."},
+{q:"«اعتبار ما يكون» من علاقات المجاز المرسل تعني تسمية الشيء باسمه؟",options:["الذي سيصير إليه مستقبلًا", "الذي كان عليه سابقًا", "الحالي فقط", "المجاور له"],c:0,e:"مثل تسمية العنب خمرًا باعتبار ما سيؤول إليه."},
+{q:"المجاز العقلي هو إسناد الفعل أو ما في معناه إلى غير فاعله الحقيقي مع وجود؟",options:["قرينة تمنع إرادة الإسناد الحقيقي", "حرف جر زائد", "أداة تشبيه", "تكرار لفظي"],c:0,e:"يشترط في المجاز العقلي وجود قرينة تدل على أن الإسناد ليس حقيقيًا."},
+{q:"مثال «بنى الأمير القصر» (والباني هم العمال فعليًا) يُعد؟",options:["مجازًا عقليًا بإسناد الفعل إلى الآمر به", "مجازًا مرسلًا بعلاقة السببية اللفظية فقط", "استعارة تصريحية", "كناية عن صفة"],c:0,e:"أُسند البناء إلى الأمير وهو الآمر لا الفاعل المباشر، وهذا مجاز عقلي."},
+{q:"من أركان الاستعارة الثلاثة؟",options:["المستعار منه، والمستعار له، والمستعار", "المشبه والمشبه به والأداة فقط", "الفاعل والمفعول والحال", "المبتدأ والخبر والرابط"],c:0,e:"هذه الأركان الاصطلاحية الخاصة بالاستعارة."},
+{q:"المستعار منه في الاستعارة هو؟",options:["المشبه به (اللفظ الأصلي المنقول منه)", "المشبه", "وجه الشبه", "القرينة"],c:0,e:"المستعار منه هو اللفظ الذي أصله للمشبه به."},
+{q:"المستعار له في الاستعارة هو؟",options:["المشبه المحذوف الذي أُريد بيان حاله", "المشبه به", "اللفظ المنقول", "القرينة"],c:0,e:"هو الطرف الذي حُذف وأُريد التعبير عن حاله باستعارة لفظ غيره."},
+{q:"الفرق الجوهري بين الاستعارة والمجاز المرسل هو؟",options:["أساس الاستعارة المشابهة، وأساس المرسل علاقة أخرى غير المشابهة", "لا فرق بينهما", "الاستعارة فيها حرف جر دائمًا", "المرسل يشترط ذكر الطرفين معًا"],c:0,e:"هذا هو الفيصل الأساسي بين البابين."},
+{q:"الاستعارة التمثيلية هي تشبيه تمثيلي حُذف منه المشبه وصُرِّح فيه بـ؟",options:["المشبه به مع بقاء التركيب على هيئة مثل سائر", "الأداة فقط", "وجه الشبه فقط", "الفاعل"],c:0,e:"تستخدم غالبًا في الأمثال السائرة المصوغة على هيئة استعارة تمثيلية."},
+{q:"القرينة في الاستعارة التصريحية تمنع من إرادة؟",options:["المعنى الحقيقي للفظ المستعار", "المعنى المجازي", "التشبيه الأصلي", "المشبه به"],c:0,e:"تدل القرينة على أن اللفظ لم يُرد به معناه الحقيقي بل المجازي."},
+{q:"مثال «ابتسم الصباح» يمثل استعارة؟",options:["مكنية (شبه الصباح بإنسان وحذف المشبه به ورمز له بالابتسام)", "تصريحية", "مرسلة بعلاقة السببية", "مرسلة بعلاقة الجزئية"],c:0,e:"شُبِّه الصباح بإنسان مبتسم، وحُذف المشبه به (الإنسان) وذُكر لازمه (الابتسام)."},
+{q:"مثال «نطقت الحقيقة بلسان الأحداث» أقرب ما يكون إلى؟",options:["استعارة مكنية بتجسيد الحقيقة والأحداث", "مجاز مرسل بعلاقة الجزئية", "تشبيه مرسل مفصل", "كناية عن نسبة"],c:0,e:"تجسيد المعنويات (الحقيقة) بصفة من يتكلم من سمات الاستعارة المكنية."},
+{q:"الاستعارة تشترك مع التشبيه البليغ في حذف؟",options:["الأداة ووجه الشبه معًا", "المشبه به فقط", "وجه الشبه فقط", "الأداة فقط"],c:0,e:"كلاهما يقوم على حذف الأداة ووجه الشبه، لكن الاستعارة تحذف أحد الطرفين أيضًا."},
+{q:"مجاز مرسل علاقته اعتبار ما كان يُستخدم غالبًا في وصف؟",options:["حال الشيء قبل تغيره", "حال الشيء المستقبلي", "الحال الراهنة فقط", "المكان الذي وقع فيه الحدث"],c:0,e:"يصف الشيء بما كان عليه سابقًا وإن تغير حاله."},
+{q:"مثال «رعت الماشية الغيث» (والغيث سبب النبات) علاقته؟",options:["المسببية (ذكر السبب وإرادة المسبب)", "السببية", "الجزئية", "الكلية"],c:0,e:"ذُكر الغيث (السبب) وأُريد النبات الناتج عنه (المسبب)."},
+{q:"الاستعارة المكنية تعتمد غالبًا على تشخيص المعنى المجرد في صورة؟",options:["كائن حي أو إنسان له صفات وأفعال", "جماد صامت فقط", "رقم أو عدد", "حرف من حروف المعاني"],c:0,e:"التشخيص سمة بارزة في كثير من الاستعارات المكنية الأدبية."},
+],
+
+kinaya:[
+{q:"الكناية هي لفظ أُطلق وأُريد به لازم معناه مع جواز إرادة؟",options:["المعنى الأصلي أيضًا", "المعنى المجازي فقط دون الحقيقي", "حذف المعنى الأصلي كليًا", "عكس المعنى الأصلي"],c:0,e:"يفارق هذا الكنايةَ عن المجاز، إذ يجوز في الكناية إرادة المعنيين معًا."},
+{q:"الكناية عن صفة هي إسناد وصف إلى؟",options:["موصوفه من خلال ذكر لازم له", "المتكلم مباشرة", "الفعل نفسه", "الأداة"],c:0,e:"يُذكر ما يدل على الصفة دون التصريح بها مباشرة."},
+{q:"مثال «فلانٌ طويل النجاد» كناية عن؟",options:["طول القامة", "الكرم", "الشجاعة", "العلم"],c:0,e:"طول حمالة السيف يستلزم طول القامة."},
+{q:"مثال «فلانٌ كثير الرماد» كناية عن؟",options:["الكرم وكثرة الضيافة", "البخل", "الجبن", "الفقر"],c:0,e:"كثرة الرماد تدل على كثرة الطبخ للضيوف فتستلزم الكرم."},
+{q:"مثال «فلانٌ نقي الثوب» كناية عن؟",options:["العفة وطهارة الخلق", "النظافة الجسدية فقط", "الغنى", "القوة"],c:0,e:"يُقصد بها الكناية عن العفة والبراءة من العيوب لا نظافة الثوب حرفيًا."},
+{q:"الكناية عن موصوف هي ذكر صفات أو نسب تدل على موصوف معين دون؟",options:["التصريح باسمه", "ذكر صفاته", "استخدام لفظ مجازي", "حذف الجملة كاملة"],c:0,e:"يُعرف الموصوف من خلال صفاته أو نسبه المذكورة."},
+{q:"مثال «صاحب الرسالة الخاتمة» كناية عن؟",options:["موصوف معين يُفهم من السياق", "صفة عامة", "نسبة إلى قبيلة", "حالة نفسية"],c:0,e:"يُذكر وصف يدل على شخص بعينه يمثل الكناية عن موصوف."},
+{q:"الكناية عن نسبة هي إثبات صفة لشيء متصل بـ؟",options:["الموصوف لا للموصوف مباشرة", "الفعل فقط", "الأداة", "المفعول به"],c:0,e:"تُنسب الصفة إلى شيء ملازم للموصوف لا إلى الموصوف نفسه صراحة."},
+{q:"مثال «المجدُ بين ثوبيه» كناية عن نسبة؟",options:["المجد إلى الشخص عبر ثوبيه لا للثوب نفسه", "المجد للثوب حرفيًا", "الفقر للشخص", "الجهل للشخص"],c:0,e:"نُسب المجد إلى الثوبين وهما ملازمان للشخص، فالمقصود الشخص ذاته."},
+{q:"الفرق بين الكناية والمجاز أن الكناية يجوز فيها إرادة المعنى الحقيقي مع المجازي، بينما المجاز؟",options:["لا يجوز فيه إرادة المعنى الحقيقي مطلقًا", "يجوز فيه ذلك دائمًا", "لا فرق بينهما", "المجاز أوسع استعمالاً من الكناية دائمًا"],c:0,e:"هذا هو الفارق البلاغي الدقيق بين البابين."},
+{q:"من فوائد الكناية البلاغية أنها تفيد المعنى مع إقامة؟",options:["الدليل والبرهان عليه بذكر لوازمه", "التبسيط المخل", "الغموض التام", "الحشو"],c:0,e:"الكناية أبلغ من التصريح لأنها تأتي بالمعنى مصحوبًا بدليله."},
+{q:"مثال «هو مهزوز الجناح» كناية عن؟",options:["الضعف وقلة الحيلة", "القوة", "الكرم", "الشجاعة"],c:0,e:"اهتزاز الجناح يستلزم الضعف وعدم الثبات."},
+{q:"مثال «فلانة بعيدة مهوى القرط» كناية عن؟",options:["طول العنق", "قصر القامة", "الجمال العام", "الغنى"],c:0,e:"بُعد مكان القرط عن الأذن يستلزم طول العنق."},
+{q:"مثال «رمادُ القِدر فيه أثر» كناية عن نوع؟",options:["كناية عن صفة الكرم", "كناية عن موصوف", "كناية عن نسبة", "استعارة مكنية"],c:0,e:"يدل الأثر على تكرار الاستخدام فيستلزم الكرم وكثرة الضيافة."},
+{q:"الكناية عن صفة تكون الصفة فيها؟",options:["واحدة مقصودة بعينها غالبًا", "متعددة دون تحديد", "محذوفة بالكامل", "مرادفة للاستعارة"],c:0,e:"يُقصد بالكناية عن صفة الوصول إلى صفة واحدة محددة عبر لازمها."},
+{q:"الكناية عن موصوف تكون الصفات المذكورة فيها؟",options:["متعددة تدل مجتمعة على شخص أو شيء معين", "صفة واحدة فقط", "محذوفة بالكامل", "غير مرتبطة بالموصوف"],c:0,e:"غالبًا يجتمع عدة أوصاف لتحديد الموصوف المقصود."},
+{q:"مثال «طويل النجاد رفيع العماد» يجمع بين وصفين هما كناية عن؟",options:["طول القامة والشرف", "الكرم والشجاعة", "العلم والحكمة", "الفقر والزهد"],c:0,e:"طول حمالة السيف وارتفاع عماد الخيمة يدلان على طول القامة والمكانة."},
+{q:"الكناية أبلغ من التصريح عند البلاغيين لأنها تجمع بين المعنى و؟",options:["الدليل عليه في آنٍ واحد", "الإيجاز الشديد المخل", "الغموض المطلق", "التكرار اللفظي"],c:0,e:"هذا سبب تفضيل البلاغيين للكناية على التصريح المباشر في كثير من المواضع."},
+{q:"مثال «هو كثير الرماد قليل رماد القِدر» فيه تناقض ظاهري لكنه في الأصل كناية عن؟",options:["البخل (بحذف صفة الكرم السابقة)", "الكرم الشديد", "الشجاعة", "العلم الغزير"],c:0,e:"نفي كثرة الرماد أو تقليله قد يكنى به عن البخل بحسب السياق."},
+{q:"العلاقة بين الكناية والمجاز أن كليهما يقوم على استعمال اللفظ لإفادة معنى؟",options:["غير المعنى الحقيقي المباشر مع وجود قرينة أو دليل", "الحقيقي المباشر فقط", "المعاكس تمامًا للمقصود", "المرادف اللغوي فحسب"],c:0,e:"كلاهما يخرج عن الدلالة الحرفية المباشرة، لكن بآليات مختلفة."},
+{q:"مثال «إنه لجبان الكلب» كناية عن؟",options:["الكرم (لأن كلبه لا ينبح على الضيوف لكثرتهم)", "الجبن الحقيقي للشخص", "قوة الكلب", "ضعف الشخص"],c:0,e:"قلة نباح الكلب لكثرة الطارقين تكنى بها عن كرم صاحبه."},
+{q:"الكناية عن نسبة تفيد ربط الصفة بموصوفها عبر شيء؟",options:["متصل بالموصوف ولازم له", "منفصل تمامًا عن الموصوف", "غير موجود أصلاً", "هو المشبه به في التشبيه"],c:0,e:"يكون الشيء الملازم كالثوب أو اليد أداة لإثبات النسبة."},
+{q:"مثال «الكرمُ في يده» كناية عن نسبة الكرم إلى؟",options:["الشخص عبر يده لا لليد ذاتها", "اليد فقط", "المال", "الثوب"],c:0,e:"أُسند الكرم إلى اليد وهي ملازمة للشخص، فالمقصود نسبته إلى الشخص."},
+{q:"أكثر أبواب البلاغة استخدامًا للتلميح دون تصريح هو؟",options:["الكناية", "التشبيه الصريح", "الاستعارة التصريحية", "المجاز المرسل بالجزئية"],c:0,e:"الكناية تقوم أساسًا على التلميح غير المباشر بالمعنى."},
+{q:"مثال «فلان رابط الجأش» كناية عن؟",options:["الشجاعة وثبات القلب", "الجبن", "الغضب", "الحزن"],c:0,e:"ربط الجأش (القلب) يستلزم الثبات والشجاعة عند الشدائد."},
+{q:"مثال «امتلأت عيناه» كناية عن؟",options:["البكاء أو التأثر الشديد", "الفرح الشديد فقط", "النوم", "الغضب فقط"],c:0,e:"امتلاء العين بالدمع يكنى به عادة عن البكاء أو شدة التأثر."},
+{q:"الكناية تفيد بلاغيًا الإتيان بالمعنى في صورة أوقع في النفس من؟",options:["التصريح المباشر بالمعنى", "التشبيه البليغ فقط", "الاستعارة المكنية فقط", "الجملة الاسمية"],c:0,e:"هذا هو محور تفضيل الكناية بلاغيًا في كثير من السياقات الأدبية."},
+{q:"مثال «هو بعيد عن الشر قريب من الخير» أقرب إلى كناية عن؟",options:["الصلاح والاستقامة", "الغنى", "الجاه", "الفقر"],c:0,e:"البعد عن الشر والقرب من الخير يكنى بهما عن استقامة الخلق."},
+{q:"الكناية والاستعارة المكنية تشتركان في أن كليهما يعتمد على ذكر لازم بدلًا من التصريح، لكن الاستعارة المكنية تقوم أساسًا على؟",options:["تشبيه ضمني للمشبه به المحذوف", "نفي المعنى الحقيقي كليًا", "الجناس اللفظي", "السجع فقط"],c:0,e:"الاستعارة المكنية أساسها التشبيه المحذوف طرفه، بخلاف الكناية التي لا يشترط فيها تشبيه."},
+{q:"مثال «فلانٌ يقظان العينين» كناية عن؟",options:["الفطنة واليقظة والانتباه", "النوم الكثير", "الغفلة والسهو", "الكسل"],c:0,e:"يقظة العينين تستلزم الفطنة والانتباه لمن حوله."},
+],
+
+marfouat:[
+{q:"الفاعل هو الاسم المرفوع الذي دل على من فعل الفعل، وحكمه الإعرابي دائمًا؟",options:["الرفع", "النصب", "الجر", "الجزم"],c:0,e:"الفاعل مرفوع دائمًا مهما تغيرت صورته."},
+{q:"نائب الفاعل يحل محل الفاعل عند بناء الفعل؟",options:["للمجهول", "للمعلوم", "للأمر", "للنهي"],c:0,e:"يُبنى الفعل للمجهول فيحذف الفاعل ويحل محله نائبه مرفوعًا."},
+{q:"المبتدأ اسم مرفوع يقع غالبًا في؟",options:["أول الجملة الاسمية", "آخر الجملة الفعلية", "وسط الجملة الفعلية دائمًا", "بعد حرف الجر"],c:0,e:"الأصل في المبتدأ التصدر في الجملة الاسمية."},
+{q:"الخبر هو الركن المتمم لمعنى المبتدأ، وحكمه الإعرابي الأصلي؟",options:["الرفع", "النصب", "الجر", "البناء"],c:0,e:"الخبر مرفوع ما لم يدخل عليه ناسخ ينصبه."},
+{q:"اسم كان وأخواتها إعرابه؟",options:["مرفوع", "منصوب", "مجرور", "مجزوم"],c:0,e:"تدخل كان وأخواتها على المبتدأ فيبقى مرفوعًا ويسمى اسمها."},
+{q:"خبر إنّ وأخواتها إعرابه؟",options:["مرفوع", "منصوب", "مجرور", "مجزوم"],c:0,e:"إنّ وأخواتها تنصب المبتدأ وترفع الخبر."},
+{q:"علامة رفع الاسم المفرد هي؟",options:["الضمة الظاهرة أو المقدرة", "الواو", "الألف", "الياء"],c:0,e:"الضمة هي العلامة الأصلية لرفع الاسم المفرد."},
+{q:"علامة رفع المثنى هي؟",options:["الألف نيابة عن الضمة", "الواو", "الياء", "الضمة"],c:0,e:"المثنى من الأسماء الخمسة المرفوعة بعلامة فرعية وهي الألف."},
+{q:"علامة رفع جمع المذكر السالم هي؟",options:["الواو نيابة عن الضمة", "الألف", "الياء", "الضمة"],c:0,e:"يُرفع جمع المذكر السالم بالواو وينصب ويجر بالياء."},
+{q:"علامة رفع الأسماء الخمسة هي؟",options:["الواو", "الألف", "الياء", "الضمة"],c:0,e:"الأسماء الخمسة (أبوك، أخوك، حموك، فوك، ذو مال) ترفع بالواو."},
+{q:"علامة رفع الفعل المضارع الصحيح الآخر هي؟",options:["الضمة الظاهرة", "الواو", "ثبوت النون", "السكون"],c:0,e:"يُرفع الفعل المضارع الصحيح الآخر بالضمة الظاهرة ما لم يسبقه ناصب أو جازم."},
+{q:"علامة رفع الأفعال الخمسة هي؟",options:["ثبوت النون", "الضمة", "الواو", "الألف"],c:0,e:"الأفعال الخمسة ترفع بثبوت النون وتنصب وتجزم بحذفها."},
+{q:"الفاعل قد يكون اسمًا ظاهرًا أو؟",options:["ضميرًا متصلاً أو مستترًا", "حرف جر", "أداة شرط", "مفعولاً به"],c:0,e:"الفاعل يأتي اسمًا ظاهرًا أو ضميرًا بأنواعه."},
+{q:"إذا تقدم الفعل مباشرة على فاعله المؤنث الحقيقي وجب تأنيث الفعل، مثل «قامت هند»، وهذا يسمى؟",options:["تأنيث الفعل وجوبًا", "تذكير الفعل", "حذف الفاعل", "تقديم الخبر"],c:0,e:"اتصال الفعل المباشر بفاعل مؤنث حقيقي يوجب تأنيثه."},
+{q:"المبتدأ يجوز أن يكون نكرة إذا؟",options:["أفاد فائدة، كأن سبقه نفي أو استفهام", "كان معرفة بالإضافة فقط", "جاء في وسط الجملة", "حذف الخبر"],c:0,e:"الأصل تعريف المبتدأ إلا إذا أفادت النكرة فائدة تامة."},
+{q:"إذا كان الخبر جملة وجب أن يشتمل على؟",options:["رابط يربطه بالمبتدأ، وغالبًا ضمير", "أداة شرط", "حرف جر زائد", "فعل ماضٍ فقط"],c:0,e:"الرابط ضروري ليتصل معنى الخبر بالمبتدأ."},
+{q:"النعت يتبع المنعوت في؟",options:["الإعراب والتعريف والتذكير والعدد", "المعنى فقط دون الإعراب", "الجنس فقط", "الزمن"],c:0,e:"النعت الحقيقي يطابق منعوته في هذه الأوجه الأربعة."},
+{q:"من ألفاظ التوكيد المعنوي؟",options:["نفس وعين وكل وجميع", "إلا وغير", "الواو والفاء", "هل والهمزة"],c:0,e:"هذه الألفاظ تفيد توكيد المعنى وتتبع المؤكَّد في الإعراب."},
+{q:"عطف البيان يشبه في وظيفته البلاغية؟",options:["النعت في التوضيح", "الحال في التقييد", "التمييز في الإبهام", "المفعول المطلق في التوكيد"],c:0,e:"كلاهما يوضح المتبوع، لكن عطف البيان يكون غالبًا بجامد."},
+{q:"البدل المطابق هو أن يكون البدل؟",options:["عين المبدل منه في المعنى", "جزءًا من المبدل منه", "اشتمالاً على المبدل منه", "غير متعلق بالمبدل منه"],c:0,e:"بدل الكل من الكل يسمى مطابقًا."},
+{q:"الاسم الواقع بعد «ظننت» وأخواتها يكون إعرابه؟",options:["منصوبًا مفعولين لا مرفوعًا", "مرفوعًا دائمًا", "مجرورًا", "مبنيًا"],c:0,e:"ظنّ وأخواتها تنصب مبتدأ وخبرًا فيصبحان مفعولين."},
+{q:"في جملة «يقرأ الطالبُ الدرسَ» الفاعل هو؟",options:["الطالب", "يقرأ", "الدرس", "لا فاعل ظاهر"],c:0,e:"الطالب اسم مرفوع دل على من قام بالقراءة."},
+{q:"في جملة «أُكرِمَ الضيفُ» تعرب كلمة «الضيف»؟",options:["نائب فاعل مرفوع", "فاعلاً مرفوعًا", "مفعولاً به منصوبًا", "مبتدأ مرفوعًا"],c:0,e:"بُني الفعل للمجهول فحل الضيف محل الفاعل وأخذ حكمه."},
+{q:"إذا كان الخبر شبه جملة (جارًا ومجرورًا أو ظرفًا) فإنه يتعلق بمحذوف تقديره غالبًا؟",options:["فعل أو اسم عام مثل كائن أو استقر", "حرف عطف", "أداة شرط", "اسم إشارة"],c:0,e:"شبه الجملة لا بد أن تتعلق بمتعلَّق محذوف يقدَّر فعلاً أو ما في معناه."},
+{q:"العطف بحروف العطف كالواو والفاء يتبع فيه المعطوف المعطوفَ عليه في؟",options:["الإعراب", "المعنى فقط", "الجنس دون الإعراب", "الزمن فقط"],c:0,e:"من أبرز أحكام التوابع أن المعطوف يتبع المعطوف عليه في الإعراب."},
+{q:"جمع المؤنث السالم يُرفع بـ؟",options:["الضمة", "الكسرة نيابة عن الفتحة في النصب فقط لا الرفع", "الياء", "الواو"],c:0,e:"جمع المؤنث السالم يُرفع بالضمة كالاسم المفرد."},
+{q:"عدد المرفوعات الأساسية المعروفة في اللغة العربية يشمل؟",options:["الفاعل ونائبه والمبتدأ والخبر واسم الأفعال الناسخة وخبر الأحرف الناسخة والتوابع", "الفاعل فقط", "المبتدأ والخبر فقط", "المفعول به وحده"],c:0,e:"هذه هي أبواب المرفوعات المتعارف عليها في كتب النحو."},
+{q:"«كان الجوُّ صحوًا» - كلمة «الجو» تعرب؟",options:["اسم كان مرفوعًا", "خبر كان منصوبًا", "فاعلاً مرفوعًا", "مبتدأ محذوف الخبر"],c:0,e:"الجو هو المبتدأ الأصلي الذي دخلت عليه كان فبقي مرفوعًا."},
+{q:"«يفرح المجتهدون بنجاحهم» - كلمة «المجتهدون» تعرب؟",options:["فاعلاً مرفوعًا بالواو لأنه جمع مذكر سالم", "مبتدأ مرفوعًا بالضمة", "نائب فاعل", "خبرًا مرفوعًا"],c:0,e:"دل على من قام بالفرح فهو فاعل، وعلامة رفعه الواو لأنه جمع مذكر سالم."},
+{q:"«الطالبان مجتهدان» - كلمة «مجتهدان» تعرب؟",options:["خبر المبتدأ مرفوعًا بالألف لأنه مثنى", "مبتدأ مرفوعًا", "فاعلاً مرفوعًا", "نائب فاعل"],c:0,e:"الخبر هنا مثنى فيرفع بالألف نيابة عن الضمة."},
+],
+
+mansoubat:[
+{q:"المفعول به هو الاسم الذي وقع عليه فعل الفاعل، وإعرابه؟",options:["منصوب دائمًا", "مرفوع دائمًا", "مجرور دائمًا", "مبني دائمًا"],c:0,e:"المفعول به من المنصوبات الثابتة في الجملة الفعلية."},
+{q:"المفعول المطلق مصدر يؤكد الفعل أو يبين نوعه أو عدده، وإعرابه؟",options:["منصوب دائمًا", "مرفوع", "مجرور", "مجزوم"],c:0,e:"المفعول المطلق منصوب سواء أفاد التوكيد أو النوع أو العدد."},
+{q:"المفعول لأجله يبين سبب وقوع الفعل، وإعرابه؟",options:["منصوب", "مرفوع", "مجرور", "مبني"],c:0,e:"يذكر المفعول لأجله علة الفعل ويكون منصوبًا."},
+{q:"المفعول فيه (ظرف الزمان أو المكان) إعرابه؟",options:["منصوب", "مرفوع", "مجرور دائمًا", "مبني دائمًا"],c:0,e:"الظرف يتضمن معنى «في» ويكون منصوبًا على الظرفية."},
+{q:"المفعول معه يأتي بعد واو المعية، وإعرابه؟",options:["منصوب", "مرفوع", "مجرور", "مبني"],c:0,e:"يدل المفعول معه على المصاحبة وينصب بعد واو المعية."},
+{q:"الحال وصف يبين هيئة صاحبه وقت وقوع الفعل، وإعرابه؟",options:["منصوب دائمًا", "مرفوع", "مجرور", "مبني على الضم"],c:0,e:"الحال من المنصوبات وقد يكون مفردًا أو جملة أو شبه جملة."},
+{q:"التمييز اسم نكرة يوضح المقصود من اسم مبهم قبله، وإعرابه؟",options:["منصوب غالبًا", "مرفوع غالبًا", "مجرور غالبًا", "مبني غالبًا"],c:0,e:"التمييز الملفوظ والملحوظ ينصبان غالبًا إلا في حالات الإضافة."},
+{q:"المستثنى بـ«إلا» في الكلام التام الموجب حكمه؟",options:["النصب وجوبًا", "الرفع وجوبًا", "الجر وجوبًا", "تبعًا لما قبله وجوبًا"],c:0,e:"في التام الموجب يجب نصب المستثنى بإلا."},
+{q:"خبر كان وأخواتها إعرابه؟",options:["منصوب", "مرفوع", "مجرور", "مبني"],c:0,e:"كان وأخواتها ترفع الاسم وتنصب الخبر."},
+{q:"اسم إنّ وأخواتها إعرابه؟",options:["منصوب", "مرفوع", "مجرور", "مبني"],c:0,e:"إنّ وأخواتها تنصب المبتدأ (اسمها) وترفع الخبر."},
+{q:"المنادى المضاف إعرابه؟",options:["منصوب", "مبني على الضم", "مرفوع", "مجرور"],c:0,e:"المنادى المضاف يُعرب منصوبًا بخلاف المفرد العلم المبني."},
+{q:"علامة نصب الاسم المفرد؟",options:["الفتحة", "الكسرة", "الياء", "الواو"],c:0,e:"الفتحة هي العلامة الأصلية لنصب الاسم المفرد."},
+{q:"علامة نصب المثنى؟",options:["الياء نيابة عن الفتحة", "الألف", "الواو", "الكسرة"],c:0,e:"المثنى ينصب بالياء كما يُجر بها."},
+{q:"علامة نصب جمع المذكر السالم؟",options:["الياء", "الواو", "الألف", "الفتحة"],c:0,e:"جمع المذكر السالم ينصب ويجر بالياء ويرفع بالواو."},
+{q:"علامة نصب جمع المؤنث السالم؟",options:["الكسرة نيابة عن الفتحة", "الفتحة", "الياء", "الواو"],c:0,e:"جمع المؤنث السالم ينصب بالكسرة نيابة عن الفتحة."},
+{q:"علامة نصب الأسماء الخمسة؟",options:["الألف", "الواو", "الياء", "الضمة"],c:0,e:"الأسماء الخمسة تنصب بالألف نيابة عن الفتحة."},
+{q:"علامة نصب الفعل المضارع الصحيح الآخر؟",options:["الفتحة الظاهرة", "السكون", "حذف النون", "ثبوت النون"],c:0,e:"إذا سبق الفعل المضارع الصحيح الآخر ناصب نُصب بالفتحة الظاهرة."},
+{q:"علامة نصب الأفعال الخمسة؟",options:["حذف النون", "ثبوت النون", "السكون", "الفتحة"],c:0,e:"الأفعال الخمسة تنصب وتجزم بحذف النون."},
+{q:"المفعول المطلق المؤكِّد للفعل مثل «ضربتُه ضربًا» يفيد؟",options:["توكيد وقوع الفعل فقط", "بيان نوع الفعل", "بيان عدد مرات الفعل", "نفي وقوع الفعل"],c:0,e:"المصدر هنا لم يضف ولم يوصف فأفاد التوكيد المحض."},
+{q:"المفعول المطلق المبيِّن للنوع مثل «سرتُ سيرَ الأبطال» يفيد؟",options:["بيان نوع الفعل وكيفيته", "توكيد الفعل فقط", "بيان عدد الفعل", "نفي الفعل"],c:0,e:"إضافة المصدر أو وصفه يبين هيئة الفعل ونوعه."},
+{q:"المفعول المطلق المبيِّن للعدد مثل «ضربتُه ضربتين» يفيد؟",options:["بيان عدد مرات وقوع الفعل", "توكيد الفعل فقط", "بيان نوع الفعل", "نفي الفعل"],c:0,e:"دل المصدر المثنى هنا على تكرار الفعل مرتين."},
+{q:"الحال قد تكون مفردة أو؟",options:["جملة اسمية أو فعلية أو شبه جملة", "حرفًا فقط", "أداة شرط", "اسم إشارة فقط"],c:0,e:"تتنوع صور الحال بين المفرد والجملة وشبه الجملة."},
+{q:"التمييز الملفوظ يأتي بعد اسم يدل على؟",options:["مقدار كالوزن والكيل والمساحة والعدد", "فعل ماضٍ فقط", "حرف جر زائد", "أداة نفي"],c:0,e:"مثل: اشتريت كيلو أرزًا، فالتمييز موضح لمبهم ملفوظ (الكيلو)."},
+{q:"التمييز الملحوظ يوضح ما يسمى؟",options:["إبهام النسبة في الجملة قبل ذكره", "إبهام الذات الملفوظة", "إبهام الفعل فقط", "إبهام الحال"],c:0,e:"مثل: طاب محمدٌ نفسًا، فالنسبة كانت مبهمة قبل ذكر التمييز."},
+{q:"من أدوات الاستثناء المشهورة؟",options:["إلا - غير - سوى - خلا - عدا - حاشا", "هل - الهمزة - أين", "إن - لو - لولا", "الواو - الفاء - ثم"],c:0,e:"هذه أشهر أدوات الاستثناء في العربية."},
+{q:"إذا جاء الاستثناء منقطعًا (المستثنى ليس من جنس المستثنى منه) فحكمه غالبًا؟",options:["النصب وجوبًا", "التبعية لما قبله وجوبًا", "الرفع وجوبًا", "الجر وجوبًا"],c:0,e:"أغلب النحاة يوجبون نصب المستثنى المنقطع."},
+{q:"المنادى المضاف يكون إعرابه دائمًا؟",options:["منصوبًا", "مبنيًا على الضم", "مرفوعًا", "مجرورًا"],c:0,e:"خلافًا للمنادى المفرد العلم المبني، يُعرب المضاف منصوبًا."},
+{q:"الفعل المضارع بعد «لن» يكون؟",options:["منصوبًا", "مجزومًا", "مرفوعًا", "مبنيًا"],c:0,e:"لن من أدوات نصب المضارع وتفيد نفي المستقبل."},
+{q:"من أدوات نصب الفعل المضارع؟",options:["أن - لن - كي - إذن", "لم - لما - لا الناهية", "إن - لو - إذا", "الواو - الفاء"],c:0,e:"هذه أشهر الأدوات الناصبة للفعل المضارع."},
+{q:"المفعول معه يشترط أن تسبقه جملة تشتمل على؟",options:["فعل أو ما في معناه، وتليه واو بمعنى مع", "حرف جر فقط", "أداة نفي", "اسم إشارة"],c:0,e:"لا بد من وجود عامل (فعل أو شبهه) وواو المعية قبل المفعول معه."},
+],
+
+majrourat:[
+{q:"الاسم المجرور بحرف جر إعرابه؟",options:["مجرور", "مرفوع", "منصوب", "مبني"],c:0,e:"دخول حرف الجر يوجب جر الاسم بعده."},
+{q:"من حروف الجر المشهورة؟",options:["من - إلى - عن - على - في - الباء - الكاف - اللام", "إن - أن - كأن - لكن", "هل - متى - أين - كيف", "لم - لن - لا الناهية"],c:0,e:"هذه من أشهر حروف الجر في العربية."},
+{q:"المضاف إليه إعرابه؟",options:["مجرور دائمًا", "مرفوع دائمًا", "منصوب دائمًا", "تابع لحركة المضاف"],c:0,e:"المضاف إليه يُجر دائمًا سواء أكان المضاف مرفوعًا أم منصوبًا أم مجرورًا."},
+{q:"علامة جر الاسم المفرد؟",options:["الكسرة", "الفتحة", "الياء", "الواو"],c:0,e:"الكسرة هي العلامة الأصلية لجر الاسم المفرد."},
+{q:"علامة جر جمع المؤنث السالم؟",options:["الكسرة نيابة عن الفتحة", "الفتحة", "الياء", "الواو"],c:0,e:"يُجر جمع المؤنث السالم بالكسرة كما يُنصب بها."},
+{q:"علامة جر المثنى؟",options:["الياء", "الألف", "الواو", "الكسرة"],c:0,e:"المثنى يجر بالياء كما ينصب بها."},
+{q:"علامة جر جمع المذكر السالم؟",options:["الياء", "الواو", "الألف", "الكسرة"],c:0,e:"يجر جمع المذكر السالم بالياء كما ينصب بها."},
+{q:"علامة جر الأسماء الخمسة؟",options:["الياء نيابة عن الكسرة", "الواو", "الألف", "الكسرة الظاهرة"],c:0,e:"الأسماء الخمسة تجر بالياء كما تنصب بها."},
+{q:"الاسم الممنوع من الصرف يُجر بـ؟",options:["الفتحة نيابة عن الكسرة ما لم يُضف أو يُعرَّف بأل", "الكسرة دائمًا", "الضمة", "الواو"],c:0,e:"إذا أُضيف الممنوع من الصرف أو دخلت عليه أل عومل معاملة المصروف فجُر بالكسرة."},
+{q:"التوابع (النعت والتوكيد والعطف والبدل) إذا كان متبوعها مجرورًا كانت هي أيضًا؟",options:["مجرورة", "مرفوعة", "منصوبة", "مبنية"],c:0,e:"التابع يأخذ إعراب متبوعه في جميع الحالات."},
+{q:"الإضافة تكون بين مضاف و؟",options:["مضاف إليه", "فاعل", "مفعول به", "حال"],c:0,e:"التركيب الإضافي يتكون من مضاف ومضاف إليه."},
+{q:"المضاف لا يُنوَّن ولا يقترن بـ؟",options:["أل التعريف", "حرف الجر", "الفاء", "الواو"],c:0,e:"من شروط المضاف تجرده من التنوين وأل معًا."},
+{q:"«ما جاء من أحدٍ» - «من» هنا حرف جر زائد يفيد؟",options:["التوكيد ولا يغير المعنى الأصلي، والاسم بعده مجرور لفظًا", "معنى الابتداء الحقيقي", "النفي المطلق", "الاستثناء"],c:0,e:"تزاد «من» في سياق النفي أو النهي أو الاستفهام لتوكيد العموم."},
+{q:"«رُبَّ» من حروف الجر الشبيهة بالزائد، والاسم النكرة بعدها يكون؟",options:["مجرورًا لفظًا", "مرفوعًا محلاً فقط دون تأثير لفظي", "منصوبًا", "مبنيًا"],c:0,e:"رُبَّ تجر الاسم النكرة بعدها لفظًا وإن كان له محل إعرابي آخر."},
+{q:"المُقسَم به يُجر بأحد أحرف القسم مثل؟",options:["الباء أو الواو أو التاء", "من أو إلى", "على أو في", "اللام أو الكاف"],c:0,e:"هذه الحروف الثلاثة تختص بالقسم."},
+{q:"الجار والمجرور (شبه الجملة) يتعلق دائمًا بـ؟",options:["فعل أو ما يشبهه مذكورًا أو محذوفًا", "اسم إشارة فقط", "أداة شرط", "حرف عطف"],c:0,e:"لا بد لشبه الجملة من متعلَّق فعلي تتصل به في المعنى."},
+{q:"«كم» الاستفهامية يكون تمييزها؟",options:["منصوبًا مفردًا", "مجرورًا مفردًا", "مجرورًا جمعًا", "مرفوعًا"],c:0,e:"تمييز كم الاستفهامية يكون منصوبًا خلافًا لكم الخبرية."},
+{q:"«كم» الخبرية يكون تمييزها غالبًا؟",options:["مجرورًا مفردًا أو جمعًا", "منصوبًا مفردًا فقط", "مرفوعًا دائمًا", "مبنيًا"],c:0,e:"تمييز كم الخبرية يجر بالإضافة أو بمن الجارة."},
+{q:"الاسم الواقع بعد «لولا» يُعرب مبتدأ مرفوعًا لا مجرورًا، وهذا استثناء لأن «لولا» هنا؟",options:["حرف امتناع لوجود لا يجر ما بعده", "حرف جر أصلي", "اسم شرط", "فعل ماضٍ"],c:0,e:"لولا الشرطية حرف امتناع لوجود، وما بعدها مبتدأ خبره محذوف وجوبًا."},
+{q:"من حروف الجر التي تفيد ابتداء الغاية الزمانية؟",options:["مذ ومنذ", "حتى وإلى", "على وفي", "الكاف واللام"],c:0,e:"مذ ومنذ تختصان بالدلالة على ابتداء الزمن."},
+{q:"عدد حروف الجر المشهورة عند جمهور النحاة يبلغ تقريبًا؟",options:["عشرين حرفًا", "خمسة حروف", "ثلاثة حروف", "لا حصر لها"],c:0,e:"أحصى النحاة نحو عشرين حرف جر مع اختلاف بينهم في بعض الحروف الشاذة."},
+{q:"اسم «لا» النافية للجنس إذا كان مضافًا يُعرب؟",options:["منصوبًا لا مبنيًا", "مبنيًا على الفتح", "مرفوعًا", "مجرورًا"],c:0,e:"خلافًا لاسم لا المفرد المبني، يُعرب المضاف منصوبًا معربًا."},
+{q:"الاسم المجرور بعد «حتى» الجارة يكون في حالة؟",options:["الجر", "النصب", "الرفع", "البناء"],c:0,e:"حتى الجارة تجر الاسم بعدها كسائر حروف الجر."},
+{q:"من علامات الاسم قبوله الجر، وهذا يميزه عن؟",options:["الفعل والحرف", "الاسم المعرب فقط", "الاسم النكرة فقط", "الفاعل فقط"],c:0,e:"قبول الجر من أبرز العلامات المميزة للاسم عن الفعل والحرف."},
+{q:"الإضافة المعنوية تفيد المضاف؟",options:["التعريف أو التخصيص", "التنكير المطلق", "الجزم", "النصب دائمًا"],c:0,e:"تكسب الإضافة المعنوية المضاف تعريفًا إن كان المضاف إليه معرفة، أو تخصيصًا إن كان نكرة."},
+{q:"الإضافة اللفظية لا تفيد تعريفًا وإنما تخفف اللفظ، وتكون بين اسم فاعل أو مفعول و؟",options:["معموله", "فاعله فقط", "خبره", "حاله"],c:0,e:"تكون هذه الإضافة بين الوصف ومعموله لتخفيف اللفظ لا للتعريف."},
+{q:"حرف الجر «على» قد يخرج عن الجر الحقيقي ليفيد معنى؟",options:["الاستعلاء المجازي كالوجوب: عليّ واجب", "التبعيض فقط", "الظرفية الزمانية فقط", "القسم"],c:0,e:"تستعمل على أحيانًا مجازًا للدلالة على الإلزام أو الوجوب."},
+{q:"حرف الجر «الباء» قد يفيد من بين معانيه؟",options:["الاستعانة أو المصاحبة أو السببية", "الظرفية الزمانية فقط", "الغاية المكانية فقط", "القسم فقط"],c:0,e:"للباء معانٍ متعددة بحسب السياق منها هذه المعاني."},
+{q:"«أمام البيت حديقة» - كلمة «البيت» تعرب؟",options:["مضافًا إليه مجرورًا", "مفعولاً فيه منصوبًا", "فاعلاً مرفوعًا", "نعتًا مجرورًا"],c:0,e:"أضيف الظرف «أمام» إلى البيت فجُر بالإضافة."},
+{q:"«سلمتُ على المعلمِ» - كلمة «المعلم» تعرب؟",options:["اسمًا مجرورًا بحرف الجر «على»", "مفعولاً به منصوبًا", "فاعلاً مرفوعًا", "مضافًا إليه"],c:0,e:"دخل عليها حرف الجر «على» فوجب جرها."},
+],
+
+nawasekh:[
+{q:"كان وأخواتها أفعال ناقصة ترفع؟",options:["المبتدأ ويسمى اسمها", "الخبر ويسمى اسمها", "المفعول به", "الفاعل فقط دون تأثير في الخبر"],c:0,e:"تدخل كان وأخواتها على الجملة الاسمية فترفع المبتدأ ويصير اسمها."},
+{q:"كان وأخواتها تنصب؟",options:["الخبر ويسمى خبرها", "المبتدأ ويسمى اسمها", "الفاعل", "نائب الفاعل"],c:0,e:"الخبر بعد دخول كان وأخواتها يصبح منصوبًا ويسمى خبرها."},
+{q:"من أخوات «كان»؟",options:["أصبح - أضحى - أمسى - ظل - بات - صار - ليس - ما زال", "أنّ - كأنّ - لكنّ - ليت - لعلّ", "ظنّ - حسب - خال - زعم", "إن - لو - لولا - كلما"],c:0,e:"هذه أفعال ناقصة تعمل عمل كان."},
+{q:"«ليس» من أخوات كان وتفيد؟",options:["النفي", "التمني", "الترجي", "التشبيه"],c:0,e:"ليس فعل ماضٍ جامد يفيد نفي الخبر عن الاسم."},
+{q:"«ما زال» و«ما فتئ» و«ما انفك» تفيد مع ملازمة النفي؟",options:["الاستمرار", "الانقطاع", "التمني", "الشك"],c:0,e:"هذه الأفعال تدل على استمرار الخبر مع اسمها."},
+{q:"«ما دام» تفيد؟",options:["بيان مدة استمرار الحدث", "النفي المطلق", "التمني", "الترجي"],c:0,e:"تفيد ما دام تحديد الزمن الذي يستمر فيه مضمون الجملة."},
+{q:"إنّ وأخواتها حروف تنصب؟",options:["المبتدأ ويسمى اسمها", "الخبر ويسمى اسمها", "الفاعل", "المفعول المطلق"],c:0,e:"إنّ وأخواتها حروف ناسخة تدخل على الجملة الاسمية فتنصب المبتدأ."},
+{q:"إنّ وأخواتها ترفع؟",options:["الخبر ويسمى خبرها", "المبتدأ ويسمى خبرها", "الفاعل", "نائب الفاعل"],c:0,e:"يبقى الخبر مرفوعًا بعد دخول إنّ وأخواتها ويسمى خبرها."},
+{q:"من أخوات «إنّ»؟",options:["أنّ - كأنّ - لكنّ - ليت - لعلّ", "كان - أصبح - أضحى - أمسى", "ظنّ - حسب - خال", "جعل - صيّر - اتخذ"],c:0,e:"هذه الحروف الستة تعمل عمل إنّ في النصب والرفع."},
+{q:"«ليت» من أخوات إنّ وتفيد؟",options:["التمني", "الترجي", "الاستدراك", "التشبيه"],c:0,e:"ليت حرف تمني يدخل على الجملة الاسمية."},
+{q:"«لعلّ» من أخوات إنّ وتفيد؟",options:["الترجي أو التوقع", "التمني المستحيل", "الاستدراك", "التشبيه"],c:0,e:"لعلّ تفيد الترجي فيما هو ممكن الحدوث أو التوقع."},
+{q:"«كأنّ» من أخوات إنّ وتفيد؟",options:["التشبيه", "الاستدراك", "التمني", "الترجي"],c:0,e:"كأنّ حرف مركب يفيد تشبيه مضمون الجملة بشيء آخر."},
+{q:"«لكنّ» من أخوات إنّ وتفيد؟",options:["الاستدراك", "التمني", "الترجي", "التشبيه"],c:0,e:"لكنّ تستدرك معنى مخالفًا لما قبلها."},
+{q:"ظنّ وأخواتها أفعال تنصب؟",options:["مفعولين أصلهما مبتدأ وخبر", "مفعولاً واحدًا فقط", "فاعلاً ومفعولاً", "اسمًا وخبرًا مرفوعين"],c:0,e:"أفعال القلوب والتحويل تنصب مفعولين أصلهما المبتدأ والخبر."},
+{q:"من أفعال اليقين الناصبة لمفعولين؟",options:["رأى - علم - وجد - درى", "ظنّ - حسب - خال - زعم", "جعل - صيّر - اتخذ - ترك", "كان - أصبح - أضحى"],c:0,e:"أفعال اليقين تفيد الجزم بمضمون الجملة."},
+{q:"من أفعال الرجحان الناصبة لمفعولين؟",options:["ظنّ - حسب - خال - زعم", "رأى - علم - وجد - درى", "جعل - صيّر - اتخذ", "إنّ - أنّ - لكنّ"],c:0,e:"أفعال الرجحان تفيد غلبة الظن لا اليقين التام."},
+{q:"من أفعال التحويل الناصبة لمفعولين؟",options:["جعل - صيّر - اتخذ - ترك", "ظنّ - حسب - خال", "رأى - علم - درى", "كان - أصبح - أمسى"],c:0,e:"أفعال التحويل تدل على تحويل الشيء من حال إلى حال."},
+{q:"إذا دخلت «ما» الزائدة الكافّة على «إنّ» فإنها تكفها عن؟",options:["العمل فتصبح إنما مهملة", "التقديم فقط", "النفي", "الاستفهام"],c:0,e:"إنما بعد دخول ما الكافة تصبح للحصر ولا تعمل عمل إنّ."},
+{q:"اسم كان الظاهر يُعرب؟",options:["اسم كان مرفوعًا", "خبر كان مرفوعًا", "اسم كان منصوبًا", "خبر كان منصوبًا"],c:0,e:"اسم كان يبقى مرفوعًا كحال المبتدأ الأصلي."},
+{q:"«أصبح الجوُّ باردًا» - كلمة «باردًا» تعرب؟",options:["خبر أصبح منصوبًا", "اسم أصبح مرفوعًا", "حالاً منصوبة", "تمييزًا منصوبًا"],c:0,e:"أصبح من أخوات كان تنصب الخبر."},
+{q:"«كان الطالبُ مجتهدًا» - كلمة «الطالب» تعرب؟",options:["اسم كان مرفوعًا", "خبر كان منصوبًا", "فاعلاً مرفوعًا", "مفعولاً به منصوبًا"],c:0,e:"الطالب هو المبتدأ الأصلي الذي أصبح اسم كان."},
+{q:"«لا» النافية للجنس تعمل عمل؟",options:["إنّ فتنصب الاسم وترفع الخبر بشروط", "كان فترفع الاسم وتنصب الخبر", "ظنّ فتنصب مفعولين", "لا شيء مما سبق"],c:0,e:"تشترك لا النافية للجنس مع إنّ في نوع العمل النحوي بشروط خاصة."},
+{q:"من شروط عمل «لا» النافية للجنس أن يكون اسمها؟",options:["نكرة متصلة بها مباشرة", "معرفة دائمًا", "مفصولاً عنها بفاصل", "جملة كاملة"],c:0,e:"لا تعمل لا النافية للجنس إلا إذا كان اسمها نكرة غير مفصولة عنها."},
+{q:"«لا رجلَ في الدار» - كلمة «رجلَ» تعرب؟",options:["اسم لا النافية للجنس مبنيًا على الفتح في محل نصب", "خبر لا مرفوعًا", "مبتدأ مرفوعًا", "فاعلاً مرفوعًا"],c:0,e:"الاسم المفرد النكرة بعد لا النافية للجنس يبنى على ما ينصب به."},
+{q:"أفعال المقاربة مثل «كاد» و«أوشك» و«كرب» تدل على؟",options:["قرب وقوع الخبر", "بداية الفعل", "رجاء وقوعه", "استحالة وقوعه"],c:0,e:"أفعال المقاربة تفيد أن الخبر قريب الحدوث."},
+{q:"أفعال الشروع مثل «شرع» و«أخذ» و«بدأ» و«طفق» تدل على؟",options:["البدء الفعلي في تنفيذ الخبر", "قرب الحدوث فقط", "رجاء الحدوث", "استحالة الحدوث"],c:0,e:"أفعال الشروع تفيد أن الفاعل بدأ فعلاً في تنفيذ مضمون الخبر."},
+{q:"أفعال الرجاء مثل «عسى» و«حرى» و«اخلولق» تدل على؟",options:["رجاء وقوع الخبر", "قرب وقوعه فقط", "البدء الفعلي فيه", "استحالة وقوعه"],c:0,e:"أفعال الرجاء تفيد الأمل في حدوث مضمون الخبر."},
+{q:"خبر أفعال المقاربة والشروع والرجاء يكون غالبًا؟",options:["جملة فعلية مضارعة مقترنة بأن أو مجردة منها", "اسمًا مفردًا فقط", "جملة اسمية فقط", "ظرفًا فقط"],c:0,e:"غالبًا يأتي خبر هذه الأفعال جملة فعلية مضارعة."},
+{q:"«عسى الطالب أن ينجح» - جملة «أن ينجح» تعرب في محل؟",options:["نصب خبر عسى", "رفع اسم عسى", "نصب مفعول به", "جر بحرف مقدر"],c:0,e:"الجملة الفعلية بعد أن المصدرية تسد مسد خبر عسى المنصوب محلاً."},
+{q:"«ما زال الجوُّ معتدلاً» - كلمة «معتدلاً» تعرب؟",options:["خبر ما زال منصوبًا", "اسم ما زال مرفوعًا", "حالاً منصوبة", "خبرًا مرفوعًا"],c:0,e:"ما زال من أخوات كان تنصب الخبر."},
+],
+
+asalib:[
+{q:"أسلوب النداء يتكون من أداة نداء و؟",options:["منادى", "خبر", "فاعل", "مفعول به"],c:0,e:"الركنان الأساسيان لأسلوب النداء هما الأداة والمنادى."},
+{q:"من أدوات النداء؟",options:["يا - أيا - هيا - أي - الهمزة", "هل - أم - كيف", "إن - لو - لولا", "لن - لم - لما"],c:0,e:"هذه أشهر أدوات النداء في العربية."},
+{q:"المنادى العلم المفرد يُبنى على ما يُرفع به، ويكون في محل؟",options:["نصب", "رفع", "جر", "جزم"],c:0,e:"المنادى المفرد العلم مبني لكنه في محل نصب على أنه مفعول به لفعل النداء المحذوف."},
+{q:"المنادى النكرة غير المقصودة يكون إعرابه؟",options:["منصوبًا لا مبنيًا", "مبنيًا على الضم", "مرفوعًا", "مجرورًا"],c:0,e:"خلافًا للنكرة المقصودة المبنية، تُعرب غير المقصودة منصوبة."},
+{q:"من أدوات الاستفهام؟",options:["هل - الهمزة - من - ما - متى - أين - كيف", "إن - لو - لولا - كلما", "يا - أيا - هيا", "الباء - الكاف - اللام"],c:0,e:"هذه أشهر أدوات الاستفهام."},
+{q:"«هل» تفيد الاستفهام عن مضمون الجملة كاملاً ويُجاب عنها بـ؟",options:["نعم أو لا", "تحديد الاسم المقصود", "تحديد الزمن", "تحديد المكان"],c:0,e:"هل أداة استفهام تصديقي يطلب بها تحديد وقوع الأمر من عدمه."},
+{q:"همزة الاستفهام يُطلب بها التصور أو؟",options:["التصديق", "النفي المطلق", "التمني", "الترجي"],c:0,e:"يمكن أن تفيد همزة الاستفهام طلب تعيين شيء (تصور) أو طلب الحكم بالوقوع أو عدمه (تصديق)."},
+{q:"أسلوب الشرط يتكون من أداة شرط وفعل شرط و؟",options:["جواب الشرط", "خبر", "حال", "تمييز"],c:0,e:"هذه الأركان الثلاثة أساس التركيب الشرطي."},
+{q:"من أدوات الشرط الجازمة؟",options:["إن - من - ما - متى - أين", "إذا - لو - لولا", "كلما - حيث", "لعلّ - ليت"],c:0,e:"هذه الأدوات تجزم فعلين هما فعل الشرط وجوابه."},
+{q:"من أدوات الشرط غير الجازمة؟",options:["إذا - لو - لولا - كلما", "إن - من - ما", "متى - أينما - حيثما", "أيّ - مهما"],c:0,e:"هذه الأدوات تفيد الشرط دون أن تجزم الفعل."},
+{q:"«لو» حرف شرط غير جازم يفيد؟",options:["امتناع الجواب لامتناع الشرط", "تحقق الجواب لتحقق الشرط", "الشك في الشرط", "التمني المطلق"],c:0,e:"لو تفيد أن الجواب لم يقع لعدم وقوع الشرط في الماضي غالبًا."},
+{q:"«لولا» حرف شرط يفيد؟",options:["امتناع الجواب لوجود الشرط", "امتناع الشرط لوجود الجواب", "تحقق الشرط والجواب معًا", "نفي الشرط والجواب معًا"],c:0,e:"لولا تدل على أن وجود الشرط منع وقوع الجواب."},
+{q:"أسلوب التعجب له صيغتان قياسيتان هما؟",options:["ما أفعلَه! وأفعِلْ به!", "ما أجمل! وكيف!", "هل وأي", "يا وأيا"],c:0,e:"هاتان الصيغتان الأكثر شيوعًا في التعجب القياسي."},
+{q:"في صيغة «ما أفعله» تُعرب «ما»؟",options:["نكرة تامة مبنية في محل رفع مبتدأ", "اسم استفهام", "اسمًا موصولاً", "حرف نفي"],c:0,e:"ما التعجبية اسم نكرة تامة بمعنى شيء عظيم، وهي مبتدأ."},
+{q:"أسلوب الاستثناء يتكون من مستثنى منه وأداة استثناء و؟",options:["مستثنى", "خبر", "حال", "مفعول لأجله"],c:0,e:"هذه الأركان الثلاثة الأساسية في تركيب الاستثناء."},
+{q:"أسلوب الإغراء يُستخدم لحث المخاطب على أمر محمود، والاسم المذكور فيه يُعرب؟",options:["مفعولاً به لفعل محذوف وجوبًا", "فاعلاً مرفوعًا", "مبتدأ مرفوعًا", "حالاً منصوبة"],c:0,e:"يُقدَّر الفعل المحذوف تقديرًا مناسبًا مثل: الزم أو احرص."},
+{q:"أسلوب التحذير يُستخدم لتنبيه المخاطب من أمر مكروه، والاسم فيه يُعرب أيضًا؟",options:["مفعولاً به لفعل محذوف وجوبًا", "فاعلاً مرفوعًا", "خبرًا مرفوعًا", "نائب فاعل"],c:0,e:"يُقدَّر الفعل المحذوف بما يناسب كـ: احذر أو اتقِ."},
+{q:"أسلوب المدح يُصاغ بفعلين جامدين هما؟",options:["نِعمَ وحبَّذا", "بئسَ ولا حبَّذا", "كان وأصبح", "ظنّ وحسب"],c:0,e:"نعم وحبذا من أساليب المدح المتعارف عليها."},
+{q:"أسلوب الذم يُصاغ بفعل جامد هو؟",options:["بئسَ", "نِعمَ", "حبَّذا", "كاد"],c:0,e:"بئس فعل جامد للذم يقابل نعم في المدح."},
+{q:"الفاعل بعد «نعم» و«بئس» يكون في الغالب؟",options:["معرفًا بأل أو مضافًا لما فيه أل", "نكرة مطلقة", "ضميرًا مستترًا دائمًا", "محذوفًا وجوبًا"],c:0,e:"الأصل في فاعل نعم وبئس أن يكون معرفًا بأل أو ما في حكمها."},
+{q:"أسلوب القسم يتكون من أداة قسم ومُقسَم به و؟",options:["جواب القسم", "فاعل", "مفعول لأجله", "حال"],c:0,e:"هذه الأركان الثلاثة الأساسية في جملة القسم."},
+{q:"من أدوات القسم؟",options:["الواو - الباء - التاء", "من - إلى - عن", "هل - الهمزة", "إن - لو"],c:0,e:"هذه الحروف الثلاثة تختص بجر المقسم به."},
+{q:"جواب القسم المثبت المضارع يُؤكد باللام و؟",options:["نون التوكيد", "تاء التأنيث", "همزة الاستفهام", "واو الجماعة"],c:0,e:"مثل: والله لأنجحنّ، اقترن الفعل باللام ونون التوكيد."},
+{q:"أسلوب الشرط الجازم يجزم فعلين هما؟",options:["فعل الشرط وجوابه", "فعل الشرط فقط", "جواب الشرط فقط", "المبتدأ والخبر"],c:0,e:"الأداة الجازمة تجزم كلا الفعلين معًا."},
+{q:"«متى تجتهدْ تنجحْ» - أداة الشرط «متى» تُعرب؟",options:["اسم شرط جازم مبني في محل نصب ظرف زمان", "حرف شرط جازم", "اسم استفهام", "ظرف زمان معرب غير جازم"],c:0,e:"متى من أسماء الشرط الجازمة التي تفيد الزمان."},
+{q:"الأصل في المنادى النكرة المقصودة أن يُبنى على؟",options:["ما يُرفع به في محل نصب", "الفتح دائمًا", "الكسر دائمًا", "السكون دائمًا"],c:0,e:"مثل: يا رجلُ أقبل، فالنكرة المقصودة تعامل معاملة العلم المفرد."},
+{q:"عند نداء لفظ الجلالة يجوز حذف حرف النداء والتعويض عنه بـ؟",options:["الميم المشددة في آخر اللفظ (اللهم)", "تكرار الأداة", "حرف جر", "فعل أمر"],c:0,e:"هذا من الأساليب السماعية الخاصة بلفظ الجلالة."},
+{q:"أسلوب الاختصاص يأتي فيه اسم منصوب بعد ضمير للتوكيد، ويُعرب هذا الاسم؟",options:["مفعولاً به لفعل محذوف وجوبًا تقديره أخصّ", "فاعلاً مرفوعًا", "مبتدأ مرفوعًا", "حالاً منصوبة"],c:0,e:"مثل: نحن العربَ أكرمُ الناس ضيافةً."},
+{q:"من أدوات الشرط الجازمة التي تفيد المكان؟",options:["أينما وحيثما", "متى وأيان", "من وما", "إن ولو"],c:0,e:"هاتان الأداتان من أسماء الشرط الجازمة الدالة على المكان."},
+{q:"أداة الشرط «إذا» تدخل غالبًا على الفعل الماضي لفظًا وتفيد زمن؟",options:["الاستقبال", "الحال", "الماضي المحض", "لا تفيد زمنًا"],c:0,e:"إذا الشرطية وإن دخلت على الماضي لفظًا فهي خالصة للمستقبل."},
+],
+
+mamnou:[
+{q:"الاسم الممنوع من الصرف لا يُنوَّن ولا يُجر بالكسرة إلا إذا؟",options:["أُضيف أو دخلت عليه أل التعريف", "كان نكرة", "كان جمعًا مذكرًا سالمًا", "كان مثنى"],c:0,e:"الإضافة ودخول أل يعيدان للممنوع من الصرف حكم المصروف في الجر."},
+{q:"الاسم الممنوع من الصرف يُجر بـ؟",options:["الفتحة نيابة عن الكسرة", "الكسرة الأصلية", "الياء", "الواو"],c:0,e:"من علامات الممنوع من الصرف جره بالفتحة إذا تجرد من أل والإضافة."},
+{q:"من صيغ منتهى الجموع الممنوعة من الصرف؟",options:["مفاعل ومفاعيل، مثل مساجد ومصابيح", "أفعُل، مثل أذرُع", "فِعال، مثل جبال", "فُعول، مثل بيوت"],c:0,e:"صيغة منتهى الجموع هي كل جمع تكسير بعد ألف تكسيره حرفان أو ثلاثة أوسطها ساكن."},
+{q:"الأعلام الأعجمية الزائدة على ثلاثة أحرف تُمنع من الصرف، مثل؟",options:["إبراهيم وإسماعيل", "نوح ولوط", "هند ودعد", "سعاد وزينب"],c:0,e:"زيادة الحروف في العلم الأعجمي عن ثلاثة تمنعه من الصرف."},
+{q:"الأعلام المؤنثة تُمنع من الصرف، مثل؟",options:["فاطمة وزينب وسعاد", "محمد وعليّ", "خالد وسعيد", "أحمد وعمر"],c:0,e:"العلمية مع التأنيث اللفظي أو المعنوي سبب من أسباب المنع من الصرف."},
+{q:"الأعلام على وزن «أفعل» تُمنع من الصرف، مثل؟",options:["أحمد وأكرم", "خالد وسعيد", "محمد وعليّ", "فاطمة وزينب"],c:0,e:"العلمية مع وزن الفعل (أفعل) سبب من أسباب المنع."},
+{q:"الصفة على وزن «أفعل» التي مؤنثها «فَعلاء» تُمنع من الصرف، مثل؟",options:["أحمر (مؤنثه حمراء)", "أفضل (مؤنثه فضلى أحيانًا مصروف)", "أكبر مضافًا", "أول معرفًا بأل"],c:0,e:"الوصفية مع وزن أفعل الذي مؤنثه فعلاء سبب من أسباب المنع من الصرف."},
+{q:"الأعداد على وزن «فُعال» أو «مَفعل» الدالة على التكرار تُمنع من الصرف، مثل؟",options:["ثُلاث ومَثنى", "واحد واثنان", "ثلاثة وأربعة", "عشرة وعشرون"],c:0,e:"هذه الصيغ العددية المعدولة عن أصلها تمنع من الصرف."},
+{q:"الأعلام المركبة تركيبًا مزجيًا تُمنع من الصرف، مثل؟",options:["بعلبك وحضرموت", "محمد بن زيد", "دار السلام", "أبو بكر"],c:0,e:"التركيب المزجي بين كلمتين لتكوين علم واحد سبب من أسباب المنع."},
+{q:"الأعلام الأعجمية الثلاثية الساكنة الوسط لا تُمنع من الصرف، مثل؟",options:["نوح ولوط", "إبراهيم وإسماعيل", "يوسف وإدريس أحيانًا", "هارون وموسى"],c:0,e:"الثلاثي الساكن الوسط من الأعلام الأعجمية يبقى مصروفًا."},
+{q:"صيغة منتهى الجموع هي كل جمع تكسير بعد ألف تكسيره؟",options:["حرفان أو ثلاثة أحرف أوسطها ساكن", "حرف واحد فقط", "أربعة أحرف متحركة", "لا شرط لعدد الحروف"],c:0,e:"هذا هو الضابط الصرفي لصيغة منتهى الجموع."},
+{q:"عدد «العدد» من واحد إلى عشرة يخالف المعدود في؟",options:["التذكير والتأنيث", "الإعراب فقط", "التعريف فقط", "الجمع والإفراد فقط"],c:0,e:"قاعدة المخالفة بين العدد المفرد (3-10) والمعدود من حيث النوع."},
+{q:"العدد من 11 إلى 19 (عدا 12) يوافق المعدود في؟",options:["التذكير والتأنيث في الجزأين", "المخالفة التامة", "الإعراب فقط", "التنوين فقط"],c:0,e:"خلافًا للعدد المفرد، توافق هذه الأعداد المركبة معدودها في النوع."},
+{q:"تمييز العدد من 3 إلى 10 يكون؟",options:["جمعًا مجرورًا بالإضافة", "مفردًا منصوبًا", "مفردًا مجرورًا", "جمعًا منصوبًا"],c:0,e:"مثل: خمسةُ كتبٍ، فالتمييز جمع مجرور بالإضافة."},
+{q:"تمييز العدد من 11 إلى 99 يكون؟",options:["مفردًا منصوبًا", "جمعًا مجرورًا", "مفردًا مجرورًا", "جمعًا منصوبًا"],c:0,e:"مثل: خمسةَ عشرَ كتابًا، فالتمييز مفرد منصوب."},
+{q:"تمييز العددين «مائة» و«ألف» يكون؟",options:["مفردًا مجرورًا بالإضافة", "جمعًا مجرورًا", "مفردًا منصوبًا", "جمعًا منصوبًا"],c:0,e:"مثل: مائةُ كتابٍ، فالتمييز مفرد مجرور بالإضافة."},
+{q:"العددان (١) و(٢) يُعربان في الجملة غالبًا؟",options:["توكيدًا أو صفة مطابقة للمعدود دون مخالفة في النوع", "تمييزًا منصوبًا دائمًا", "مضافًا إليه دائمًا", "حالاً منصوبة"],c:0,e:"لا يخالف الواحد والاثنان معدودهما في النوع كسائر أعداد المفرد."},
+{q:"صيغة «فَعلان» التي مؤنثها «فَعلى» تُمنع من الصرف، مثل؟",options:["عطشان (مؤنثه عطشى)", "سكران معرّفًا بأل", "غضبان مضافًا", "ريّان منونًا شذوذًا"],c:0,e:"وزن فعلان الذي مؤنثه فعلى وصفٌ ممنوع من الصرف."},
+{q:"الاسم الممنوع من الصرف يبقى معربًا لكنه يُمنع من؟",options:["التنوين والجر بالكسرة في حالة عدم الإضافة والتعريف", "الرفع بالضمة", "الإعراب بالكلية", "النصب بالفتحة"],c:0,e:"يظل الممنوع من الصرف معربًا، والمنع خاص بالتنوين والكسرة فقط."},
+{q:"الأعلام المختومة بألف التأنيث المقصورة أو الممدودة تُمنع من الصرف، مثل؟",options:["سلمى وصحراء", "هند ودعد", "سعاد وزينب", "فاطمة وآمنة"],c:0,e:"ألف التأنيث المقصورة أو الممدودة سبب مستقل للمنع من الصرف."},
+{q:"عند تمييز العدد «مائة» فإنه يكون مضافًا إلى اسم؟",options:["مفرد مجرور", "جمع مجرور", "مفرد منصوب", "جمع منصوب"],c:0,e:"مائة تضاف إلى مفرد مجرور مثل مائة كتابٍ."},
+{q:"«عندي خمسةُ كتبٍ» - كلمة «كتب» تُعرب؟",options:["تمييزًا مجرورًا بالإضافة", "تمييزًا منصوبًا", "مضافًا إليه منصوبًا", "فاعلاً مجرورًا"],c:0,e:"تمييز العدد خمسة (وهو من فئة 3-10) يكون جمعًا مجرورًا بالإضافة."},
+{q:"«عندي خمسةَ عشرَ كتابًا» - كلمة «كتابًا» تُعرب؟",options:["تمييزًا منصوبًا", "تمييزًا مجرورًا", "مضافًا إليه مجرورًا", "حالاً منصوبة"],c:0,e:"تمييز الأعداد المركبة (11-19) يكون مفردًا منصوبًا."},
+{q:"من علامات الاسم الممنوع من الصرف أنه لا يقبل التنوين إلا في حالة؟",options:["الضرورة الشعرية أحيانًا", "الإضافة دائمًا", "التعريف بأل دائمًا", "الجمع فقط"],c:0,e:"قد يُصرف الممنوع من الصرف استثناءً للضرورة الشعرية عند بعض الشعراء."},
+{q:"الأعداد المعطوفة مثل «واحد وعشرون» يُعرب فيها المعدود؟",options:["تمييزًا مفردًا منصوبًا", "تمييزًا جمعًا مجرورًا", "مضافًا إليه مجرورًا", "حالاً منصوبة"],c:0,e:"تعامل معاملة العقود فيكون تمييزها مفردًا منصوبًا كتمييز 11-99."},
+{q:"صيغتا «فَعالى» و«فَعائل» تندرجان ضمن؟",options:["صيغ منتهى الجموع الممنوعة من الصرف", "الجمع السالم المصروف", "المثنى الممنوع من الصرف", "الأسماء الخمسة"],c:0,e:"كلتا الصيغتين على وزن منتهى الجموع فتمنعان من الصرف."},
+{q:"الاسم الممنوع من الصرف في حالة الرفع يُعرب؟",options:["مرفوعًا بالضمة كالمصروف تمامًا", "مرفوعًا بالفتحة", "مرفوعًا بالواو دائمًا", "لا يُرفع أصلاً"],c:0,e:"لا فرق بين الممنوع والمصروف من الصرف في حالة الرفع، فكلاهما يرفع بالضمة."},
+{q:"العلمية مجتمعة مع أحد الأسباب التسعة (كالتأنيث أو العجمة أو الوزن) تجعل الاسم؟",options:["ممنوعًا من الصرف", "مبنيًا دائمًا", "مجزومًا دائمًا", "مرفوعًا دائمًا"],c:0,e:"لا يُمنع العلم من الصرف إلا إذا اجتمع مع سبب آخر من أسباب المنع."},
+{q:"الصفة وحدها إذا اجتمعت مع وزن خاص كـ«أفعل» أو «فعلان» تُمنع من الصرف دون الحاجة إلى؟",options:["العلمية", "التنكير", "الجمع", "الإفراد"],c:0,e:"خلافًا للأعلام التي تحتاج سببين، تُمنع بعض الصفات بسبب واحد فقط كالوزن."},
+{q:"العلم الأعجمي الثلاثي الساكن الوسط مثل «نوح» يُعامل معاملة؟",options:["الاسم المصروف فيُنون ويُجر بالكسرة", "الممنوع من الصرف فيُجر بالفتحة", "المبني على الفتح دائمًا", "جمع التكسير"],c:0,e:"استثني الأعجمي الثلاثي الساكن الوسط من المنع لخفته."},
+],
+
+imla:[
+{q:"الهمزة المتوسطة تُكتب حسب أقوى الحركتين بين حركتها وحركة ما قبلها، وترتيب قوة الحركات هو؟",options:["الكسرة ثم الضمة ثم الفتحة ثم السكون", "الفتحة ثم الضمة ثم الكسرة ثم السكون", "السكون ثم الفتحة ثم الضمة ثم الكسرة", "الضمة ثم الكسرة ثم الفتحة ثم السكون"],c:0,e:"هذا الترتيب هو أساس قاعدة كتابة الهمزة المتوسطة."},
+{q:"همزة «سُئِل» كُتبت على نبرة (ياء) لأن؟",options:["الكسرة أقوى الحركتين المجاورتين", "الضمة أقوى الحركتين", "الفتحة أقوى الحركتين", "السكون أقوى الحركتين"],c:0,e:"كُسرت الهمزة، والكسرة أقوى من الضمة، فكُتبت على ياء."},
+{q:"همزة «يؤمن» كُتبت على واو لأن؟",options:["الضمة أقوى من السكون قبلها", "الكسرة أقوى من الضمة", "الفتحة أقوى من الضمة", "السكون أقوى من الضمة"],c:0,e:"الهمزة مضمومة وما قبلها ساكن، والضمة أقوى فكتبت على واو."},
+{q:"همزة «سأل» كُتبت على ألف لأن؟",options:["الفتحة أقوى من السكون قبلها", "الضمة أقوى من الفتحة", "الكسرة أقوى من الفتحة", "السكون أقوى من الفتحة"],c:0,e:"الهمزة مفتوحة وما قبلها ساكن، والفتحة أقوى من السكون."},
+{q:"همزة الوصل تُنطق في أول الكلام وتسقط في الوصل، وتُرسم؟",options:["ألفًا دون رأس همزة (ا)", "ألفًا فوقها همزة دائمًا", "ياءً", "واوًا"],c:0,e:"تُرسم همزة الوصل ألفًا مجردة من رأس الهمزة تمييزًا لها عن همزة القطع."},
+{q:"همزة القطع تُنطق وتُكتب دائمًا سواء في أول الكلام أو وصله، وترسم؟",options:["ألفًا فوقها أو تحتها همزة (أ / إ)", "ألفًا مجردة دون همزة", "ياءً دون نقط", "واوًا مهموزة"],c:0,e:"همزة القطع ترسم برأس همزة فوق الألف أو تحتها بحسب حركتها."},
+{q:"من كلمات همزة الوصل الثابتة؟",options:["ابن واست وامرؤ", "إبراهيم وإسماعيل", "أحمد وأكرم", "أخذ وأمر"],c:0,e:"هذه من الكلمات السماعية المشهورة التي تبدأ بهمزة وصل."},
+{q:"التاء المربوطة تُكتب في آخر الاسم وتُنطق هاءً عند الوقف عليها، مثل؟",options:["مدرسة وفاطمة", "كتبت وذهبت", "بيت وصوت", "نبات وفرات"],c:0,e:"التاء المربوطة سمة أسماء غالبًا وتُلفظ هاءً عند الوقف."},
+{q:"التاء المفتوحة تبقى تاءً عند الوقف عليها، وتكون في الأفعال أو بعض الأسماء، مثل؟",options:["كتبتُ وبيت", "مدرسة وحديقة", "فاطمة وسعاد", "زينب وآمنة"],c:0,e:"التاء المفتوحة تُنطق تاءً في الوصل والوقف على السواء."},
+{q:"إذا كان أصل الألف اللينة في آخر الاسم الثلاثي واوًا كُتبت؟",options:["ألفًا قائمة، مثل عصا", "ألفًا مقصورة، مثل فتى", "ياءً، مثل رمى", "واوًا، مثل دعا خطأً"],c:0,e:"قاعدة كتابة الألف اللينة في الأسماء الثلاثية تعتمد على أصلها."},
+{q:"إذا كان أصل الألف اللينة في آخر الاسم الثلاثي ياءً كُتبت؟",options:["ألفًا مقصورة، مثل فتى", "ألفًا قائمة، مثل عصا", "واوًا", "تاءً مربوطة"],c:0,e:"يُرجع أصل الألف بالتثنية أو الجمع أو المصدر لمعرفة كتابتها."},
+{q:"الأفعال والأسماء الزائدة على ثلاثة أحرف تُكتب ألفها اللينة في آخرها غالبًا؟",options:["مقصورة (ياء)، مثل استدعى ومستشفى", "قائمة (ألف)، مثل استدعا", "تاءً مربوطة", "واوًا"],c:0,e:"الأصل في غير الثلاثي أن تُرسم الألف اللينة مقصورة إلا كلمات مستثناة."},
+{q:"علامة الترقيم التي تُستخدم للفصل بين جملتين تامتين مرتبطتين في المعنى هي؟",options:["الفاصلة المنقوطة (؛)", "الفاصلة (،)", "النقطة (.)", "النقطتان (:)"],c:0,e:"تفصل الفاصلة المنقوطة بين جملتين تامتين إحداهما سبب في الأخرى غالبًا."},
+{q:"علامة الترقيم التي توضع بعد انتهاء الجملة أو الفكرة تمامًا هي؟",options:["النقطة (.)", "الفاصلة (،)", "علامة الاستفهام (؟)", "الشرطة (-)"],c:0,e:"النقطة تدل على تمام المعنى ونهاية الجملة."},
+{q:"علامة الترقيم التي توضع بعد أسلوب الاستفهام هي؟",options:["علامة الاستفهام (؟)", "علامة التعجب (!)", "النقطتان (:)", "الفاصلة (،)"],c:0,e:"تختص علامة الاستفهام بجمل الاستفهام."},
+{q:"علامة الترقيم التي توضع بعد أسلوب التعجب أو الانفعال هي؟",options:["علامة التعجب (!)", "علامة الاستفهام (؟)", "الفاصلة المنقوطة (؛)", "القوسان ( )"],c:0,e:"تدل علامة التعجب على الانفعال أو الدهشة أو التعجب."},
+{q:"علامتا التنصيص « » تُستخدمان لـ؟",options:["حصر الكلام المنقول حرفيًا عن الغير", "الفصل بين جملتين تامتين", "حصر لفظ توضيحي", "الإشارة إلى حذف كلام"],c:0,e:"تدل علامتا التنصيص على أن الكلام بينهما منقول بنصه."},
+{q:"القوسان ( ) يُستخدمان لـ؟",options:["حصر لفظ يوضح أو يفسر ما قبله", "النقل الحرفي عن الغير", "الفصل بين الجمل التامة", "بيان نهاية الفكرة"],c:0,e:"يوضعان لتفسير لفظ غامض أو إضافة معلومة توضيحية."},
+{q:"النقطتان الرأسيتان (:) تُستخدمان غالبًا قبل؟",options:["القول المباشر أو التعداد أو التفصيل", "علامة الاستفهام", "النقطة النهائية", "الفاصلة المنقوطة"],c:0,e:"توضع النقطتان قبل الكلام المقول أو قبل تعداد عناصر."},
+{q:"علامة الحذف (...) تدل على؟",options:["كلام محذوف من النص الأصلي", "نهاية الجملة التامة", "استفهام مبطن", "تعجبًا مكتومًا"],c:0,e:"تشير النقاط الثلاث إلى أن جزءًا من النص لم يُذكر."},
+{q:"الشرطة (-) تُستخدم للفصل بين جملة معترضة أو بين رقمين، وتُسمى أيضًا؟",options:["الوصلة أو الشارحة", "الفاصلة المنقوطة", "علامة التنصيص", "القوس المعقوف"],c:0,e:"من أسماء الشرطة في بعض المصادر البلاغية: الوصلة."},
+{q:"كتابة الفعل المضارع المعتل الآخر بالألف مثل «يسعى» تكون ألفه؟",options:["مقصورة", "قائمة", "ممدودة بهمزة", "محذوفة تمامًا"],c:0,e:"الأفعال المعتلة الآخر بالألف من أصل يائي تُكتب ألفها مقصورة غالبًا."},
+{q:"اسم الإشارة «هذا» تُكتب ألفه؟",options:["قصيرة فوق الهاء (ألف خنجرية محذوفة خطًا في الأصل)", "ألفًا قائمة كاملة", "ألفًا ممدودة بهمزة", "تاءً مربوطة"],c:0,e:"من الكلمات السماعية التي تُكتب ألفها القصيرة رسمًا خاصًا فوق الحرف."},
+{q:"إذا وقعت «ابن» بين علمين وحُذف تنوين الأول، تُحذف همزتها خطًا، مثل؟",options:["محمد بن عبدالله", "الابن مطيع لوالديه", "ابنٌ صالح", "هذا ابن الجيران"],c:0,e:"شرط حذف همزة ابن أن تقع بين علمين مباشرة دون فاصل."},
+{q:"إذا لم تقع «ابن» بين علمين تُكتب همزتها كما في؟",options:["الابن مطيع لوالديه", "محمد بن عبدالله", "خالد بن الوليد", "عمر بن الخطاب"],c:0,e:"عند عدم توفر الشرط (الوقوع بين علمين) تبقى همزة ابن مكتوبة."},
+{q:"الواو الزائدة التي لا تُنطق بعد واو الجماعة في مثل «كتبوا» تُسمى؟",options:["الألف الفارقة (تُكتب ألفًا بعد الواو لا واوًا زائدة)", "واو العطف", "واو الحال", "واو القسم"],c:0,e:"تُزاد ألف بعد واو الجماعة في الفعل الماضي وتسمى الألف الفارقة."},
+{q:"الألف الفارقة تُزاد بعد واو الجماعة في الفعل لتفريقها عن؟",options:["واو أصلية في الكلمة كواو الجمع في أسماء مثل: هم دعوْا", "حركة الفتح", "التاء المربوطة", "همزة الوصل"],c:0,e:"الغرض من الألف الفارقة تمييز واو الجماعة عن أي واو أخرى مشابهة في الرسم."},
+{q:"كلمة «مائة» تُكتب بألف زائدة بعد الميم رغم عدم نطقها، وهذا يُعد؟",options:["رسمًا اصطلاحيًا قديمًا متعارفًا عليه", "خطأ إملائيًا شائعًا يجب تصحيحه دائمًا", "قاعدة قياسية تنطبق على كل الكلمات المشابهة", "لا وجود لهذه الظاهرة في الإملاء العربي"],c:0,e:"توارثت المصاحف والكتب رسم مائة بالألف رغم عدم النطق بها."},
+{q:"عند كتابة الأعداد المركبة مثل «ثلاثة عشر» فإن الرسم الصحيح يكون؟",options:["بفصل الكلمتين دون همزة وصل بينهما", "بدمج الكلمتين في كلمة واحدة", "بوضع شرطة إلزامية بين الكلمتين", "بحذف الكلمة الثانية"],c:0,e:"تُكتب الأعداد المركبة من 11 إلى 19 كلمتين منفصلتين."},
+{q:"الهمزة في أول الكلمة إذا كانت همزة المضارعة في الفعل (أفعل) تُكتب؟",options:["همزة قطع", "همزة وصل", "محذوفة تمامًا", "على السطر دون رأس"],c:0,e:"همزة المضارعة من همزات القطع الثابتة النطق والكتابة."},
+],
+
+modari:[
+{q:"الفعل المضارع يُرفع ما لم يسبقه ناصب أو جازم، وعلامة رفعه إذا كان صحيح الآخر؟",options:["الضمة الظاهرة", "الفتحة الظاهرة", "السكون", "حذف النون"],c:0,e:"الأصل في الفعل المضارع الرفع، وعلامته الضمة الظاهرة إن كان صحيح الآخر."},
+{q:"إذا كان الفعل المضارع معتل الآخر بالألف، فإن علامة رفعه؟",options:["الضمة المقدرة للتعذر", "الضمة الظاهرة", "الفتحة الظاهرة", "حذف حرف العلة"],c:0,e:"يتعذر ظهور الضمة على الألف فتُقدَّر."},
+{q:"من نواصب الفعل المضارع الحروف؟",options:["أنْ، لَنْ، كَيْ، حتى، لام التعليل", "لم، لما، لا الناهية", "إنْ، مَنْ، ما الشرطية", "قد، السين، سوف"],c:0,e:"هذه من أشهر أحرف نصب الفعل المضارع التي تفيد معانيَ مختلفة."},
+{q:"حرف النصب الذي يفيد النفي في المستقبل هو؟",options:["لَنْ", "لَمْ", "لَمَّا", "لا الناهية"],c:0,e:"لَنْ تنصب الفعل المضارع وتفيد نفي وقوعه في المستقبل."},
+{q:"حرف النصب الذي يفيد التعليل (السببية) هو؟",options:["كَيْ", "حتى", "لَنْ", "إذَنْ"],c:0,e:"كي من أحرف النصب التي تفيد التعليل، وتُسمى كي التعليلية."},
+{q:"لام التعليل الناصبة للفعل المضارع تنصبه؟",options:["بأن مضمرة وجوبًا بعدها", "بنفسها مباشرة", "بأن مضمرة جوازًا", "بحذف النون"],c:0,e:"لام التعليل تنصب الفعل المضارع بأن مضمرة وجوبًا بعدها."},
+{q:"حرف (حتى) الناصب للمضارع يفيد؟",options:["الغاية (بمعنى إلى أن) أو التعليل (بمعنى كي)", "النفي المطلق", "الشرط والجزاء", "التوكيد فقط"],c:0,e:"حتى الناصبة تفيد الغاية أو التعليل بحسب السياق."},
+{q:"إذَنْ تنصب الفعل المضارع بشروط منها؟",options:["أن تكون مصدَّرة وتدل على الاستقبال ويتصل بها الفعل", "أن تسبقها لام التعليل دائمًا", "أن تقترن بـ(لا) الناهية", "أن يكون الفعل ماضيًا"],c:0,e:"إذن تنصب المضارع إذا كانت في صدر الكلام ودالة على الاستقبال متصلة بالفعل."},
+{q:"واو المعية الناصبة للمضارع تفيد؟",options:["المصاحبة، وتسبقها جملة", "الترتيب والتعقيب", "النفي", "الشرط"],c:0,e:"واو المعية تنصب المضارع بعدها بأن مضمرة وجوبًا، وتدل على المصاحبة."},
+{q:"فاء السببية الناصبة للمضارع تقع؟",options:["بعد نفي أو طلب وتفيد أن ما بعدها سبب لما قبله", "في أول الجملة دائمًا", "بعد الفعل الماضي فقط", "بعد الاسم المرفوع"],c:0,e:"فاء السببية تنصب المضارع الواقع جوابًا لنفي أو طلب، وتفيد السببية."},
+{q:"إذا كان المضارع من الأفعال الخمسة، فإن علامة نصبه؟",options:["حذف النون", "الفتحة الظاهرة", "السكون", "الضمة"],c:0,e:"الأفعال الخمسة تُنصب وتُجزم بحذف النون، وتُرفع بثبوتها."},
+{q:"من أدوات الجزم التي تجزم فعلاً واحدًا؟",options:["لَمْ، لَمَّا، لام الأمر، لا الناهية", "إنْ، مَنْ، مهما", "أنْ، لَنْ، كَيْ", "الواو، الفاء، ثم"],c:0,e:"هذه الأدوات الأربع تجزم فعلاً مضارعًا واحدًا فقط ولا تحتاج جوابًا."},
+{q:"(لَمْ) حرف جزم يفيد؟",options:["نفي حدوث الفعل في الماضي وقلب زمنه إلى المضي", "نفي الفعل في المستقبل", "طلب الفعل", "التوكيد"],c:0,e:"لم تنفي الفعل المضارع وتقلب زمنه إلى الماضي."},
+{q:"الفرق بين (لا الناهية) و(لا النافية) أن الناهية؟",options:["تدخل على الفعل المضارع فقط وتجزمه", "تدخل على الاسم والفعل ولا تؤثر في الإعراب", "لا تفيد الطلب مطلقًا", "تدخل على الفعل الماضي"],c:0,e:"لا الناهية تختص بالدخول على المضارع فتجزمه، بخلاف لا النافية التي لا عمل لها."},
+{q:"من أدوات الشرط الجازمة التي تجزم فعلين (الشرط والجواب)؟",options:["إنْ، مَنْ، ما، مهما، مَتى", "لَمْ، لَمَّا", "لام الأمر", "لا الناهية"],c:0,e:"أدوات الشرط الجازمة تجزم فعل الشرط وجوابه معًا."},
+{q:"الحرف الوحيد من أدوات الشرط الجازمة (وليس اسمًا) هو؟",options:["إنْ", "مَنْ", "مَا", "مَهْمَا"],c:0,e:"إنْ حرف شرط جازم، أما باقي الأدوات فأسماء شرط."},
+{q:"(مَنْ) الشرطية الجازمة تُستعمل غالبًا؟",options:["للعاقل", "لغير العاقل", "للزمان", "للمكان"],c:0,e:"من الشرطية تفيد الشرط في العاقل غالبًا."},
+{q:"جواب الشرط يجب اقترانه بالفاء في مواضع منها إذا كان؟",options:["جملة اسمية", "فعلاً مضارعًا صالحًا للجزم", "فعلاً ماضيًا متصرفًا صالحًا للجزم بلا تصدير بأداة", "مصدرًا مؤولاً"],c:0,e:"من مواضع وجوب اقتران جواب الشرط بالفاء أن يكون جملة اسمية."},
+{q:"جزم المضارع الواقع في جواب الطلب (كالأمر) يكون؟",options:["إذا كان الطلب سببًا في حدوث الجواب", "دائمًا بلا شرط", "ممتنعًا مطلقًا", "خاصًا بالنهي فقط"],c:0,e:"يجزم المضارع في جواب الطلب إذا فُهم منه معنى الشرط وكان الطلب سببًا للجواب."},
+{q:"إذا عُطف فعل مضارع على فعل مضارع مجزوم قبله، فإن حكمه؟",options:["الجزم عطفًا على المجزوم قبله", "الرفع وجوبًا", "النصب وجوبًا", "البناء"],c:0,e:"يجزم المضارع المعطوف على مجزوم تبعًا له."},
+{q:"الأفعال الخمسة هي كل مضارع اتصلت به؟",options:["ألف الاثنين أو واو الجماعة أو ياء المخاطبة", "تاء التأنيث الساكنة", "نون التوكيد فقط", "تاء الفاعل"],c:0,e:"هذا هو الضابط الدقيق لتحديد الأفعال الخمسة."},
+{q:"علامة رفع الأفعال الخمسة؟",options:["ثبوت النون", "حذف النون", "الضمة الظاهرة", "السكون"],c:0,e:"الأفعال الخمسة تُرفع بثبوت النون وتُنصب وتُجزم بحذفها."},
+{q:"مثال «لن يهملَ الطالبُ واجبَه» الفعل «يهمل» فيه منصوب بـ؟",options:["لَنْ", "لَمْ", "لام الأمر", "لا الناهية"],c:0,e:"لن حرف نصب ونفي واستقبال."},
+{q:"مثال «اجتهدْ لتنجحَ» الفعل «تنجح» منصوب بـ؟",options:["أنْ مضمرة وجوبًا بعد لام التعليل", "لَنْ", "إذَنْ", "واو المعية"],c:0,e:"لام التعليل تنصب المضارع بعدها بأن مضمرة وجوبًا."},
+{q:"مثال «لا تهملْ دروسَك» الفعل «تهمل» مجزوم بـ؟",options:["لا الناهية", "لا النافية", "لَمْ", "لَمَّا"],c:0,e:"لا الناهية تجزم الفعل المضارع وتفيد طلب الكف عن الفعل."},
+{q:"الفرق بين (لَمْ) و(لَمَّا) في الجزم أن (لَمَّا)؟",options:["يغلب اتصال نفيها بالحاضر ويجوز حذف الفعل بعدها", "لا تجزم الفعل المضارع مطلقًا", "تختص بالأمر", "تدخل على الاسم فقط"],c:0,e:"لَمَّا تفيد نفي الفعل متصلاً بزمن التكلم، ويجوز حذف الفعل بعدها لدليل."},
+{q:"مثال «مَن يجتهدْ ينجحْ» فعل الشرط وجوابه هما؟",options:["يجتهد ويَنجح، وكلاهما مجزوم", "يجتهد مرفوع وينجح مجزوم", "كلاهما منصوب", "كلاهما مبني"],c:0,e:"أداة الشرط الجازمة تجزم فعل الشرط وجوابه معًا."},
+{q:"مثال «إنْ تَجتهدوا تَنجحوا» علامة جزم الفعلين هي؟",options:["حذف النون؛ لأنهما من الأفعال الخمسة", "السكون", "حذف حرف العلة", "الفتحة"],c:0,e:"الفعلان من الأفعال الخمسة فتُجزمان بحذف النون."},
+{q:"مثال «لم يدعُ المهملُ إلى غيره» علامة جزم الفعل المعتل الآخر بالواو؟",options:["حذف حرف العلة", "السكون الظاهر", "حذف النون", "الفتحة"],c:0,e:"الفعل المعتل الآخر يُجزم بحذف حرف العلة."},
+{q:"مثال «الطلاب لن يتركوا القتال حتى النصر» إعراب «حتى النصر» يوضح أن حتى هنا؟",options:["حرف جر لا حرف نصب؛ لأن ما بعدها اسم", "حرف نصب للفعل المضارع", "حرف عطف", "حرف جزم"],c:0,e:"حتى تكون حرف جر إذا دخلت على اسم، وحرف نصب إذا دخلت على فعل مضارع."},
+],
+
+hal:[
+{q:"الحال في اصطلاح النحاة وصف؟",options:["نكرة فضلة منصوب يبين هيئة صاحبه وقت وقوع الفعل", "معرفة أصلية في الجملة", "مرفوع دائمًا وركن أساسي", "مجرور بحرف جر دائمًا"],c:0,e:"هذا هو التعريف الدقيق للحال عند النحاة."},
+{q:"صاحب الحال هو؟",options:["الاسم الذي تبين الحال هيئته، ويكون معرفة غالبًا", "الفعل الذي سبق الحال", "أداة الحال", "المفعول المطلق"],c:0,e:"صاحب الحال هو الاسم الذي تصف الحال هيئته عند وقوع الفعل."},
+{q:"من شروط الحال أن تكون؟",options:["نكرة، وبعد تمام الكلام، وصاحبها معرفة", "معرفة دائمًا", "قبل تمام الكلام", "جملة اسمية فقط"],c:0,e:"هذه هي الشروط الثلاثة الأساسية للحال."},
+{q:"مثال «ظهر القمرُ هلالًا» الحال «هلالًا» بيّنت هيئة؟",options:["الفاعل (القمر)", "المفعول به", "المبتدأ", "الخبر"],c:0,e:"الحال هنا جاءت من الفاعل لتبين هيئته وقت الظهور."},
+{q:"مثال «أبصرتُ النجومَ متلألئةً» الحال «متلألئة» جاءت من؟",options:["المفعول به", "الفاعل", "المضاف إليه", "الاسم المجرور"],c:0,e:"يجوز أن تأتي الحال من المفعول به مبينة هيئته."},
+{q:"مثال «قابل أحمدُ صديقَه مسرورَيْن» الحال هنا بيّنت هيئة؟",options:["الفاعل والمفعول به معًا", "الفاعل وحده", "المفعول وحده", "المضاف إليه"],c:0,e:"قد تأتي الحال مثناة لتبين هيئة الفاعل والمفعول معًا."},
+{q:"الحال المفردة هي؟",options:["اسم نكرة منصوب ليس جملة ولا شبه جملة", "جملة فعلية فقط", "جملة اسمية فقط", "شبه جملة دائمًا"],c:0,e:"الحال المفردة تقابل الحال الجملة وشبه الجملة."},
+{q:"مثال «شاهدنا المبارزة جالسَيْن» الحال «جالسين» نوعها؟",options:["حال مفردة اسم فاعل", "حال جملة فعلية", "حال جملة اسمية", "حال شبه جملة"],c:0,e:"جالسين اسم فاعل منصوب، وهي حال مفردة."},
+{q:"مثال «رأيت الطفلَ يقرأ القرآنَ» الحال هنا؟",options:["جملة فعلية في محل نصب حال", "جملة اسمية", "حال مفردة", "شبه جملة"],c:0,e:"الجملة الفعلية (يقرأ القرآن) وقعت في محل نصب حال من الطفل."},
+{q:"مثال «جاء الناجحُ وجهُه مبتسمٌ» الحال هنا؟",options:["جملة اسمية في محل نصب حال", "جملة فعلية", "حال مفردة", "شبه جملة ظرف"],c:0,e:"الجملة الاسمية (وجهه مبتسم) وقعت حالاً من الناجح."},
+{q:"من شروط الحال الجملة أن يكون صاحبها؟",options:["معرفة", "نكرة", "ضميرًا متصلاً فقط", "مصدرًا مؤولاً"],c:0,e:"لا بد أن يكون صاحب الحال الجملة معرفة."},
+{q:"لا بد أن تشتمل الجملة الحالية على رابط يربطها بصاحبها، ومن أنواع هذا الرابط؟",options:["الضمير أو الواو (واو الحال) أو كلاهما", "أداة الشرط", "حرف الجر وحده", "حرف النفي"],c:0,e:"الرابط بين الجملة الحالية وصاحبها يكون ضميرًا أو واو الحال أو الاثنين معًا."},
+{q:"مثال «وصلتُ إلى مكة والشمسُ مشرقةٌ» الرابط هنا هو؟",options:["واو الحال", "الضمير المستتر فقط", "حرف الجر", "أداة الاستثناء"],c:0,e:"واو الحال تربط الجملة الاسمية بصاحب الحال هنا."},
+{q:"شبه الجملة الحالية تتكون من؟",options:["ظرف أو جار ومجرور متعلق بمحذوف حال", "فعل وفاعل فقط", "مبتدأ وخبر فقط", "أداة شرط وجوابها"],c:0,e:"شبه الجملة (الظرف أو الجار والمجرور) قد تقع حالاً متعلقة بمحذوف تقديره حال."},
+{q:"مثال «رأيت الهلال بين السحاب» شبه الجملة «بين السحاب» في محل؟",options:["نصب حال", "رفع خبر", "جر بالإضافة", "نصب مفعول به"],c:0,e:"شبه الجملة (الجار والمجرور أو الظرف) قد تقع حالاً."},
+{q:"يجوز أن يأتي صاحب الحال نكرة إذا؟",options:["تقدمت الحال عليه أو كانت النكرة مسوَّغة بمسوغ", "كان الفعل ماضيًا دائمًا", "كانت الحال جملة اسمية", "حُذف الفعل"],c:0,e:"الأصل تعريف صاحب الحال، ويجوز تنكيره في حالات خاصة كتقدم الحال أو وجود مسوغ."},
+{q:"مثال «قال ربنا إننا نخاف أن يفرط علينا أو أن يطغى» يبين أن الحال قد تأتي من؟",options:["نائب الفاعل أو الفاعل في جملة فعلية", "المبتدأ فقط", "المضاف إليه فقط", "التمييز"],c:0,e:"الحال تأتي من الفاعل أو نائب الفاعل أو المفعول أو غيرها بحسب موقع صاحبها."},
+{q:"مثال «وخُلق الإنسانُ ضعيفًا» الحال «ضعيفًا» جاءت من؟",options:["نائب الفاعل (الإنسان)", "الفاعل الظاهر", "المفعول به الثاني", "التمييز"],c:0,e:"جاءت الحال هنا من نائب الفاعل في الفعل المبني للمجهول."},
+{q:"مثال «ادخلوها بسلام آمنين» الحال «آمنين» جاءت من؟",options:["الضمير (واو الجماعة) في الفعل", "الاسم الظاهر بسلام", "المفعول المطلق", "التمييز"],c:0,e:"يجوز أن تأتي الحال من الضمير المتصل بالفعل."},
+{q:"مثال «وهذا صراطُ ربك مستقيمًا» الحال «مستقيمًا» جاءت من؟",options:["الخبر (المقدر) لصراط ربك", "الفاعل", "المفعول به", "المضاف إليه"],c:0,e:"قد تأتي الحال مما يشبه الخبر في تركيب الجملة."},
+{q:"مثال «إليه مرجعكم جميعًا وعدَ الله حقًّا» الحال هنا «حقًّا» جاءت من؟",options:["الاسم المجرور بالضمير قبله", "الفاعل الظاهر", "التمييز", "البدل"],c:0,e:"يجوز أن تأتي الحال من الاسم المجرور في بعض التراكيب."},
+{q:"إعراب الحال المفردة دائمًا؟",options:["منصوب", "مرفوع", "مجرور", "مبني"],c:0,e:"الحال المفردة تُعرب منصوبة دائمًا مهما اختلفت علامة نصبها."},
+{q:"إذا كانت الحال مثنى، فإن علامة نصبها؟",options:["الياء", "الفتحة", "الكسرة", "الألف"],c:0,e:"المثنى يُنصب بالياء نيابة عن الفتحة."},
+{q:"مثال «جاء محمد مبتسمًا» نوع الحال هنا؟",options:["حال مفردة من الفاعل", "حال جملة فعلية", "حال جملة اسمية", "حال شبه جملة"],c:0,e:"مبتسمًا اسم فاعل مفرد منصوب حال من الفاعل محمد."},
+{q:"الحال التي تأتي جملة فعلية فعلها مضارع مثبت، لا يقترن الرابط فيها غالبًا بـ؟",options:["الواو، بل يكتفى بالضمير", "الضمير", "لا شيء مما ذكر", "كلا الرابطين معًا وجوبًا"],c:0,e:"الجملة الفعلية المضارعية المثبتة تكون حالاً دون واو غالبًا، ويكفي فيها الضمير الرابط."},
+{q:"مثال «رجع الجنودُ منتصرين» صاحب الحال هو؟",options:["الجنود (الفاعل)", "منتصرين", "رجع", "لا صاحب لها"],c:0,e:"الجنود هو صاحب الحال الذي بيّنت الحال هيئته."},
+{q:"الوظيفة البلاغية الأساسية للحال في الجملة هي؟",options:["بيان هيئة صاحبها عند وقوع الفعل زيادة في الإيضاح", "تأكيد الفعل", "بيان العدد", "الدلالة على الزمان فقط"],c:0,e:"الحال تزيد الجملة وضوحًا ببيان الهيئة التي كان عليها صاحبها."},
+{q:"مثال «فسدت التفاحة نصفها» نوع الحال «نصفها» جملة أم مفردة؟",options:["حال مفردة (اسم مضاف لضمير)", "حال جملة اسمية", "حال جملة فعلية", "حال شبه جملة"],c:0,e:"نصفها اسم مفرد مضاف منصوب حال، وليس جملة."},
+],
+
+istithna:[
+{q:"الاستثناء هو إخراج اسم بعد أداة الاستثناء من حكم؟",options:["المستثنى منه", "المستثنى نفسه", "الفعل السابق", "الجملة كلها"],c:0,e:"الاستثناء إخراج الاسم الواقع بعد أداته من حكم ما قبله."},
+{q:"أركان أسلوب الاستثناء ثلاثة هي؟",options:["مستثنى منه، وأداة استثناء، ومستثنى", "فاعل ومفعول وأداة", "مبتدأ وخبر وأداة", "مستثنى وأداة فقط"],c:0,e:"لا يكتمل أسلوب الاستثناء إلا بهذه الأركان الثلاثة."},
+{q:"المستثنى منه قد يكون؟",options:["مذكورًا أو غير مذكور في الكلام", "مذكورًا دائمًا فقط", "محذوفًا وجوبًا دائمًا", "لا يُعرب"],c:0,e:"قد يُذكر المستثنى منه في الكلام أو يُحذف حسب السياق."},
+{q:"أداة الاستثناء (إلّا) من حيث النوع؟",options:["حرف مبني لا محل له من الإعراب", "اسم معرب", "فعل ماضٍ", "ظرف مكان"],c:0,e:"إلّا حرف استثناء مبني على السكون لا محل له من الإعراب."},
+{q:"من أدوات الاستثناء التي تكون أسماء؟",options:["غير وسوى", "إلّا", "خلا وعدا وحاشا فقط", "الواو"],c:0,e:"غير وسوى اسمان يُعرَبان حسب موقعهما، ويُضاف إليهما المستثنى."},
+{q:"إذا كان الكلام تامًّا موجبًا (مثبتًا) فإن حكم المستثنى بـ«إلّا»؟",options:["وجوب النصب على الاستثناء", "وجوب الرفع", "وجوب الجر", "جواز البدلية فقط"],c:0,e:"في الكلام التام الموجب يجب نصب المستثنى بإلّا."},
+{q:"إذا كان الكلام تامًّا منفيًّا فإن حكم المستثنى بـ«إلّا»؟",options:["يجوز فيه النصب على الاستثناء أو الإتباع على البدلية", "يجب نصبه فقط", "يجب رفعه فقط", "يجب جره فقط"],c:0,e:"في التام المنفي يجوز نصب المستثنى على الاستثناء أو إتباعه بدلاً من المستثنى منه."},
+{q:"إذا كان الكلام ناقصًا منفيًّا (مفرَّغًا) فإن المستثنى؟",options:["يُعرب حسب موقعه في الجملة كأن إلّا غير موجودة", "يجب نصبه دائمًا", "يجب رفعه دائمًا", "يُبنى على الفتح"],c:0,e:"في الأسلوب المفرَّغ يُعرب ما بعد إلّا حسب موقعه الأصلي في الجملة."},
+{q:"مثال «ما رأيتُ إلّا محمدًا» إعراب «محمدًا»؟",options:["مفعول به منصوب (أسلوب مفرَّغ)", "مستثنى منصوب على الاستثناء", "بدل مرفوع", "فاعل مرفوع"],c:0,e:"الكلام ناقص منفي فيُعرب ما بعد إلّا حسب موقعه، وهنا مفعول به."},
+{q:"مثال «حضر الطلابُ إلّا زيدًا» إعراب «زيدًا»؟",options:["مستثنى منصوب وجوبًا", "بدل مرفوع", "فاعل مرفوع", "مجرور"],c:0,e:"الكلام تام موجب فيجب نصب المستثنى."},
+{q:"الاستثناء بـ(غير) و(سوى) يكون المستثنى بعدهما؟",options:["مضافًا إليه مجرورًا دائمًا", "منصوبًا دائمًا", "مرفوعًا دائمًا", "مبنيًا"],c:0,e:"غير وسوى يُضاف كل منهما إلى المستثنى فيكون مجرورًا بالإضافة."},
+{q:"إعراب (غير) و(سوى) نفسيهما يكون؟",options:["حسب حكم المستثنى بإلّا في نفس الموضع", "منصوبًا دائمًا لا غير", "مرفوعًا دائمًا لا غير", "مجرورًا دائمًا"],c:0,e:"تأخذان حكم إعراب المستثنى بإلّا: النصب وجوبًا أو جوازًا أو الإعراب حسب الموقع."},
+{q:"مثال «حضر الطلاب غيرَ زيد» إعراب «غير»؟",options:["مستثنى منصوب وعلامة نصبه الفتحة", "مضاف إليه مجرور", "فاعل مرفوع", "نعت مرفوع"],c:0,e:"الكلام تام موجب فتُنصب غير وجوبًا وتكون مضافة لما بعدها."},
+{q:"(خلا، عدا، حاشا) يجوز أن تكون؟",options:["أحرف جر أو أفعالاً ماضية جامدة", "أسماء معربة فقط", "أفعالاً مضارعة", "حروف عطف"],c:0,e:"لهذه الأدوات حالتان: حرف جر، أو فعل ماضٍ جامد ناصب لمفعوله."},
+{q:"إذا أُعربت (خلا) حرف جر، فإن ما بعدها؟",options:["اسم مجرور", "مفعول به منصوب", "فاعل مرفوع", "خبر مرفوع"],c:0,e:"إذا كانت حرف جر جرَّت ما بعدها."},
+{q:"إذا أُعربت (عدا) فعلاً ماضيًا جامدًا، فإن ما بعدها؟",options:["مفعول به منصوب، وفاعلها ضمير مستتر", "اسم مجرور", "فاعل مرفوع", "نعت مجرور"],c:0,e:"إذا كانت فعلاً ماضيًا نصبت ما بعدها على المفعولية، وفاعلها ضمير مستتر تقديره هو."},
+{q:"مثال «حضر الطلابُ عدا محمدٍ» إعراب «محمد» على اعتبار عدا حرف جر؟",options:["اسم مجرور بعدا", "مفعول به منصوب", "فاعل مرفوع", "بدل مرفوع"],c:0,e:"إذا اعتُبرت عدا حرف جر جرّت ما بعدها."},
+{q:"مثال «حضر الطلابُ عدا محمدًا» إعراب «محمدًا» على اعتبار عدا فعلاً؟",options:["مفعول به منصوب", "اسم مجرور", "فاعل مرفوع", "نعت منصوب"],c:0,e:"إذا اعتُبرت عدا فعلاً ماضيًا جامدًا نصبت ما بعدها مفعولاً به."},
+{q:"إذا تقدم المستثنى بـ(إلّا) على المستثنى منه فإن إعرابه؟",options:["يجب نصبه على الاستثناء", "يجوز فيه الرفع فقط", "يجب جره", "يُحذف وجوبًا"],c:0,e:"تقدم المستثنى على المستثنى منه من مواضع وجوب النصب على الاستثناء."},
+{q:"مثال «ما فعلوه إلّا قليلٌ منهم» رفع «قليل» جاء على اعتبار إلّا هنا؟",options:["بمعنى بدل من كل (على قراءة الرفع)", "أداة نصب لا محل لها", "حرف جر", "حرف عطف"],c:0,e:"في بعض القراءات يجوز رفع ما بعد إلّا على أنه بدل من الاسم السابق."},
+{q:"الأسلوب المفرَّغ من أساليب الاستثناء هو ما اجتمع فيه؟",options:["النفي وعدم ذكر المستثنى منه", "الإثبات وذكر المستثنى منه", "التقديم والتأخير فقط", "الجزم والشرط"],c:0,e:"المفرَّغ هو الكلام المنفي الذي لم يُذكر فيه المستثنى منه، فيُعرب ما بعد إلّا حسب موقعه."},
+{q:"مثال «وما محمدٌ إلّا رسولٌ» إعراب «رسول»؟",options:["خبر مرفوع (أسلوب مفرَّغ)", "مستثنى منصوب", "بدل منصوب", "حال منصوبة"],c:0,e:"الكلام ناقص منفي، فيُعرب رسول خبرًا مرفوعًا للمبتدأ محمد."},
+{q:"مثال «ما جاء أحدٌ إلّا محمدٌ» إعراب «محمد»؟",options:["بدل مرفوع من أحد أو مستثنى منصوب", "مفعول به منصوب فقط", "مضاف إليه مجرور", "خبر منصوب"],c:0,e:"في التام المنفي يجوز البدلية أو النصب على الاستثناء."},
+{q:"استعمال (خلا وعدا وحاشا) أفعالاً جامدة يعني أنها؟",options:["لا تتصرف ولا يُشتق منها مضارع أو أمر", "أفعال متصرفة عادية", "أسماء لا أفعال", "حروف مبنية فقط"],c:0,e:"الفعل الجامد هو ما لزم صورة واحدة كالماضي هنا، ولا يُصرَّف منه مضارع أو أمر."},
+{q:"مثال «حاشا لله» يفيد؟",options:["التنزيه، وهو استعمال خاص بحاشا", "الاستثناء العادي فقط", "التوكيد", "النداء"],c:0,e:"من استعمالات حاشا الخاصة التنزيه كما في التعبير المشهور حاشا لله."},
+{q:"الفرق الأساسي بين (إلّا) وبقية أدوات الاستثناء أنها؟",options:["الأداة الأصلية التي تُقاس عليها بقية الأدوات", "اسم متصرف", "فعل جامد", "حرف عطف"],c:0,e:"إلّا هي الأداة الأصلية والأكثر استعمالاً في أساليب الاستثناء."},
+{q:"مثال «ما نجح الطلاب إلّا المجتهدَ» يبيّن أن الكلام؟",options:["تام منفي فيجوز النصب أو الإتباع", "تام مثبت فيجب النصب", "ناقص منفي فيُعرب حسب الموقع", "ناقص مثبت"],c:0,e:"وجود المستثنى منه (الطلاب) مع النفي يجعل الكلام تامًا منفيًا."},
+{q:"مثال «هل رأيتَ سوى زيدٍ» إعراب «سوى»؟",options:["مفعول به منصوب وعلامة نصبه الفتحة المقدرة (أسلوب مفرَّغ استفهامي)", "مستثنى منصوب وجوبًا", "بدل مرفوع", "مضاف إليه"],c:0,e:"الاستفهام هنا بمنزلة النفي فيكون الكلام مفرَّغًا، وتُعرب سوى حسب موقعها."},
+],
+
+tawabi:[
+{q:"التوابع في النحو هي الأسماء التي؟",options:["تتبع ما قبلها في الإعراب رفعًا ونصبًا وجرًّا", "تُعرب دائمًا بعلامة مستقلة عما قبلها", "تُبنى دائمًا بصرف النظر عما قبلها", "تسبق متبوعها دائمًا"],c:0,e:"التابع يأخذ إعراب ما قبله سواء كان مرفوعًا أو منصوبًا أو مجرورًا."},
+{q:"تنقسم التوابع إلى أربعة أنواع هي؟",options:["النعت، والبدل، والتوكيد، والعطف", "الفاعل، والمفعول، والحال، والتمييز", "المبتدأ، والخبر، والنعت، والحال", "البدل، والحال، والتمييز، والنداء"],c:0,e:"هذه هي الأنواع الأربعة الأساسية للتوابع في النحو العربي."},
+{q:"النعت (الصفة) تابع يُذكر بعد المنعوت لبيان؟",options:["صفة فيه", "مرادفه", "ضده", "عدده فقط"],c:0,e:"النعت يوضح صفة من صفات الاسم الذي قبله (المنعوت)."},
+{q:"يطابق النعت المنعوت في أربعة أشياء هي؟",options:["الإعراب، والعدد، والنوع، والتعريف أو التنكير", "الإعراب فقط", "العدد فقط", "التعريف فقط"],c:0,e:"هذه الأوجه الأربعة هي أساس مطابقة النعت لمنعوته."},
+{q:"ينقسم النعت من حيث لفظه إلى؟",options:["مفرد، وجملة، وشبه جملة", "حقيقي وسببي فقط", "معرفة ونكرة فقط", "متبوع وتابع"],c:0,e:"هذا تقسيم النعت باعتبار لفظه لا باعتبار علاقته بالمنعوت."},
+{q:"النعت الحقيقي هو ما دل على صفة في؟",options:["نفس متبوعه", "اسم بعده مرتبط بالمنعوت", "الفعل السابق", "المفعول به"],c:0,e:"النعت الحقيقي يصف المنعوت ذاته لا شيئًا مرتبطًا به."},
+{q:"النعت السببي هو ما دل على صفة في اسم بعده له؟",options:["علاقة (ارتباط) بالمنعوت غالبًا عبر ضمير", "لا علاقة له بالمنعوت مطلقًا", "نفس إعراب المنعوت دائمًا", "معنى مضاد للمنعوت"],c:0,e:"النعت السببي يصف اسمًا مرتبطًا بالمنعوت، ويتصل به ضمير يعود على المنعوت."},
+{q:"مثال «جاء طالبٌ مجتهدٌ أخوه» فإن «مجتهد» نعت؟",options:["سببي؛ لأنه وصف صفة في اسم بعده (أخوه) مرتبط بالمنعوت", "حقيقي؛ لأنه وصف الطالب نفسه", "جملة اسمية", "شبه جملة"],c:0,e:"مجتهد وصفت أخوه لا الطالب نفسه، والضمير في أخوه عائد على طالب."},
+{q:"من أحكام النعت السببي أنه يكون؟",options:["مفردًا دائمًا", "جملة دائمًا", "شبه جملة دائمًا", "مثنى أو جمعًا حسب المنعوت"],c:0,e:"النعت السببي يلزم الإفراد دائمًا مهما كان المنعوت مثنى أو جمعًا."},
+{q:"النعت الجملة يجب أن يكون صاحبه (المنعوت)؟",options:["نكرة", "معرفة", "ضميرًا متصلاً", "مصدرًا"],c:0,e:"من شروط النعت الجملة أن يكون المنعوت نكرة، بخلاف الحال التي يكون صاحبها معرفة."},
+{q:"التوكيد تابع يُذكر لتقوية حكم متبوعه، وينقسم إلى؟",options:["توكيد معنوي وتوكيد لفظي", "توكيد اسمي وفعلي فقط", "توكيد حقيقي وسببي", "توكيد مفرد وجملة فقط"],c:0,e:"هذان هما النوعان الأساسيان للتوكيد في النحو العربي."},
+{q:"من ألفاظ التوكيد المعنوي؟",options:["كل، جميع، نفس، عين، كلا، كلتا، عامة، أجمع", "الواو والفاء وثم", "إلّا وغير وسوى", "قد والسين وسوف"],c:0,e:"هذه الألفاظ المعينة تفيد التوكيد المعنوي إذا أضيفت لضمير يعود على المؤكَّد."},
+{q:"من شروط عمل ألفاظ التوكيد المعنوي أن تُضاف إلى؟",options:["ضمير يعود على المؤكَّد", "اسم نكرة منفصل عن المؤكد", "فعل مضارع", "حرف جر"],c:0,e:"لا بد أن يتصل بألفاظ التوكيد المعنوي ضمير عائد على المؤكَّد."},
+{q:"مثال «حضر الطالبُ نفسُه» إعراب «نفسه»؟",options:["توكيد معنوي مرفوع", "بدل مرفوع", "نعت مرفوع", "حال منصوبة"],c:0,e:"نفسه هنا توكيد معنوي مرفوع تبعًا للمؤكَّد المرفوع (الطالب)."},
+{q:"لفظا (كلا وكلتا) يفيدان التوكيد مع؟",options:["المثنى المذكر والمؤنث على الترتيب", "الجمع فقط", "المفرد فقط", "الجمع والمثنى معًا"],c:0,e:"كلا للمثنى المذكر وكلتا للمثنى المؤنث في التوكيد."},
+{q:"ألفاظ (أجمع، جمعاء، أجمعون، جمعاوات) توكيد يفيد؟",options:["التعميم والشمول، ولا تُضاف إلى ضمير", "التخصيص", "الاستثناء", "البدلية"],c:0,e:"هذه الألفاظ تفيد الشمول ولا تُضاف إلى ضمير خلافًا لبقية ألفاظ التوكيد المعنوي."},
+{q:"التوكيد اللفظي هو؟",options:["تكرار اللفظ نفسه سواء كان اسمًا أو فعلاً أو حرفًا أو جملة", "استخدام لفظ مرادف للمؤكَّد", "استخدام ضمير عائد على المؤكَّد", "حذف المؤكَّد وإبقاء التوكيد"],c:0,e:"التوكيد اللفظي هو إعادة اللفظ ذاته سواء اسمًا أو فعلاً أو حرفًا أو جملة."},
+{q:"مثال «جاء الحقُّ جاء الحقُّ» تكرار الجملة هنا يُعرب؟",options:["توكيد لفظي للجملة الأولى", "توكيد معنوي", "بدل جملة", "نعت جملة"],c:0,e:"تكرار الجملة بأكملها يُعد توكيدًا لفظيًا للجملة السابقة."},
+{q:"البدل تابع يُذكر بعد اسم قبله؟",options:["ليوضحه ويكون هو المقصود بالحكم دون واسطة", "ليخالفه في الحكم", "ليُعرب إعرابًا مستقلًا عنه", "ليكون فاعلاً له"],c:0,e:"البدل هو التابع المقصود بالحكم فعلاً دون واسطة، والاسم قبله يُمهّد له."},
+{q:"يتبع البدل المبدل منه في؟",options:["الإعراب (رفعًا ونصبًا وجرًّا)", "التعريف فقط", "العدد فقط", "النوع فقط"],c:0,e:"البدل يأخذ إعراب المبدل منه أيًا كان."},
+{q:"أقسام البدل الرئيسة ثلاثة هي؟",options:["مطابق، وبعض من كل، واشتمال", "حقيقي، وسببي، ومفرد", "لفظي، ومعنوي، وجملة", "معرفة، ونكرة، وضمير"],c:0,e:"هذه هي أقسام البدل المعروفة في هذا الباب."},
+{q:"بدل المطابق (بدل الكل من الكل) هو ما تساوى فيه؟",options:["البدل والمبدل منه في الدلالة على نفس الشيء", "البدل جزءًا من المبدل منه", "البدل مما يشتمل عليه المبدل منه", "البدل مغايرًا تمامًا للمبدل منه"],c:0,e:"في البدل المطابق يدل البدل والمبدل منه على مسمى واحد."},
+{q:"بدل بعض من كل يشترط فيه أن؟",options:["يتصل بالبدل ضمير يعود على المبدل منه ويطابقه في النوع والعدد", "يكون البدل مساويًا للمبدل منه تمامًا", "لا يتصل به أي ضمير", "يكون البدل مغايرًا للمبدل منه بالكلية"],c:0,e:"لا بد من ضمير رابط يعود على المبدل منه في بدل بعض من كل."},
+{q:"مثال «قرأتُ الكتابَ نصفَه» إعراب «نصفه»؟",options:["بدل بعض من كل منصوب", "بدل مطابق مرفوع", "بدل اشتمال مجرور", "نعت منصوب"],c:0,e:"نصفه جزء من الكتاب فهو بدل بعض من كل."},
+{q:"بدل الاشتمال هو ما كان البدل فيه؟",options:["مما يشتمل عليه المبدل منه وليس جزءًا منه، وغالبًا معنى", "جزءًا حقيقيًا محسوسًا من المبدل منه", "مساويًا تمامًا للمبدل منه", "غير مرتبط بالمبدل منه إطلاقًا"],c:0,e:"بدل الاشتمال يدل على معنى يشتمل عليه المبدل منه دون أن يكون جزءًا منه."},
+{q:"مثال «أعجبني المعلمُ علمُه» إعراب «علمه»؟",options:["بدل اشتمال مرفوع", "بدل بعض من كل مرفوع", "بدل مطابق منصوب", "توكيد معنوي"],c:0,e:"العلم صفة يشتمل عليها المعلم وليس جزءًا منه، فهو بدل اشتمال."},
+{q:"العطف تابع يتوسط بينه وبين متبوعه؟",options:["أحد حروف العطف", "أداة استثناء", "أداة شرط", "حرف نداء"],c:0,e:"هذا هو ما يميز العطف عن باقي التوابع؛ وجود حرف العطف بينهما."},
+{q:"من حروف العطف التي تفيد الجمع دون ترتيب؟",options:["الواو", "الفاء", "ثم", "حتى"],c:0,e:"الواو تفيد الجمع والمشاركة بين المعطوف والمعطوف عليه دون مراعاة الترتيب."},
+{q:"من حروف العطف التي تفيد الترتيب والتعقيب (بلا مهلة)؟",options:["الفاء", "الواو", "أم", "لكن"],c:0,e:"الفاء تفيد ترتيب المعطوف على المعطوف عليه مباشرة بلا فاصل زمني."},
+{q:"حرف العطف (ثم) يفيد؟",options:["الترتيب مع التراخي (وجود مهلة زمنية)", "الترتيب بلا مهلة", "التخيير", "الإضراب"],c:0,e:"ثم تفيد الترتيب والتعقيب مع وجود فاصل زمني بين المعطوفين."},
+{q:"حرف العطف (بل) يفيد؟",options:["الإضراب، أي إثبات الحكم لما بعدها ونفيه عمّا قبلها", "التخيير", "الإباحة", "الغاية"],c:0,e:"بل حرف إضراب ينقل الحكم مما قبلها إلى ما بعدها."},
+{q:"حرف العطف (لكنْ) يستعمل للاستدراك بشرط أن؟",options:["يُسبق بنفي أو نهي ولا يقترن بالواو ولا يكون المعطوف جملة", "يُسبق بإثبات دائمًا", "يقترن بالواو وجوبًا", "يكون ما بعده جملة"],c:0,e:"لكن العاطفة لها شروط منها سبقها بنفي أو نهي وعدم اقترانها بالواو."},
+{q:"العطف بحرف (حتى) يفيد؟",options:["الغاية والتدريج", "الإضراب", "الاستدراك", "التخيير"],c:0,e:"حتى العاطفة تفيد أن المعطوف غاية في القوة أو الضعف بالنسبة للمعطوف عليه."},
+],
+
+mushtaqqat:[
+{q:"إعمال المشتقات يعني أن بعض المشتقات تعمل عمل؟",options:["الفعل الذي اشتُقت منه فترفع أو تنصب", "الحرف فتُبنى", "الاسم الجامد فلا تعمل شيئًا", "أداة الشرط"],c:0,e:"المشتقات العاملة (كاسم الفاعل واسم المفعول) تعمل عمل أفعالها."},
+{q:"المصدر يعمل عمل فعله فيرفع فاعلاً وينصب مفعولاً به إذا كان؟",options:["نائبًا عن فعله أو مضافًا أو مقترنًا بأل بشروط", "جامدًا لا فعل له", "مبنيًا للمجهول دائمًا", "مثنى أو جمعًا فقط"],c:0,e:"إعمال المصدر عمل فعله له شروط منها أن يكون نائبًا عن فعله أو مضافًا لفاعله أو مجردًا من أل."},
+{q:"اسم الفاعل يعمل عمل فعله فيرفع الفاعل، وينصب مفعولاً به إذا كان الفعل؟",options:["متعديًا", "لازمًا فقط", "جامدًا", "ماضيًا فقط"],c:0,e:"اسم الفاعل ينصب مفعولاً به إذا كان مشتقًا من فعل متعدٍّ."},
+{q:"يُصاغ اسم الفاعل من الفعل الثلاثي على وزن؟",options:["فاعل", "مُفعِل", "مُفتعِل", "فعّال"],c:0,e:"وزن فاعل هو القياسي لصياغة اسم الفاعل من الثلاثي."},
+{q:"يُصاغ اسم الفاعل من غير الثلاثي على وزن المضارع مع؟",options:["إبدال حرف المضارعة ميمًا مضمومة وكسر ما قبل الآخر", "إبقاء حرف المضارعة كما هو", "حذف آخر حرف من الفعل", "إضافة تاء في آخره"],c:0,e:"هذه هي القاعدة القياسية لصياغة اسم الفاعل من غير الثلاثي."},
+{q:"من شروط عمل اسم الفاعل العامل أن يأتي؟",options:["مقترنًا بأل، أو نكرة مسبوقًا بنفي أو استفهام أو مخبرًا عنه أو حالاً أو نعتًا وغيرها", "معرفة بالإضافة فقط", "مبنيًا دائمًا", "جامدًا لا يُشتق"],c:0,e:"اسم الفاعل يعمل بشروط أهمها اقترانه بأل أو اعتماده على نفي أو استفهام أو غيرها."},
+{q:"إذا كان اسم الفاعل مقترنًا بـ(أل) فإنه يعمل؟",options:["بلا شروط إضافية", "بشرط سبقه بنفي فقط", "بشرط كونه مصدرًا مؤولًا", "لا يعمل مطلقًا"],c:0,e:"اسم الفاعل المقترن بأل يعمل عمل فعله دون حاجة لشروط أخرى."},
+{q:"اسم المفعول يعمل عمل فعله المبني للمجهول فيرفع؟",options:["نائب فاعل", "فاعلاً", "مفعولاً به", "مبتدأ"],c:0,e:"اسم المفعول يعمل عمل الفعل المبني للمجهول فيرفع نائب فاعل لا فاعلاً."},
+{q:"مثال «الأمرُ مقضيٌّ حكمُه» إعراب «حكمه»؟",options:["نائب فاعل لاسم المفعول مرفوع", "مفعول به منصوب", "فاعل مرفوع", "خبر مرفوع"],c:0,e:"حكمه نائب فاعل لاسم المفعول (مقضي) الذي يعمل عمل فعله المبني للمجهول."},
+{q:"صيغة المبالغة تُصاغ غالبًا من الفعل الثلاثي للدلالة على؟",options:["كثرة حدوث الفعل أو المبالغة في الصفة", "قلة حدوث الفعل", "المضي المطلق دون تكرار", "النفي"],c:0,e:"صيغ المبالغة تدل على كثرة وقوع الفعل من صاحبها."},
+{q:"من أشهر أوزان صيغ المبالغة الخمسة؟",options:["مِفعال، فعّال، فَعول، فَعيل، فَعِل", "فاعل، مفعول، أفعل", "مُفتعِل، مُنفعِل", "فُعْلان، فَعْلان"],c:0,e:"هذه الأوزان الخمسة هي أشهر صيغ المبالغة القياسية."},
+{q:"مثال «الله غفّارٌ ذنوبَ التائبين» إعراب «ذنوب»؟",options:["مفعول به لصيغة المبالغة (غفّار) منصوب", "فاعل مرفوع", "نائب فاعل", "مضاف إليه"],c:0,e:"صيغة المبالغة غفّار عملت عمل فعلها ونصبت مفعولاً به."},
+{q:"الصفة المشبهة تُشتق من الفعل الثلاثي؟",options:["اللازم للدلالة على صفة ثابتة ملازمة لصاحبها", "المتعدي للدلالة على الحدوث المتجدد", "الرباعي المزيد", "المبني للمجهول فقط"],c:0,e:"الصفة المشبهة تدل على صفة ثابتة دائمة بخلاف اسم الفاعل الذي يدل على الحدوث والتجدد."},
+{q:"من صيغ الصفة المشبهة القياسية للدلالة على اللون؟",options:["أَفْعَل ومؤنثها فَعْلاء", "فاعل", "مفعول", "فعّال"],c:0,e:"وزن أفعل للمذكر وفعلاء للمؤنث من أشهر أوزان الصفة المشبهة الدالة على اللون."},
+{q:"معمول الصفة المشبهة إذا كان نكرة، فإن إعرابه الوحيد الجائز؟",options:["النصب على التمييز", "الرفع على الفاعلية فقط", "الجر بالإضافة فقط", "النصب على المفعولية فقط"],c:0,e:"إذا كان معمول الصفة المشبهة نكرة تعيّن نصبه على التمييز."},
+{q:"إذا كان معمول الصفة المشبهة معرفة، فإن أوجه إعرابه الجائزة هي؟",options:["الرفع على الفاعلية، أو النصب على شبه المفعولية، أو الجر بالإضافة", "النصب على التمييز فقط", "الجر بحرف جر مقدر فقط", "البناء على الفتح"],c:0,e:"لمعمول الصفة المشبهة المعرفة ثلاثة أوجه إعرابية جائزة."},
+{q:"اسم التفضيل اسم مشتق من الفعل على وزن؟",options:["أَفْعَل للمذكر وفُعْلى للمؤنث", "فاعل ومفعول", "فَعّال وفَعول", "مُفعِل ومُفعَل"],c:0,e:"هذا هو الوزن القياسي لصياغة اسم التفضيل."},
+{q:"من شروط صياغة اسم التفضيل (أفعل التفضيل) قياسيًا أن يكون الفعل؟",options:["ثلاثيًا تامًا متصرفًا مثبتًا مبنيًا للمعلوم قابلاً للتفاوت وليس دالًا على لون أو عيب", "رباعيًا مزيدًا دائمًا", "مبنيًا للمجهول", "جامدًا لا يتصرف"],c:0,e:"هذه هي الشروط الثمانية المعروفة لصوغ اسم التفضيل قياسيًا."},
+{q:"اسم التفضيل لا ينصب مفعولاً به مطلقًا، وإنما يرفع؟",options:["فاعلاً ضميرًا مستترًا غالبًا", "نائب فاعل", "مفعولاً مطلقًا فقط", "مبتدأ"],c:0,e:"اسم التفضيل يرفع فاعلاً هو غالبًا ضمير مستتر يعود على الموصوف."},
+{q:"مثال «محمدٌ أقصرُ من زيدٍ» الفاعل المستتر في «أقصر» تقديره؟",options:["هو، يعود على محمد", "أنتَ", "نحن", "هي، يعود على زيد"],c:0,e:"اسم التفضيل هنا رفع ضميرًا مستترًا تقديره هو يعود على محمد."},
+{q:"أوجه استعمال اسم التفضيل الأساسية أن يأتي؟",options:["مجردًا من أل والإضافة، أو مضافًا، أو مقترنًا بأل", "معرفة بالإضافة فقط", "نكرة دون إضافة أو أل مطلقًا", "مبنيًا دائمًا على الفتح"],c:0,e:"هذه الأوجه الثلاثة هي الاستعمالات الأساسية لاسم التفضيل في العربية."},
+{q:"إذا اقترن اسم التفضيل بأل، فإنه يطابق موصوفه في؟",options:["التذكير والتأنيث والإفراد والتثنية والجمع", "التذكير فقط", "الإفراد فقط", "لا يطابقه في شيء"],c:0,e:"اسم التفضيل المقترن بأل يطابق موصوفه في جميع أوجه المطابقة."},
+{q:"اسم المصدر يعمل عمل المصدر فيما عدا أنه؟",options:["لم يستوفِ جميع حروف فعله بخلاف المصدر", "لا يدل على الحدث إطلاقًا", "لا يُضاف أبدًا", "يختص بالأفعال اللازمة فقط"],c:0,e:"اسم المصدر يدل على الحدث كالمصدر لكنه ينقص عنه حرفًا أو أكثر من حروف الفعل دون تعويض."},
+{q:"مثال «مِن قُبلة الرجل امرأتَه الوضوءُ» إعراب «امرأته»؟",options:["مفعول به لاسم المصدر (قُبلة) منصوب", "فاعل لاسم المصدر مرفوع", "مضاف إليه مجرور", "بدل من قبلة"],c:0,e:"اسم المصدر (قبلة) عمل عمل المصدر (تقبيل) فنصب مفعولاً به."},
+{q:"يشترك اسم الفاعل واسم المفعول وصيغة المبالغة في أنها؟",options:["تعمل عمل الفعل المشتقة منه برفع أو نصب المعمول", "لا تعمل شيئًا أبدًا", "أفعال جامدة", "حروف مبنية"],c:0,e:"هذه المشتقات الثلاثة من المشتقات العاملة عمل أفعالها بشروط."},
+{q:"الفرق الجوهري بين اسم الفاعل والصفة المشبهة أن اسم الفاعل يدل على؟",options:["الحدوث والتجدد بخلاف الصفة المشبهة الدالة على الثبوت", "الثبوت الدائم فقط", "المستقبل فقط", "الماضي فقط"],c:0,e:"اسم الفاعل يدل على حدوث الفعل وتجدده، بينما الصفة المشبهة تدل على صفة ثابتة ملازمة."},
+{q:"صياغة اسم التفضيل من فعل غير مستوفٍ لشروطه القياسية تكون بالتوسل بـ؟",options:["فعل مساعد مستوفٍ للشروط مثل أشدّ أو أكثر مع مصدر الفعل الأصلي", "استخدام الفعل كما هو دون تغيير", "تحويله إلى اسم مفعول", "حذف الفعل بالكلية"],c:0,e:"إذا لم يستوفِ الفعل شروط صوغ التفضيل يُتوسل بفعل مساعد كأشد وأكثر مع المصدر."},
+],
+
+nidaa:[
+{q:"حروف النداء المتفق عليها هي؟",options:["يا، أيا، هيا، أي، الهمزة", "يا، لا، إن، أن، لكن", "يا، ثم، الفاء، الواو، حتى", "أي، إذ، إذا، لو، لولا"],c:0,e:"هذه هي حروف النداء الخمسة المعروفة في اللغة العربية."},
+{q:"أكثر حروف النداء استعمالًا وأشملها هو؟",options:["يا", "أيا", "هيا", "الهمزة"],c:0,e:"يا حرف نداء عام يُستعمل لنداء القريب والبعيد."},
+{q:"حرف النداء الذي يُنادى به القريب عادة هو؟",options:["الهمزة", "أيا", "هيا", "يا"],c:0,e:"الهمزة تختص بنداء القريب لخفتها ووضوح صوتها القصير."},
+{q:"من حروف النداء التي تُستعمل لنداء البعيد؟",options:["أيا وهيا", "الهمزة", "يا فقط", "أي فقط"],c:0,e:"أيا وهيا يُنادى بهما البعيد لطول مدهما الصوتي."},
+{q:"المنادى العَلَم المفرد يُبنى على؟",options:["الضم في محل نصب", "الفتح في محل نصب", "الكسر في محل جر", "السكون في محل رفع"],c:0,e:"العلم المفرد المنادى مبني على الضم لأنه كان مرفوعًا قبل النداء."},
+{q:"في «يا محمدُ أقبلْ» تُعرب كلمة «محمد»؟",options:["منادى مبني على الضم في محل نصب", "منادى منصوب بالفتحة", "فاعل مرفوع", "مفعول به منصوب"],c:0,e:"العلم المفرد المنادى مبني على الضم في محل نصب."},
+{q:"النكرة المقصودة في النداء تُبنى على؟",options:["الضم في محل نصب", "الفتح في محل نصب", "الكسر", "لا تُبنى بل تُعرب"],c:0,e:"النكرة المقصودة تشبه العلم في تعيينها فتُبنى على الضم."},
+{q:"مثال النكرة المقصودة في النداء؟",options:["«يا رجلُ أقبل» (ينادى رجلًا معينًا حاضرًا)", "«يا رجلاً أقبل»", "«يا عبدَ الله»", "«يا طالعًا جبلًا»"],c:0,e:"النداء موجّه إلى رجل معين حاضر فصار مقصودًا مبنيًا على الضم."},
+{q:"النكرة غير المقصودة في النداء تكون؟",options:["معربة منصوبة", "مبنية على الضم", "مبنية على الفتح", "مبنية على الكسر"],c:0,e:"لعدم تعيين المنادى فإنها تبقى معربة منصوبة."},
+{q:"مثال النكرة غير المقصودة؟",options:["«يا غافلًا انتبه» (لأي غافل)", "«يا محمدُ»", "«يا رجلُ»", "«يا أيها الرجل»"],c:0,e:"النداء هنا لا يقصد شخصًا بعينه فهو نكرة غير مقصودة منصوبة."},
+{q:"المنادى المضاف يكون إعرابه؟",options:["معربًا منصوبًا", "مبنيًا على الضم", "مبنيًا على الفتح", "مبنيًا على الكسر"],c:0,e:"المضاف لا يُبنى في النداء بل يبقى معربًا منصوبًا."},
+{q:"في «يا عبدَ الله» تُعرب «عبد»؟",options:["منادى منصوب وهو مضاف", "منادى مبني على الضم", "مفعول به منصوب", "خبر مرفوع"],c:0,e:"عبد مضاف إلى لفظ الجلالة فيكون منادى معربًا منصوبًا."},
+{q:"الشبيه بالمضاف هو المنادى الذي؟",options:["اتصل به شيء من تمام معناه", "أُضيف إلى ضمير فقط", "كان علمًا مفردًا", "كان نكرة مقصودة"],c:0,e:"الشبيه بالمضاف يتصل به معمول يكمل معناه فيُنصب كالمضاف."},
+{q:"مثال المنادى الشبيه بالمضاف؟",options:["«يا طالعًا جبلًا»", "«يا محمدُ»", "«يا رجلُ»", "«يا عبدَ الله»"],c:0,e:"«جبلًا» معمول لـ«طالعًا» فأشبه المضاف ونُصب."},
+{q:"إذا نودي اسم معرّف بـ«أل» وجب؟",options:["الإتيان بـ«أيها» أو «أيتها» قبله", "حذف حرف النداء", "تنوينه", "جره بالكسرة"],c:0,e:"لا يجتمع حرف النداء مع «أل» مباشرة فتوسّط بينهما «أيها/أيتها»."},
+{q:"في «يا أيها الناسُ» تُعرب «أيها»؟",options:["منادى مبني على الضم", "نعتًا منصوبًا", "بدلًا مجرورًا", "مفعولًا به"],c:0,e:"«أيها» هي المنادى المبني على الضم، و«الناس» بعده نعت له."},
+{q:"عند نداء لفظ الجلالة «الله» يجوز أن يقال؟",options:["«يا الله» أو «اللهم» بتعويض الميم", "«يا اللهم» بالجمع بين يا والميم", "«أيا الله» فقط", "«هيا الله» فقط"],c:0,e:"إما ذكر «يا» وحدها، أو حذفها وتعويضها بميم مشددة في آخر اللفظ."},
+{q:"الميم المشددة في «اللهم» تفيد؟",options:["التعويض عن حرف النداء المحذوف", "التوكيد اللفظي فقط", "الجمع", "التصغير"],c:0,e:"حُذف حرف النداء وعُوّض عنه بالميم المشددة في آخر الكلمة."},
+{q:"المنادى المندوب هو المنادى؟",options:["المتفجَّع عليه أو المتوجَّع منه", "المعرَّف بأل", "المضاف إلى ياء المتكلم", "المرخَّم"],c:0,e:"الندبة نداء للمتفجع عليه كأنه بعيد يستحق التفجع."},
+{q:"من أدوات الندبة؟",options:["وا (وقد تستعمل يا)", "أيا وحدها", "أي وحدها", "الهمزة وحدها"],c:0,e:"«وا» هي الأداة الأصلية للندبة، وقد تستعمل «يا» أحيانًا بقرينة."},
+{q:"مثال المنادى المندوب؟",options:["«وا إسلاماه»", "«يا محمدُ»", "«يا رجلُ»", "«يا عبدَ الله»"],c:0,e:"النداء هنا للتفجع على الإسلام فهو منادى مندوب."},
+{q:"الترخيم في باب النداء هو؟",options:["حذف آخر المنادى تخفيفًا في النطق", "حذف حرف النداء", "إضافة تاء التأنيث", "تكرار المنادى"],c:0,e:"يُحذف الحرف الأخير من المنادى العلم طلبًا للتخفيف."},
+{q:"مثال الترخيم في النداء؟",options:["«يا فاطمُ» بدلًا من «يا فاطمة»", "«يا فاطمةُ»", "«يا فاطمتاه»", "«وا فاطمتاه»"],c:0,e:"حُذفت التاء من آخر «فاطمة» ترخيمًا فصارت «يا فاطمُ»."},
+{q:"يجوز حذف حرف النداء إذا؟",options:["دل السياق عليه ولم يقع لبس", "كان المنادى نكرة غير مقصودة", "كان المنادى مضافًا فقط", "لا يجوز حذفه مطلقًا"],c:0,e:"يُحذف حرف النداء لدلالة السياق عليه بوضوح دون التباس."},
+{q:"مثال حذف حرف النداء؟",options:["«يوسفُ أعرض عن هذا» (والأصل يا يوسف)", "«يا يوسفُ أعرض»", "«أيا يوسفُ»", "«هيا يوسفُ»"],c:0,e:"حُذف حرف النداء وبقي المنادى مبنيًا على الضم دالًا عليه."},
+{q:"إذا أُضيف المنادى إلى ياء المتكلم مثل «يا ربي» يجوز فيه؟",options:["إثبات الياء أو حذفها مع الكسر أو قلبها ألفًا", "النصب بالفتحة فقط", "البناء على الضم فقط", "الجزم"],c:0,e:"توجد أوجه متعددة جائزة في نداء المضاف إلى ياء المتكلم."},
+{q:"في أسلوب الاستغاثة يُستخدم حرف النداء؟",options:["يا", "أيا", "هيا", "أي"],c:0,e:"الاستغاثة نوع من النداء يُستعمل فيه «يا» غالبًا."},
+{q:"مثال أسلوب الاستغاثة؟",options:["«يا للهِ للمظلومين»", "«يا محمدُ»", "«يا رجلُ»", "«وا إسلاماه»"],c:0,e:"المستغاث به «الله» مجرور باللام المفتوحة، والمستغاث له «المظلومين» مجرور باللام المكسورة."},
+{q:"المستغاث به يُجر بلام؟",options:["مفتوحة", "مكسورة", "ساكنة", "لا يُجر بلام"],c:0,e:"تُفتح اللام مع المستغاث به تمييزًا له عن المستغاث له."},
+{q:"إذا نودي علم متبوع بكلمة «ابن» متصلة باسم علم آخر مثل «يا زيدُ بنَ عمرو» فإن «زيد» يُبنى على؟",options:["الضم، وتُنصب «ابن» على أنها صفة", "الفتح", "الكسر", "لا يُبنى بل يُعرب"],c:0,e:"يبقى المنادى الأول مبنيًا على الضم على أصله، وتُعرب «ابن» صفة منصوبة له."},
+],
+
+binaa:[
+{q:"الفعل المبني للمجهول هو الفعل الذي؟",options:["حُذف فاعله ونابه غيره في أحكامه", "لم يُذكر له مفعول به", "كان لازمًا فقط", "دل على المستقبل"],c:0,e:"يُحذف الفاعل الحقيقي ويحل محله نائب فاعل يأخذ أحكامه."},
+{q:"الاسم الذي يحل محل الفاعل بعد حذفه يسمى؟",options:["نائب الفاعل", "المفعول المطلق", "المفعول لأجله", "التمييز"],c:0,e:"هذا هو المصطلح النحوي للاسم الذي ناب عن الفاعل المحذوف."},
+{q:"نائب الفاعل يأخذ من أحكام الفاعل؟",options:["الرفع ووجوب تأخره عن الفعل", "النصب ووجوب تقدمه", "الجر", "الجزم"],c:0,e:"نائب الفاعل مرفوع دائمًا ويأتي بعد الفعل كالفاعل تمامًا."},
+{q:"لبناء الفعل الماضي الصحيح للمجهول نقوم بـ؟",options:["ضم أوله وكسر ما قبل آخره", "فتح أوله وضم آخره", "كسر أوله وفتح آخره", "تسكين أوله"],c:0,e:"هذه هي القاعدة العامة لصياغة الماضي المبني للمجهول."},
+{q:"عند بناء الفعل «كتب» للمجهول يصبح؟",options:["كُتِبَ", "كَتَبَ", "كاتِب", "كِتاب"],c:0,e:"ضُم أول الفعل وكُسر ما قبل آخره وفق القاعدة."},
+{q:"لبناء الفعل المضارع للمجهول نقوم بـ؟",options:["ضم أوله وفتح ما قبل آخره", "كسر أوله وضم آخره", "فتح أوله وكسر آخره", "حذف أوله"],c:0,e:"هذه هي القاعدة العامة لصياغة المضارع المبني للمجهول."},
+{q:"عند بناء الفعل «يكتب» للمجهول يصبح؟",options:["يُكتَب", "يَكتُب", "كاتِب", "مكتوب"],c:0,e:"ضُم أول المضارع وفُتح ما قبل آخره وفق القاعدة."},
+{q:"من أسباب حذف الفاعل الحقيقي وبناء الفعل للمجهول؟",options:["الجهل به أو الخوف منه أو العلم به أو الإيجاز", "طول الفاعل فقط", "كونه ضميرًا فقط", "كونه جمعًا فقط"],c:0,e:"هناك دواعٍ بلاغية ونحوية متعددة لحذف الفاعل."},
+{q:"إذا كان الفعل متعديًا لمفعول واحد فإن نائب الفاعل يكون؟",options:["المفعول به نفسه بعد حذف الفاعل", "ظرفًا دائمًا", "مصدرًا دائمًا", "جارًا ومجرورًا دائمًا"],c:0,e:"المفعول به الوحيد يحل محل الفاعل المحذوف ويُرفع."},
+{q:"إذا كان الفعل متعديًا لمفعولين فإن نائب الفاعل يكون؟",options:["المفعول الأول، ويبقى الثاني منصوبًا", "المفعول الثاني فقط", "كلا المفعولين معًا مرفوعين", "لا ينوب أي منهما"],c:0,e:"يقوم المفعول الأول مقام الفاعل ويظل الثاني على نصبه."},
+{q:"في «أُعطي الفقيرُ مالًا» يكون نائب الفاعل؟",options:["الفقيرُ", "مالًا", "أُعطي", "الفاعل المحذوف"],c:0,e:"الفقير هو المفعول الأول الذي ناب عن الفاعل ورُفع."},
+{q:"إذا لم يوجد مفعول به صريح يمكن أن ينوب عن الفاعل؟",options:["الظرف أو الجار والمجرور أو المصدر", "الحال فقط", "التمييز فقط", "العدد فقط"],c:0,e:"في الأفعال اللازمة يمكن أن ينوب أحد هذه العناصر عن الفاعل إذا كان مختصًا."},
+{q:"مثال نيابة الظرف عن الفاعل؟",options:["«سُهِرَ ليلٌ طويلٌ»", "«كُتِبَ الدرسُ»", "«فُهِمَ السؤالُ»", "«شُرِبَ الماءُ»"],c:0,e:"ناب الظرف المختص «ليلٌ» عن الفاعل المحذوف ورُفع."},
+{q:"مثال نيابة الجار والمجرور عن الفاعل؟",options:["«جُلِسَ في المكانِ»", "«فُهِمَ الدرسُ»", "«كُتِبَ الخطابُ»", "«شُرِبَ العصيرُ»"],c:0,e:"ناب الجار والمجرور عن الفاعل لأن الفعل لازم بلا مفعول صريح."},
+{q:"مثال نيابة المصدر عن الفاعل؟",options:["«سِيرَ سيرٌ حثيثٌ»", "«كُتِبَ الدرسُ»", "«فُهِمَ الكلامُ»", "«أُكِلَ الطعامُ»"],c:0,e:"ناب المصدر المختص «سيرٌ» عن الفاعل المحذوف."},
+{q:"الفعل الأجوف (معتل الوسط) عند بنائه للمجهول تُقلب عينه إلى؟",options:["ياء", "واو", "ألف", "همزة"],c:0,e:"مثل «قال» تصبح «قيل» بقلب الواو ياءً عند البناء للمجهول."},
+{q:"الفعل الناقص (معتل الآخر) عند بنائه للمجهول تُقلب لامه إلى؟",options:["ياء", "واو", "ألف", "همزة"],c:0,e:"مثل «دعا» تصبح «دُعِيَ» بقلب الألف ياءً عند البناء للمجهول."},
+{q:"الفعل المضعف عند بنائه للمجهول يتغير فيه؟",options:["الضبط (الحركات) فقط دون تغيير الحروف", "عدد الحروف", "الحرف الأول فقط", "لا يتغير شيء إطلاقًا"],c:0,e:"تتغير الحركات لتدل على البناء للمجهول مع بقاء الحروف كما هي."},
+{q:"الأفعال اللازمة لا تُبنى للمجهول إلا إذا؟",options:["ناب عن الفاعل ظرف أو جار ومجرور أو مصدر مختص", "كانت مضارعة فقط", "كانت أمرًا", "كانت جامدة"],c:0,e:"اللازم يحتاج لنائب فاعل غير المفعول به لعدم تعديه."},
+{q:"الفعل «ذُبِحَ» مبني للمجهول من الفعل؟",options:["ذَبَحَ", "ذَبَّحَ", "أذبَح", "تذابح"],c:0,e:"بُني الفعل الثلاثي «ذَبَحَ» للمجهول بضم أوله وكسر ما قبل آخره."},
+{q:"الفعل «يُشرَبُ» مبني للمجهول من الفعل؟",options:["يشرب (شَرِبَ)", "يُشارِب", "أشرَبَ", "استشرب"],c:0,e:"بُني المضارع «يشرب» للمجهول بضم أوله وفتح ما قبل آخره."},
+{q:"عند بناء الفعل المزيد «استخرج» للمجهول يصبح؟",options:["اُستُخرِجَ", "استَخرَجَ", "استُخرَجَ بفتح الراء", "استخرِج"],c:0,e:"تُضم أوائل حروف الزيادة ويُكسر ما قبل الآخر في الفعل المزيد."},
+{q:"في «يُحترَمُ العلماءُ» يكون نائب الفاعل؟",options:["العلماءُ", "يُحترَمُ", "لا يوجد نائب فاعل", "الفاعل المحذوف مذكور"],c:0,e:"العلماء اسم مرفوع بعد الفعل المبني للمجهول فهو نائب الفاعل."},
+{q:"حكم إعراب نائب الفاعل هو نفسه حكم؟",options:["الفاعل (الرفع)", "المفعول به (النصب)", "المضاف إليه (الجر)", "التمييز (النصب)"],c:0,e:"نائب الفاعل يُعرب دائمًا مرفوعًا كالفاعل تمامًا."},
+{q:"الفرق الجوهري بين الفاعل ونائب الفاعل هو أن نائب الفاعل؟",options:["حل محل الفاعل بعد حذفه ولم يقم بالفعل حقيقة بالضرورة", "دائمًا ضمير متصل", "لا يُرفع أبدًا", "يسبق الفعل وجوبًا"],c:0,e:"نائب الفاعل عنصر بديل يأخذ حكم الفاعل الإعرابي فقط."},
+{q:"فعل الأمر لا يُبنى للمجهول لأن؟",options:["الأمر موجَّه لمخاطب معلوم فلا يصح جهله", "الأمر لا فاعل له أصلًا", "الأمر مبني دائمًا على السكون", "الأمر لا مفعول له"],c:0,e:"يستلزم الأمر مخاطَبًا معلومًا يوجَّه إليه الطلب، فيتعارض مع فكرة حذف الفاعل للجهل به."},
+{q:"الفعل المبني للمعلوم هو الفعل الذي؟",options:["ذُكر فاعله معه", "حُذف فاعله", "لا فاعل له", "فاعله ضمير مستتر دائمًا"],c:0,e:"يقابل المبني للمجهول من حيث ذكر الفاعل الحقيقي صراحة."},
+{q:"عند تحويل «يفتحُ الحارسُ البابَ» إلى المبني للمجهول تصبح؟",options:["يُفتَحُ البابُ", "فُتِحَ الحارسُ", "يَفتَحُ البابَ", "فتَحَ البابُ"],c:0,e:"حُذف الفاعل «الحارس» وناب عنه المفعول به «الباب» فرُفع."},
+{q:"إذا جاء بعد الفعل المبني للمجهول اسم مرفوع واحد فهو؟",options:["نائب الفاعل", "المفعول المطلق", "الحال", "التمييز"],c:0,e:"الاسم المرفوع بعد الفعل المبني للمجهول هو نائب الفاعل دائمًا."},
+{q:"الفعل الذي لا يقبل البناء للمجهول مطلقًا هو؟",options:["اللازم البسيط الذي لا ظرف ولا جار ومجرور ولا مصدر مختص معه", "كل فعل ثلاثي", "كل فعل مضارع", "كل فعل مبني للمعلوم"],c:0,e:"يفتقر هذا النوع لأي عنصر يصلح لينوب عن الفاعل بعد حذفه."},
+],
+
+idafa:[
+{q:"الإضافة هي نسبة اسم إلى اسم آخر بحيث؟",options:["يُجر الثاني ويُسمى مضافًا إليه", "يُرفع الثاني ويُسمى فاعلًا", "يُنصب الثاني ويُسمى مفعولًا", "يُبنى الثاني على السكون"],c:0,e:"الإضافة تركيب إسنادي بين مضاف ومضاف إليه مجرور دائمًا."},
+{q:"حكم المضاف إليه من حيث الإعراب دائمًا؟",options:["الجر", "الرفع", "النصب", "الجزم"],c:0,e:"المضاف إليه مجرور أبدًا سواء ظهرت علامة الجر أو قُدّرت."},
+{q:"المضاف يُجرَّد وجوبًا من؟",options:["التنوين ونون المثنى وجمع المذكر السالم وأل التعريف", "الحركة الإعرابية", "حروف الجر", "علامات الترقيم"],c:0,e:"هذه علامات تتعارض مع الإضافة فيجب حذفها من المضاف."},
+{q:"مثال تجريد المضاف من التنوين؟",options:["«كتابُ الطالبِ» بدلًا من «كتابٌ الطالبِ»", "«كتابٌ للطالبِ»", "«كتابًا للطالبِ»", "«الكتابُ طالبٌ»"],c:0,e:"حُذف التنوين من «كتاب» لأنه أضيف إلى «الطالب»."},
+{q:"مثال حذف نون المثنى عند الإضافة؟",options:["«معلما المدرسةِ» بدلًا من «معلمان»", "«معلمانِ المدرسةِ»", "«معلمون المدرسةِ»", "«معلمو مدرستان»"],c:0,e:"حُذفت نون المثنى «معلمان» عند إضافته فصار «معلما»."},
+{q:"مثال حذف نون جمع المذكر السالم عند الإضافة؟",options:["«معلمو المدرسةِ» بدلًا من «معلمون»", "«معلمونَ المدرسةِ»", "«معلما المدرسةِ»", "«معلمين للمدرسةِ»"],c:0,e:"حُذفت نون الجمع «معلمون» عند إضافته فصار «معلمو»."},
+{q:"الإضافة المعنوية هي التي تفيد؟",options:["تعريف المضاف أو تخصيصه", "تخفيف اللفظ فقط", "التوكيد اللفظي", "البناء فقط"],c:0,e:"تُكسب الإضافة المعنوية المضافَ معرفة أو تخصيصًا بحسب المضاف إليه."},
+{q:"الإضافة المعنوية تفيد التعريف إذا كان المضاف إليه؟",options:["معرفة", "نكرة", "علمًا مجردًا من قرينة", "مصدرًا"],c:0,e:"إذا كان المضاف إليه معرفة اكتسب المضاف تعريفه."},
+{q:"الإضافة المعنوية تفيد التخصيص إذا كان المضاف إليه؟",options:["نكرة", "معرفة", "ضميرًا", "ظرفًا"],c:0,e:"إذا كان المضاف إليه نكرة اكتسب المضاف تخصيصًا لا تعريفًا كاملًا."},
+{q:"مثال إضافة تفيد التعريف؟",options:["«كتابُ الطالبِ» (المضاف إليه معرفة)", "«كتابُ طالبٍ» (المضاف إليه نكرة)", "«كتابٌ مفيدٌ»", "«رجلٌ حَسَنُ الخلقِ»"],c:0,e:"المضاف إليه «الطالب» معرفة فأفاد المضاف تعريفًا."},
+{q:"مثال إضافة تفيد التخصيص؟",options:["«كتابُ طالبٍ» (المضاف إليه نكرة)", "«كتابُ الطالبِ»", "«كتابُهُ»", "«يا كتابَ الطالبِ»"],c:0,e:"المضاف إليه «طالبٍ» نكرة فأفاد المضاف تخصيصًا لا تعريفًا."},
+{q:"الإضافة اللفظية تكون بإضافة؟",options:["اسم الفاعل أو المفعول أو الصفة المشبهة إلى معمولها", "اسم علم إلى اسم علم آخر", "ضمير إلى اسم", "حرف جر إلى اسم"],c:0,e:"هذا النوع من الإضافة يربط المشتق بمعموله لفظيًا."},
+{q:"الإضافة اللفظية لا تفيد تعريفًا ولا تخصيصًا وإنما تفيد؟",options:["التخفيف اللفظي فقط", "التعريف التام", "التوكيد", "البناء الدائم"],c:0,e:"غرضها التخفيف في اللفظ لا إكساب المضاف تعريفًا أو تخصيصًا حقيقيًا."},
+{q:"مثال الإضافة اللفظية؟",options:["«هذا رجلٌ حَسَنُ الخلقِ»", "«هذا كتابُ الطالبِ»", "«هذا كتابُ طالبٍ»", "«هذا كتابُهُ»"],c:0,e:"«حَسَنُ» صفة مشبهة أُضيفت إلى معمولها «الخلق» فهي إضافة لفظية."},
+{q:"عند إضافة الاسم الصحيح الآخر إلى ياء المتكلم، تُكسر آخره وتتصل به؟",options:["ياء المتكلم مباشرة مثل «كتابي»", "واو الجماعة", "ألف الاثنين", "نون التوكيد"],c:0,e:"يُكسر آخر الاسم الصحيح ثم تتصل به ياء المتكلم مباشرة."},
+{q:"عند إضافة الاسم المقصور إلى ياء المتكلم فإن ألفه؟",options:["تبقى وتُدغم الياء فيها مثل «هداي»", "تُحذف تمامًا", "تُقلب واوًا", "تُقلب همزة"],c:0,e:"تبقى الألف في الاسم المقصور وتندمج معها ياء المتكلم."},
+{q:"عند إضافة الاسم المنقوص إلى ياء المتكلم فإن ياءه؟",options:["تُدغم في ياء المتكلم مثل «قاضيّ»", "تُحذف نهائيًا", "تُقلب ألفًا", "تبقى مفردة دون إدغام"],c:0,e:"تندمج ياء الاسم المنقوص مع ياء المتكلم فتصيران ياء واحدة مشددة."},
+{q:"عند إضافة المثنى أو جمع المذكر السالم إلى ياء المتكلم تُقلب النون المحذوفة، وتُفتح الياء غالبًا مثل؟",options:["«معلميّ»", "«معلمي»", "«معلمانِي»", "«معلمونِي»"],c:0,e:"تُدغم ياء المثنى أو الجمع مع ياء المتكلم وتُفتح غالبًا."},
+{q:"المضاف إليه قد يكون اسمًا ظاهرًا أو؟",options:["ضميرًا متصلًا", "حرف جر", "فعلًا", "أداة شرط"],c:0,e:"يجوز أن يحل ضمير متصل محل الاسم الظاهر مضافًا إليه."},
+{q:"مثال إضافة الاسم إلى ضمير متصل؟",options:["«كتابُهُ» فالهاء مضاف إليه", "«كتابُ الطالبِ»", "«كتابٌ مفيدٌ»", "«يا كتابَ الطالبِ»"],c:0,e:"الهاء ضمير متصل مبني في محل جر مضاف إليه."},
+{q:"الفصل بين المضاف والمضاف إليه بفاصل أجنبي؟",options:["لا يجوز إلا لضرورة شعرية", "جائز دائمًا في النثر", "واجب في كل الحالات", "خاص بالمثنى فقط"],c:0,e:"الأصل ملازمة المضاف للمضاف إليه دون فاصل بينهما."},
+{q:"إذا أُضيف اسم إلى اسم وتبعته صفة، فإن الصفة تتبع غالبًا؟",options:["المضاف في حالته الإعرابية", "المضاف إليه دائمًا", "الفعل السابق", "لا تتبع أيًا منهما"],c:0,e:"الصفة تتبع الموصوف وهو غالبًا المضاف في مثل هذه التراكيب."},
+{q:"من أمثلة الإضافة اللفظية بالصفة المشبهة؟",options:["«رجلٌ طاهرُ القلبِ»", "«كتابُ الطالبِ»", "«كتابُ طالبٍ»", "«يا عبدَ الله»"],c:0,e:"«طاهرُ» صفة مشبهة أُضيفت إلى معمولها «القلب»."},
+{q:"بعض الظروف مثل «حين» و«إذ» قد تُضاف إلى جملة، وحكم المضاف إليه حينئذٍ؟",options:["يكون في محل جر مضاف إليه", "يكون في محل رفع خبر", "يكون في محل نصب حال", "لا محل له من الإعراب"],c:0,e:"الجملة بعد هذه الظروف تُعرب في محل جر مضاف إليه."},
+{q:"في «يومَ يقومُ الناسُ» تُعرب الجملة الفعلية بعد «يوم»؟",options:["في محل جر مضاف إليه", "في محل رفع فاعل", "في محل نصب مفعول به", "لا محل لها"],c:0,e:"الجملة بعد الظرف المضاف تكون في محل جر مضاف إليه."},
+{q:"إضافة الاسم إلى ياء المتكلم تُسمى إضافة إلى؟",options:["ضمير المتكلم", "اسم ظاهر", "جملة", "ظرف"],c:0,e:"هذا النوع خاص بإضافة الاسم إلى ضمير المتكلم «الياء»."},
+{q:"إذا أُضيف المصدر إلى فاعله، فإن مفعوله (إن وُجد) يبقى؟",options:["منصوبًا بعد المضاف إليه", "مجرورًا بالإضافة أيضًا", "مرفوعًا", "محذوفًا وجوبًا"],c:0,e:"إضافة المصدر إلى فاعله لا تمنع بقاء مفعوله منصوبًا بعده."},
+{q:"مثال إضافة المصدر إلى فاعله؟",options:["«أعجبني إكرامُ الضيفِ صاحبَ البيتِ»", "«أعجبني الإكرامُ»", "«أكرم الضيفُ صاحبَ البيتِ»", "«الضيفُ مُكرَمٌ»"],c:0,e:"«إكرامُ» مصدر أُضيف إلى فاعله «الضيف»، وبقي «صاحبَ البيت» مفعولًا منصوبًا."},
+{q:"لفظا «كلا» و«كلتا» إذا أُضيفا إلى ضمير أُعربا إعراب؟",options:["المثنى (بالألف رفعًا وبالياء نصبًا وجرًا)", "الاسم المقصور بالحركات المقدرة دائمًا", "الجمع بالواو والياء", "المفرد بالحركات الظاهرة"],c:0,e:"عند إضافتهما إلى ضمير يُعربان إعراب المثنى بالحروف."},
+{q:"لفظ «غير» و«مثل» إذا أُضيفا أفادا غالبًا؟",options:["الوصف مع بقاء حكم الإضافة", "الجزم", "البناء الدائم على الفتح", "النفي المطلق"],c:0,e:"تُستعمل هذه الألفاظ في الوصف وتبقى خاضعة لأحكام الإضافة."},
+],
+
+shart:[
+{q:"يتكون أسلوب الشرط من؟",options:["أداة شرط، وفعل شرط، وجواب شرط", "فعل وفاعل فقط", "مبتدأ وخبر فقط", "حرف جر واسم مجرور فقط"],c:0,e:"هذه الأركان الثلاثة الأساسية لتركيب الجملة الشرطية."},
+{q:"تنقسم أدوات الشرط من حيث العمل إلى؟",options:["جازمة وغير جازمة", "اسمية وحرفية فقط", "ظرفية وغير ظرفية فقط", "معربة ومبنية فقط"],c:0,e:"هذا هو التقسيم الأساسي لأدوات الشرط في العربية."},
+{q:"من أدوات الشرط الجازمة؟",options:["إن، ومن، وما، ومهما، ومتى، وأيّ", "إذا، ولو، ولولا", "كأنّ، وليت، ولعل", "قد، وسوف، ولن"],c:0,e:"هذه أشهر أدوات الشرط التي تجزم فعلين مضارعين."},
+{q:"من أدوات الشرط غير الجازمة؟",options:["إذا، ولو، ولولا، ولوما", "إن، ومن، وما", "متى، وأين، ومهما", "أيّ، وأيان، وحيثما"],c:0,e:"هذه الأدوات تفيد الشرط دون أن تجزم الفعل."},
+{q:"«إن» من أدوات الشرط الجازمة، وتُستعمل مع؟",options:["العاقل وغير العاقل (أداة عامة)", "العاقل فقط", "غير العاقل فقط", "الزمان فقط"],c:0,e:"«إن» حرف شرط عام لا يختص بالعاقل أو غيره."},
+{q:"«من» من أدوات الشرط الجازمة، وتختص بـ؟",options:["العاقل", "غير العاقل", "الزمان", "المكان"],c:0,e:"«من» اسم شرط جازم خاص بالعاقل."},
+{q:"«ما» و«مهما» من أدوات الشرط الجازمة، وتختصان بـ؟",options:["غير العاقل", "العاقل", "الزمان", "المكان"],c:0,e:"تدلان على غير العاقل، وتُجزمان فعلين مضارعين."},
+{q:"«متى» و«أيان» من أدوات الشرط الجازمة تدلان على؟",options:["الزمان", "المكان", "العاقل", "غير العاقل"],c:0,e:"هما اسما شرط جازمان ظرفيان يدلان على الزمن."},
+{q:"«أين» و«أينما» و«حيثما» من أدوات الشرط الجازمة تدل على؟",options:["المكان", "الزمان", "العاقل", "الحال"],c:0,e:"هذه الأدوات ظرفية مكانية تجزم فعلين مضارعين."},
+{q:"اسم الشرط «أيّ» يُعرب بحسب؟",options:["ما تُضاف إليه (زمانًا أو مكانًا أو عاقلًا أو غير ذلك)", "موقعها من الجملة فقط دون النظر للإضافة", "كونها فاعلًا دائمًا", "كونها مفعولًا مطلقًا دائمًا"],c:0,e:"«أيّ» أداة شرط مرنة تأخذ حكم ما تضاف إليه من زمان أو مكان أو غيرهما."},
+{q:"فعل الشرط وجوابه يُجزمان إذا كانت الأداة؟",options:["جازمة", "غير جازمة", "حرف عطف", "اسم موصول"],c:0,e:"الأدوات الجازمة فقط هي التي تجزم فعلي الشرط والجواب."},
+{q:"«إذا» أداة شرط غير جازمة تفيد وقوع الشرط غالبًا في؟",options:["المستقبل مع غلبة تحقق وقوعه", "الماضي القطعي", "الحاضر الدائم", "الاستحالة"],c:0,e:"«إذا» تفيد شرطًا محقق الوقوع غالبًا في المستقبل."},
+{q:"«لو» أداة شرط غير جازمة تفيد امتناع الجواب؟",options:["لامتناع الشرط", "لتحقق الشرط", "لتكرار الشرط", "لاستحالة الجواب فقط"],c:0,e:"«لو» حرف امتناع لامتناع؛ امتنع الجواب لامتناع وقوع الشرط."},
+{q:"مثال «لو» الشرطية؟",options:["«لو ذاكرتَ لنجحتَ» (لم يذاكر فلم ينجح)", "«إن تذاكرْ تنجحْ»", "«متى تذاكرْ تنجحْ»", "«من يذاكرْ ينجحْ»"],c:0,e:"يدل السياق على أن المذاكرة لم تحدث، فامتنع النجاح لامتناعها."},
+{q:"«لولا» أداة شرط غير جازمة تفيد امتناع الجواب؟",options:["لوجود الشرط", "لعدم وجود الشرط", "لتكرار الشرط", "لا تفيد امتناعًا"],c:0,e:"«لولا» حرف امتناع لوجود؛ امتنع الجواب بسبب وجود الشرط."},
+{q:"مثال «لولا» الشرطية؟",options:["«لولا المطرُ لجفَّت الأرضُ»", "«لو ذاكرتَ لنجحتَ»", "«إن تجتهدْ تنجحْ»", "«متى تسافرْ أسافرْ»"],c:0,e:"وجود المطر منع جفاف الأرض، فامتنع الجواب لوجود الشرط."},
+{q:"بعد «لولا» يأتي اسم يُعرب؟",options:["مبتدأ مرفوعًا وجوبًا يُحذف خبره", "فاعلًا لفعل محذوف", "مفعولًا به منصوبًا", "خبرًا لمبتدأ محذوف"],c:0,e:"الاسم بعد «لولا» مبتدأ وجوبًا وخبره محذوف وجوبًا تقديره «موجود» أو نحوه."},
+{q:"يجب اقتران جواب الشرط بالفاء إذا كان؟",options:["جملة اسمية أو فعلًا جامدًا أو مسبوقًا بأداة نفي أو طلب", "فعلًا مضارعًا صالحًا للجزم مباشرة", "مفردًا معربًا فقط", "ظرفًا فقط"],c:0,e:"هذه الحالات لا يصح فيها جزم الجواب مباشرة فتلزمها الفاء."},
+{q:"مثال اقتران جواب الشرط بالفاء لأنه جملة اسمية؟",options:["«إن تجتهدْ فالنجاحُ حليفُكَ»", "«إن تجتهدْ تنجحْ»", "«من يجتهدْ ينجحْ»", "«متى تجتهدْ تنجحْ»"],c:0,e:"الجواب جملة اسمية فوجب اقترانه بالفاء."},
+{q:"مثال اقتران جواب الشرط بالفاء لأنه جملة طلبية؟",options:["«إن حضرتَ فاجلسْ»", "«إن تحضرْ تجلسْ»", "«من يحضرْ يجلسْ»", "«ما تحضرْ نجلسْ»"],c:0,e:"الجواب فعل أمر (طلبي) فوجب اقترانه بالفاء."},
+{q:"إذا كان جواب الشرط فعلًا مضارعًا صالحًا للجزم، فإنه؟",options:["يُجزم دون حاجة إلى الفاء", "يجب اقترانه بالفاء", "يبقى مرفوعًا وجوبًا", "يُبنى على الفتح"],c:0,e:"الجواب المضارع القابل للجزم يُجزم مباشرة عطفًا على فعل الشرط."},
+{q:"إذا اقترن فعل الشرط أو جوابه بـ«قد» أو «س» أو «سوف» أو «لن» وجب اقتران الجواب بـ؟",options:["الفاء", "الواو", "ثم", "لا شيء"],c:0,e:"هذه الحروف تمنع الجزم المباشر فتستوجب الفاء رابطة."},
+{q:"إذا تقدّم على أداة الشرط ما يقتضي جوابًا (كالقسم)، فإن جواب الشرط؟",options:["يُحذف ويكون جواب القسم هو المذكور", "يبقى مذكورًا وجوبًا", "يتقدم على الشرط", "يُجزم دائمًا"],c:0,e:"يُكتفى بجواب القسم المتقدم ويُحذف جواب الشرط لدلالته عليه."},
+{q:"«مهما» تجزم فعلين مضارعين، ويُستعمل التعبير «مهما يكن من أمر» للدلالة على؟",options:["الشرط العام مهما تغيرت الأحوال", "الزمان المحدد فقط", "المكان المحدد فقط", "النفي المطلق"],c:0,e:"تعبير شائع يفيد شمول الشرط لكل الأحوال والاحتمالات."},
+{q:"حذف فعل الشرط جائز غالبًا بعد؟",options:["«إن» خاصة مع وجود قرينة تدل عليه", "«متى» فقط", "«أين» فقط", "«لولا» فقط"],c:0,e:"يجوز حذف فعل الشرط بعد «إن» إذا دل السياق عليه بوضوح."},
+{q:"مثال حذف فعل الشرط؟",options:["«من يذاكرْ فأنا معه، وإلا فلا» (والتقدير: وإلا يذاكرْ)", "«إن تذاكرْ تنجحْ»", "«متى تذاكرْ تنجحْ»", "«أينما تذاكرْ تنجحْ»"],c:0,e:"حُذف فعل الشرط بعد «إلا» لدلالة السياق السابق عليه."},
+{q:"اسم الشرط «أيّ» يُعرب مبتدأ إذا كان الفعل بعده؟",options:["لازمًا أو متعديًا استوفى مفعوله", "متعديًا لم يستوف مفعوله", "فعل أمر", "فعلًا جامدًا"],c:0,e:"إذا لم يحتج الفعل بعده إلى مفعول ينوب عنه «أيّ» تُعرب مبتدأ."},
+{q:"اسم الشرط «أيّ» يُعرب مفعولًا به إذا كان الفعل بعده؟",options:["متعديًا لم يستوف مفعوله", "لازمًا تمامًا", "فعلًا مبنيًا للمجهول", "فعل أمر لازمًا"],c:0,e:"إذا احتاج الفعل بعده إلى مفعول تسدّ «أيّ» مسده فتُعرب مفعولًا به."},
+{q:"عدد أدوات الشرط الجازمة المشهورة في كتب النحو عادة يُذكر بأنها؟",options:["إحدى عشرة أداة (إن، من، ما، مهما، متى، أيان، أين، أنّى، حيثما، كيفما، أيّ)", "خمس أدوات فقط", "ثلاث أدوات فقط", "أداة واحدة هي «إن»"],c:0,e:"هذا هو العدد المتداول لأدوات الشرط الجازمة في المدرسة النحوية."},
+{q:"إذا اجتمعت أداتا شرط متواليتان فإن الجواب يكون للأداة؟",options:["الأولى المتقدمة", "الثانية المتأخرة", "كلتيهما معًا", "لا جواب في هذه الحالة"],c:0,e:"العبرة في الجواب تكون للأداة الأولى، وتُعد الثانية وجوابها جوابًا للأولى."},
+],
+
+damaer:[
+{q:"الضمير اسم مبني يدل على متكلم أو مخاطب أو؟",options:["غائب", "مصدر", "ظرف", "حال"],c:0,e:"هذه هي الحالات الثلاث التي يدل عليها الضمير."},
+{q:"تنقسم الضمائر من حيث الظهور في اللفظ إلى؟",options:["بارزة ومستترة", "مفردة وجمع فقط", "معربة ومبنية فقط", "لازمة ومتعدية"],c:0,e:"هذا هو التقسيم الأساسي للضمائر باعتبار ظهورها."},
+{q:"الضمير البارز ينقسم بدوره إلى؟",options:["متصل ومنفصل", "مذكر ومؤنث فقط", "قريب وبعيد فقط", "أصلي وزائد فقط"],c:0,e:"هذان النوعان الرئيسيان للضمير الظاهر في اللفظ."},
+{q:"الضمير المنفصل هو الضمير الذي؟",options:["ينطق وحده ولا يتصل بما قبله", "لا يُنطق أبدًا", "يتصل بآخر الفعل دائمًا", "يُحذف دائمًا من الكلام"],c:0,e:"يستقل الضمير المنفصل بنفسه في النطق دون اتصال بكلمة أخرى."},
+{q:"من ضمائر الرفع المنفصلة؟",options:["أنا، ونحن، وأنتَ، وأنتِ، وهو، وهي وأخواتها", "إيّاي، وإيّانا، وإيّاكَ", "الهاء، والكاف، والياء", "التاء، والواو، والألف"],c:0,e:"هذه ضمائر منفصلة تُعرب في محل رفع مبتدأ أو فاعل غالبًا."},
+{q:"من ضمائر النصب المنفصلة؟",options:["إيّايَ، وإيّانا، وإيّاكَ وأخواتها", "أنا، ونحن، وأنتَ", "هو، وهي، وهم", "الهاء والكاف والياء"],c:0,e:"تُستعمل هذه الضمائر في محل نصب مفعول به عندما يتقدم على فعله أو للتخصيص."},
+{q:"الضمير المتصل هو الضمير الذي؟",options:["لا ينطق وحده بل يتصل بكلمة قبله", "ينطق مستقلًا دائمًا", "لا يُعرب أبدًا", "لا يدل على شيء"],c:0,e:"يلتصق الضمير المتصل بآخر الفعل أو الاسم أو الحرف ولا يستقل بنفسه."},
+{q:"من ضمائر الرفع المتصلة تاء الفاعل ونا الفاعلين، إضافة إلى؟",options:["واو الجماعة وألف الاثنين ونون النسوة وياء المخاطبة", "ياء المتكلم وكاف الخطاب", "هاء الغائب فقط", "نا الدالة على المفعولين فقط"],c:0,e:"هذه كلها ضمائر رفع متصلة تتصل بالأفعال."},
+{q:"من ضمائر النصب والجر المتصلة؟",options:["ياء المتكلم، وكاف الخطاب، وهاء الغائب، ونا الدالة على المفعولين", "تاء الفاعل ونا الفاعلين", "واو الجماعة وألف الاثنين", "نون النسوة"],c:0,e:"هذه الضمائر تقع في محل نصب مفعول به أو جر مضاف إليه أو اسم مجرور."},
+{q:"في «كتبتُ الدرسَ» تُعرب تاء الفاعل؟",options:["ضمير متصل مبني في محل رفع فاعل", "ضمير متصل مبني في محل نصب مفعول به", "ضمير منفصل في محل رفع مبتدأ", "حرفًا لا محل له"],c:0,e:"تاء الفاعل ضمير متصل يدل على المتكلم ويُعرب فاعلًا."},
+{q:"في «كتبنا الدرسَ» تُعرب «نا»؟",options:["ضمير متصل مبني في محل رفع فاعل", "ضمير متصل مبني في محل نصب مفعول به", "ضمير متصل مبني في محل جر مضاف إليه", "حرفًا زائدًا"],c:0,e:"«نا» هنا فاعلون قاموا بالفعل فهي في محل رفع فاعل."},
+{q:"في «أكرمَنا المعلمُ» تُعرب «نا»؟",options:["ضمير متصل مبني في محل نصب مفعول به", "ضمير متصل مبني في محل رفع فاعل", "ضمير متصل مبني في محل جر مضاف إليه", "لا محل لها من الإعراب"],c:0,e:"«نا» هنا وقع عليها فعل المعلم فهي مفعول به منصوب محلًا."},
+{q:"في «كتبوا الدرسَ» تُعرب واو الجماعة؟",options:["ضمير متصل مبني في محل رفع فاعل", "ضمير متصل مبني في محل نصب مفعول به", "ضمير متصل مبني في محل جر", "حرف عطف"],c:0,e:"واو الجماعة تدل على فاعلين قاموا بالفعل فهي في محل رفع فاعل."},
+{q:"في «الطالبان كتبا الدرسَ» تُعرب ألف الاثنين؟",options:["ضمير متصل مبني في محل رفع فاعل", "ضمير متصل مبني في محل نصب مفعول به", "ضمير متصل مبني في محل جر مضاف إليه", "علامة تثنية لا محل لها"],c:0,e:"ألف الاثنين ضمير متصل يدل على الفاعلَين ويُعرب في محل رفع فاعل."},
+{q:"في «الطالباتُ كتبنَ الدرسَ» تُعرب نون النسوة؟",options:["ضمير متصل مبني في محل رفع فاعل", "حرفًا دالًا على التأنيث لا محل له", "ضمير متصل في محل نصب مفعول به", "علامة جمع لا محل لها"],c:0,e:"نون النسوة ضمير متصل يدل على جماعة الإناث ويُعرب في محل رفع فاعل."},
+{q:"في «هذا كتابي» تُعرب ياء المتكلم؟",options:["ضمير متصل مبني في محل جر مضاف إليه", "ضمير متصل مبني في محل نصب مفعول به", "ضمير متصل مبني في محل رفع فاعل", "حرفًا زائدًا"],c:0,e:"الياء هنا مضافة إلى «كتاب» فهي في محل جر مضاف إليه."},
+{q:"في «أكرمَني المعلمُ» تُعرب ياء المتكلم؟",options:["ضمير متصل مبني في محل نصب مفعول به", "ضمير متصل مبني في محل جر مضاف إليه", "ضمير متصل مبني في محل رفع فاعل", "لا محل لها من الإعراب"],c:0,e:"وقع فعل الإكرام على المتكلم فالياء في محل نصب مفعول به."},
+{q:"في «هذا كتابُكَ» تُعرب كاف الخطاب؟",options:["ضمير متصل مبني في محل جر مضاف إليه", "ضمير متصل مبني في محل نصب مفعول به", "ضمير متصل مبني في محل رفع فاعل", "حرف خطاب لا محل له"],c:0,e:"الكاف مضافة إلى «كتاب» فهي في محل جر مضاف إليه."},
+{q:"في «هذا كتابُهُ» تُعرب هاء الغائب؟",options:["ضمير متصل مبني في محل جر مضاف إليه", "ضمير متصل مبني في محل نصب مفعول به", "ضمير متصل مبني في محل رفع فاعل", "حرفًا زائدًا"],c:0,e:"الهاء مضافة إلى «كتاب» فهي في محل جر مضاف إليه."},
+{q:"الضمير المستتر هو ضمير؟",options:["لا صورة له في اللفظ بل يُقدَّر في الذهن", "له صورة ظاهرة في اللفظ", "لا يدل على فاعل أبدًا", "يظهر فقط في الأمر"],c:0,e:"يُفهم الضمير المستتر من سياق الفعل دون أن يُنطق به."},
+{q:"ينقسم الضمير المستتر إلى؟",options:["مستتر وجوبًا ومستتر جوازًا", "متصل ومنفصل فقط", "مذكر ومؤنث فقط", "مفرد ومثنى فقط"],c:0,e:"هذا هو التقسيم الأساسي للضمير المستتر."},
+{q:"المستتر وجوبًا يكون في الفعل المضارع المسند إلى؟",options:["المتكلم المفرد أو المخاطب المفرد وفي فعل الأمر", "الغائب المفرد فقط", "جماعة الغائبين", "جماعة الإناث"],c:0,e:"لا يمكن إظهار الضمير في هذه المواضع فيبقى مستترًا وجوبًا."},
+{q:"مثال المستتر وجوبًا في المضارع للمتكلم؟",options:["«أكتبُ الدرسَ» تقديره أنا", "«محمدٌ يكتبُ الدرسَ» تقديره هو", "«كتبوا الدرسَ»", "«اكتبي الدرسَ»"],c:0,e:"الفاعل ضمير مستتر تقديره «أنا» ولا يجوز إظهاره."},
+{q:"مثال المستتر وجوبًا في فعل الأمر؟",options:["«اكتبْ الدرسَ» تقديره أنتَ", "«يكتبُ الدرسَ» تقديره هو", "«كتبتَ الدرسَ»", "«اكتبوا الدرسَ»"],c:0,e:"فاعل فعل الأمر للمفرد المخاطب ضمير مستتر وجوبًا تقديره «أنتَ»."},
+{q:"المستتر جوازًا يكون في الفعل المسند إلى؟",options:["الغائب المفرد (هو أو هي)", "المتكلم المفرد دائمًا", "المخاطب المفرد دائمًا", "جماعة المتكلمين"],c:0,e:"في هذه الحالة يجوز إظهار الفاعل اسمًا ظاهرًا بدل الضمير."},
+{q:"مثال المستتر جوازًا؟",options:["«محمدٌ كتبَ الدرسَ» تقديره هو، ويجوز إظهاره", "«أكتبُ الدرسَ» تقديره أنا", "«اكتبْ الدرسَ» تقديره أنتَ", "«اكتبي الدرسَ» تقديره أنتِ"],c:0,e:"يمكن أن يحل اسم ظاهر محل الضمير المستتر هنا دون تغيير المعنى الأساسي."},
+{q:"الفرق الجوهري بين المستتر وجوبًا والمستتر جوازًا هو أن الجائز؟",options:["يمكن أن يحل محله اسم ظاهر أو ضمير بارز دون فساد المعنى", "لا يقبل التقدير أصلًا", "يظهر دائمًا في اللفظ", "خاص بفعل الأمر فقط"],c:0,e:"في المستتر جوازًا يمكن إظهار الفاعل، بخلاف الواجب الذي لا يقبل الإظهار."},
+{q:"ضمير الفصل مثل «هو» في «محمدٌ هو الفائزُ» يُعرب؟",options:["ضمير فصل لا محل له من الإعراب", "مبتدأ", "خبرًا", "فاعلًا"],c:0,e:"يفيد ضمير الفصل التوكيد والتخصيص ولا محل له إعرابيًا."},
+{q:"ضمير الشأن مثل «هو» في «هو اللهُ أحدٌ» يُعرب؟",options:["ضمير مبني في محل رفع مبتدأ يفسره ما بعده", "ضمير فصل لا محل له", "مفعولًا به", "بدلًا من لفظ الجلالة"],c:0,e:"يُذكر ضمير الشأن ليُفسَّر بجملة بعده تبين المقصود منه."},
+{q:"جميع الضمائر مبنية لأنها؟",options:["أشبهت الحروف في افتقارها للتجدد ودلالتها الثابتة", "أسماء أعجمية", "جموع تكسير", "مصادر ميمية"],c:0,e:"شابهت الضمائر الحروف في عدم تجدد معناها فبُنيت كما تُبنى الحروف."},
+],
+
+muthanna:[
+{q:"المثنى اسم دل على اثنين أو اثنتين بزيادة؟",options:["ألف ونون أو ياء ونون في آخره", "واو ونون فقط", "تاء التأنيث", "همزة في أوله"],c:0,e:"يُصاغ المثنى بزيادة (ا ن) في حالة الرفع أو (ي ن) في حالتي النصب والجر."},
+{q:"يُرفع المثنى بـ؟",options:["الألف نيابة عن الضمة", "الواو نيابة عن الضمة", "الضمة الظاهرة", "ثبوت النون"],c:0,e:"من علامات الإعراب الفرعية أن يُرفع المثنى بالألف بدلًا من الضمة."},
+{q:"يُنصب المثنى ويُجر بـ؟",options:["الياء نيابة عن الفتحة والكسرة", "الألف في الحالتين", "الكسرة الظاهرة", "الفتحة الظاهرة"],c:0,e:"تنوب الياء عن الفتحة في النصب وعن الكسرة في الجر."},
+{q:"في «جاء الطالبان» تُعرب «الطالبان»؟",options:["فاعل مرفوع بالألف لأنه مثنى", "فاعل مرفوع بالضمة", "مبتدأ مرفوع بالألف", "نائب فاعل"],c:0,e:"فاعل مرفوع وعلامة رفعه الألف لأنه مثنى."},
+{q:"في «رأيتُ الطالبَين» تُعرب «الطالبَين»؟",options:["مفعول به منصوب بالياء لأنه مثنى", "فاعل مرفوع بالألف", "مفعول به منصوب بالفتحة", "مضاف إليه"],c:0,e:"مفعول به منصوب وعلامة نصبه الياء نيابة عن الفتحة."},
+{q:"عند إضافة المثنى إلى ما بعده تُحذف منه؟",options:["النون", "الألف أو الياء", "التاء", "الهمزة"],c:0,e:"تُحذف نون المثنى عند الإضافة، مثل «كتابا الطالبِ»."},
+{q:"في «كتابا الطالبِ جديدان» حُذفت نون «كتابا» بسبب؟",options:["الإضافة إلى الطالب", "التثنية", "النصب", "الجر"],c:0,e:"سبب حذف النون هو إضافة المثنى إلى ما بعده."},
+{q:"من الأسماء الملحقة بالمثنى وتُعرب إعرابه؟",options:["اثنان واثنتان", "أب وأخ", "أولو", "سنون"],c:0,e:"اثنان واثنتان يلحقان بالمثنى في الإعراب رغم أنهما ليسا مثنى حقيقة لمفرد."},
+{q:"«كلا وكلتا» تُعربان إعراب المثنى إذا كانتا؟",options:["مضافتين إلى ضمير", "مضافتين إلى اسم ظاهر", "مفردتين دون إضافة", "معرّفتين بأل"],c:0,e:"إذا أُضيفتا إلى ضمير أُعربتا إعراب المثنى بالألف رفعًا وبالياء نصبًا وجرًا."},
+{q:"«كلا وكلتا» إذا أُضيفتا إلى اسم ظاهر تُعربان إعراب؟",options:["الاسم المقصور بحركات مقدرة", "المثنى الكامل", "جمع المذكر السالم", "الاسم الممنوع من الصرف"],c:0,e:"في هذه الحالة تُقدَّر عليهما الحركات الثلاث لأنهما اسمان مقصوران."},
+{q:"جمع المذكر السالم يُصاغ بزيادة؟",options:["واو ونون أو ياء ونون على المفرد", "ألف ونون فقط", "تاء مربوطة", "همزة وصل"],c:0,e:"تُزاد الواو والنون في الرفع، والياء والنون في النصب والجر."},
+{q:"يُرفع جمع المذكر السالم بـ؟",options:["الواو نيابة عن الضمة", "الألف نيابة عن الضمة", "الضمة الظاهرة", "ثبوت النون"],c:0,e:"من علامات الإعراب الفرعية رفعه بالواو بدلاً من الضمة."},
+{q:"يُنصب ويُجر جمع المذكر السالم بـ؟",options:["الياء نيابة عن الفتحة والكسرة", "الألف في الحالتين", "الكسرة الظاهرة فقط", "الفتحة الظاهرة فقط"],c:0,e:"تنوب الياء عن الفتحة في النصب وعن الكسرة في الجر."},
+{q:"من شروط جمع العلم جمع مذكر سالمًا أن يكون؟",options:["لمذكر عاقل خاليًا من التاء ومن التركيب", "لمؤنث فقط", "اسم جنس", "جمع تكسير أصلاً"],c:0,e:"لا يُجمع جمعًا سالمًا العلم المؤنث أو المختوم بتاء أو المركب تركيبًا مزجيًا أو إسناديًا."},
+{q:"من شروط جمع الصفة جمعًا مذكرًا سالمًا أن تكون؟",options:["لمذكر عاقل وليست على وزن أفعل فعلاء ولا فعلان فعلى", "لغير العاقل", "مؤنثة", "جامدة لا صفة"],c:0,e:"الصفات على وزن أفعل (أحمر) أو فعلان (عطشان) لا تُجمع جمع مذكر سالمًا."},
+{q:"من الملحقات بجمع المذكر السالم وتُعرب إعرابه؟",options:["أولو، وعالَمون، وأرضون، وسنون", "أب وأخ وحم", "بنون وبنات", "هذان وهاتان"],c:0,e:"هذه الألفاظ تُعرب إعراب جمع المذكر السالم رغم أنها ليست جمعًا حقيقيًا لمفرد من لفظها."},
+{q:"في «حضر المهندسون» تُعرب «المهندسون»؟",options:["فاعل مرفوع بالواو لأنه جمع مذكر سالم", "فاعل مرفوع بالضمة", "مفعول به منصوب بالياء", "مبتدأ مرفوع بالألف"],c:0,e:"فاعل مرفوع وعلامة رفعه الواو نيابة عن الضمة."},
+{q:"في «كافأتُ المجتهدين» تُعرب «المجتهدين»؟",options:["مفعول به منصوب بالياء لأنه جمع مذكر سالم", "فاعل مرفوع بالواو", "مفعول به منصوب بالفتحة", "اسم إن منصوب بالفتحة"],c:0,e:"مفعول به منصوب وعلامة نصبه الياء نيابة عن الفتحة."},
+{q:"عند إضافة جمع المذكر السالم إلى ما بعده تُحذف منه؟",options:["النون", "الواو أو الياء", "التاء", "الهمزة"],c:0,e:"تُحذف نون الجمع عند الإضافة، مثل «معلّمو المدرسةِ»."},
+{q:"جمع المؤنث السالم يُصاغ بزيادة؟",options:["ألف وتاء على المفرد", "واو ونون", "ياء ونون", "همزة في أوله"],c:0,e:"تُزاد الألف والتاء آخر المفرد لتكوين جمع المؤنث السالم، مثل «معلمة/معلمات»."},
+{q:"يُرفع جمع المؤنث السالم بـ؟",options:["الضمة الظاهرة أو المقدرة", "الواو نيابة عن الضمة", "الألف نيابة عن الضمة", "ثبوت النون"],c:0,e:"جمع المؤنث السالم يُرفع بالضمة كالاسم المفرد."},
+{q:"يُنصب جمع المؤنث السالم بـ؟",options:["الكسرة نيابة عن الفتحة", "الفتحة الظاهرة", "الياء نيابة عن الفتحة", "الألف نيابة عن الفتحة"],c:0,e:"من العلامات الفرعية أن يُنصب جمع المؤنث السالم بالكسرة نيابة عن الفتحة."},
+{q:"يُجر جمع المؤنث السالم بـ؟",options:["الكسرة الظاهرة كالأصل", "الياء نيابة عن الكسرة", "الفتحة نيابة عن الكسرة", "الضمة الظاهرة"],c:0,e:"يُجر جمع المؤنث السالم بالكسرة الأصلية دون نيابة."},
+{q:"في «شاهدتُ المعلماتِ» تُعرب «المعلماتِ»؟",options:["مفعول به منصوب بالكسرة لأنه جمع مؤنث سالم", "مفعول به منصوب بالفتحة", "فاعل مرفوع بالضمة", "مضاف إليه مجرور"],c:0,e:"مفعول به منصوب وعلامة نصبه الكسرة نيابة عن الفتحة."},
+{q:"يُجمع جمع مؤنث سالمًا كل علم مؤنث، وكل ما ختم بـ؟",options:["تاء التأنيث أو ألف التأنيث الممدودة والمقصورة غالبًا", "ياء النسب فقط", "نون التوكيد", "همزة الوصل"],c:0,e:"هذه أشهر الأسماء التي تُجمع جمع مؤنث سالمًا."},
+{q:"المصادر التي تزيد على ثلاثة أحرف تُجمع غالبًا جمع؟",options:["مؤنث سالم", "مذكر سالم", "تكسير وجوبًا", "لا تُجمع"],c:0,e:"غالبًا ما تُجمع المصادر الزائدة على ثلاثة أحرف جمع مؤنث سالمًا."},
+{q:"الفرق الأساسي بين المثنى وجمع المذكر السالم في الإعراب هو أن المثنى يُرفع بـ؟",options:["الألف بخلاف الجمع الذي يُرفع بالواو", "الواو كالجمع تمامًا", "الضمة الظاهرة دائمًا", "لا فرق بينهما إطلاقًا"],c:0,e:"المثنى يرفع بالألف بينما جمع المذكر السالم يرفع بالواو، وهذا أبرز فارق بينهما في العلامة."},
+{q:"«هذان الطالبان مجتهدان» إعراب «هذان» هو؟",options:["اسم إشارة مبني في محل رفع مبتدأ (ملحق بالمثنى)", "مثنى حقيقي معرب", "اسم موصول", "ضمير منفصل"],c:0,e:"اسما الإشارة (هذان/هاتان) ملحقان بالمثنى في الإعراب لا مثنيان حقيقيان."},
+{q:"«اللذان واللتان» من الأسماء الموصولة الملحقة؟",options:["بالمثنى في إعرابهما", "بجمع المذكر السالم", "بجمع المؤنث السالم", "بالأسماء الخمسة"],c:0,e:"يُعرب اللذان واللتان إعراب المثنى بالألف رفعًا وبالياء نصبًا وجرًا."},
+{q:"سبب تسمية هذه الجموع والمثنى بـ«السالم» هو أن؟",options:["صورة المفرد تبقى سالمة دون تغيير عند الجمع أو التثنية", "حروفها سليمة من الإعلال دائمًا", "لا تدخلها حركات إعرابية", "تُجمع بلا زيادة"],c:0,e:"تسمى سالمة لأن بنية المفرد لا يطرأ عليها تغيير جوهري عند التثنية أو الجمع."},
+],
+
+asmaFilaKhamsa:[
+{q:"الأسماء الخمسة هي؟",options:["أب، أخ، حم، فو، ذو (وملحقة بها هَن)", "أنا، أنتَ، هو، نحن، أنتم", "هذا، هذه، ذلك، تلك، هؤلاء", "من، ما، متى، أين، كيف"],c:0,e:"هذه الأسماء الستة (ومنها هَن) تُعرف بالأسماء الخمسة وتُعرب بالحروف بشروط معينة."},
+{q:"تُعرب الأسماء الخمسة بالحروف بشرط أن تكون؟",options:["مفردة مكبَّرة مضافة لغير ياء المتكلم", "مثناة أو مجموعة", "مصغَّرة", "معرّفة بأل"],c:0,e:"إذا فُقد أحد هذه الشروط أُعربت بالحركات الظاهرة على آخرها."},
+{q:"تُرفع الأسماء الخمسة بـ؟",options:["الواو نيابة عن الضمة", "الألف نيابة عن الضمة", "الياء نيابة عن الضمة", "الضمة الظاهرة"],c:0,e:"من علاماتها الفرعية أنها تُرفع بالواو بدلاً من الضمة."},
+{q:"تُنصب الأسماء الخمسة بـ؟",options:["الألف نيابة عن الفتحة", "الواو نيابة عن الفتحة", "الياء نيابة عن الفتحة", "الفتحة الظاهرة"],c:0,e:"من علاماتها الفرعية أنها تُنصب بالألف بدلاً من الفتحة."},
+{q:"تُجر الأسماء الخمسة بـ؟",options:["الياء نيابة عن الكسرة", "الواو نيابة عن الكسرة", "الألف نيابة عن الكسرة", "الكسرة الظاهرة"],c:0,e:"من علاماتها الفرعية أنها تُجر بالياء بدلاً من الكسرة."},
+{q:"في «جاء أبو خالدٍ» تُعرب «أبو»؟",options:["فاعل مرفوع بالواو لأنه من الأسماء الخمسة", "فاعل مرفوع بالضمة", "مبتدأ مرفوع بالواو", "مضاف إليه"],c:0,e:"من الأسماء الخمسة وأُضيف إلى ما بعده فرُفع بالواو."},
+{q:"في «رأيتُ أباك» تُعرب «أبا»؟",options:["مفعول به منصوب بالألف لأنه من الأسماء الخمسة", "فاعل مرفوع بالواو", "مفعول به منصوب بالفتحة", "خبر منصوب"],c:0,e:"من الأسماء الخمسة وأُضيف إلى الكاف فنُصب بالألف."},
+{q:"في «سلّمتُ على أخيك» تُعرب «أخي»؟",options:["اسم مجرور بالياء لأنه من الأسماء الخمسة", "اسم مجرور بالكسرة", "مفعول به منصوب", "فاعل مرفوع"],c:0,e:"من الأسماء الخمسة وأُضيف إلى الكاف فجُر بالياء نيابة عن الكسرة."},
+{q:"إذا أُضيف أحد الأسماء الخمسة إلى ياء المتكلم فإنه يُعرب بـ؟",options:["حركات مقدرة على ما قبل الياء منع من ظهورها اشتغال المحل بحركة المناسبة", "الحروف كالمعتاد", "الحركات الظاهرة دائمًا", "لا يُعرب"],c:0,e:"عند الإضافة إلى ياء المتكلم يخرج الاسم عن إعرابه بالحروف ويُقدَّر إعرابه."},
+{q:"إذا لم يُضف اسم من الأسماء الخمسة إلى شيء فإنه يُعرب بـ؟",options:["الحركات الظاهرة كسائر الأسماء", "الحروف وجوبًا", "الحركات المقدرة وجوبًا", "لا يُعرب مطلقًا"],c:0,e:"شرط الإعراب بالحروف هو الإضافة، فإن انتفت أُعرب بحركات ظاهرة."},
+{q:"«ذو» من الأسماء الخمسة تأتي بمعنى؟",options:["صاحب، وتُضاف إلى اسم جنس ظاهر", "الأب", "الأخ", "الحمو"],c:0,e:"«ذو» تعني صاحب ولا تُضاف إلا إلى اسم جنس ظاهر لا إلى ضمير."},
+{q:"«حم» من الأسماء الخمسة تعني؟",options:["قريب الزوج أو الزوجة", "الأب", "صاحب الشيء", "الفم"],c:0,e:"الحمو يُستعمل للدلالة على أقارب الزوج أو الزوجة."},
+{q:"«فو» من الأسماء الخمسة تعني؟",options:["الفم، وتُعرب بالحروف بشرط تجرده من الميم", "الأنف", "اليد", "العين"],c:0,e:"إذا اتصلت به الميم (فم) أُعرب بالحركات الظاهرة لا بالحروف."},
+{q:"مؤنث «ذو» بمعنى صاحبة هو؟",options:["ذات", "ذوات", "ذوو", "ذوي"],c:0,e:"«ذات» هي المؤنث المفرد من «ذو» وتُعرب إعراب الاسم المنقوص أو بالحركات الظاهرة حسب موضعها."},
+{q:"الأفعال الخمسة هي كل مضارع اتصلت به؟",options:["ألف الاثنين أو واو الجماعة أو ياء المخاطبة", "تاء التأنيث الساكنة", "نون التوكيد فقط", "ياء المتكلم"],c:0,e:"هذا هو الضابط الذي يحدد صيغ الأفعال الخمسة."},
+{q:"تُرفع الأفعال الخمسة بـ؟",options:["ثبوت النون", "الضمة الظاهرة", "حذف النون", "الواو"],c:0,e:"من علامات الإعراب الفرعية رفع الأفعال الخمسة بثبوت النون."},
+{q:"تُنصب الأفعال الخمسة بـ؟",options:["حذف النون", "الفتحة الظاهرة", "ثبوت النون", "السكون"],c:0,e:"تُنصب الأفعال الخمسة بحذف النون من آخرها."},
+{q:"تُجزم الأفعال الخمسة بـ؟",options:["حذف النون", "السكون الظاهر", "ثبوت النون", "حذف حرف العلة"],c:0,e:"من علامات الإعراب الفرعية جزم الأفعال الخمسة بحذف النون كذلك."},
+{q:"في «الطالبان يكتبان الدرسَ» تُعرب «يكتبان»؟",options:["فعل مضارع مرفوع وعلامة رفعه ثبوت النون لأنه من الأفعال الخمسة", "فعل مضارع مرفوع بالضمة", "فعل مضارع منصوب", "فعل ماضٍ مبني"],c:0,e:"اتصلت به ألف الاثنين فصار من الأفعال الخمسة، ورفعه بثبوت النون."},
+{q:"في «لن يكتبوا الدرسَ» تُعرب «يكتبوا»؟",options:["فعل مضارع منصوب وعلامة نصبه حذف النون لأنه من الأفعال الخمسة", "فعل مضارع منصوب بالفتحة", "فعل مضارع مرفوع بثبوت النون", "فعل أمر مبني"],c:0,e:"اتصلت به واو الجماعة، ونصبه بحذف النون بعد أداة النصب «لن»."},
+{q:"في «لم تكتبي الدرسَ» تُعرب «تكتبي»؟",options:["فعل مضارع مجزوم وعلامة جزمه حذف النون لأنه من الأفعال الخمسة", "فعل مضارع مجزوم بالسكون", "فعل مضارع مرفوع بثبوت النون", "فعل ماضٍ مبني على السكون"],c:0,e:"اتصلت به ياء المخاطبة، وجزمه بحذف النون بعد أداة الجزم «لم»."},
+{q:"عند حذف نون الأفعال الخمسة نصبًا أو جزمًا، فإن الألف أو الواو أو الياء التي قبلها؟",options:["تبقى وتُعرب فاعلاً في محل رفع", "تُحذف معها", "تتحول إلى نون توكيد", "تصبح مفعولًا به"],c:0,e:"ألف الاثنين وواو الجماعة وياء المخاطبة هي الفاعل في هذه الصيغ وتبقى بعد حذف النون."},
+{q:"الفرق بين الأسماء الخمسة والأفعال الخمسة أن الأولى تُعرب بـ؟",options:["الحروف نيابة عن الحركات، والثانية بثبوت النون أو حذفها", "الحركات فقط، والثانية بالحروف", "نفس علامات الأفعال الخمسة تمامًا", "لا فرق بينهما"],c:0,e:"كل باب له علامات إعراب فرعية مختلفة عن الآخر رغم تشابه التسمية."},
+{q:"مثال على فعل من الأفعال الخمسة في حالة الرفع؟",options:["أنتما تدرسان بجدٍ", "لن تدرسا بجدٍ", "لم تدرسا بجدٍ", "ادرسا بجدٍ"],c:0,e:"الفعل مرفوع بثبوت النون لعدم وجود ناصب أو جازم قبله."},
+{q:"مثال على اسم من الأسماء الخمسة في حالة الجر؟",options:["مررتُ بأخيك", "جاء أخوك", "رأيتُ أباك", "هذا أخوك"],c:0,e:"سبقه حرف جر (الباء) فجُر بالياء نيابة عن الكسرة."},
+{q:"كلمة «فم» إذا وردت مجردة من الميم صارت من الأسماء الخمسة وتُعرب؟",options:["بالحروف كسائر الأسماء الخمسة", "بالحركات الظاهرة دائمًا", "بالحركات المقدرة دائمًا", "لا تُعرب"],c:0,e:"«فو» بلا ميم تأخذ حكم الأسماء الخمسة كاملاً."},
+{q:"إذا ثُنّي أحد الأسماء الخمسة أو جُمع فإنه يخرج عن؟",options:["الإعراب بالحروف ويأخذ إعراب المثنى أو الجمع", "أصل معناه", "كونه معربًا بالكلية", "دلالته على القرابة"],c:0,e:"شرط الإفراد أساسي في إعراب الأسماء الخمسة بالحروف."},
+{q:"«هَن» الملحقة بالأسماء الخمسة تدل على؟",options:["كناية عن اسم غير مذكور صراحة", "الأب", "الفم", "الأخ"],c:0,e:"«هَن» تُستعمل كناية عن اسم يُستهجن التصريح به وتُعرب إعراب الأسماء الخمسة."},
+{q:"العامل الذي ينصب الأفعال الخمسة أو يجزمها هو نفسه العامل الذي؟",options:["ينصب أو يجزم الفعل المضارع العادي", "يخصّ الأفعال الخمسة دون غيرها", "يرفع الأسماء الخمسة", "يجر الأسماء المفردة"],c:0,e:"أدوات النصب والجزم واحدة، وإنما تختلف علامة الإعراب الظاهرة بحسب نوع الفعل."},
+],
+
+ismFailMaful:[
+{q:"اسم الفاعل صفة تُشتق من الفعل للدلالة على؟",options:["من قام بالفعل أو اتصف به على وجه الحدوث", "زمن الفعل فقط", "مكان وقوع الفعل", "أداة تنفيذ الفعل"],c:0,e:"يدل اسم الفاعل على الذات التي وقع منها الفعل أو اتصفت به."},
+{q:"يُصاغ اسم الفاعل من الفعل الثلاثي على وزن؟",options:["فاعل", "مُفعِل", "فعّال", "مفعول"],c:0,e:"وزن (فاعل) هو الصيغة القياسية لاسم الفاعل من الثلاثي، مثل: كتب - كاتب."},
+{q:"يُصاغ اسم الفاعل من غير الثلاثي بـ؟",options:["إبدال حرف المضارعة ميمًا مضمومة وكسر ما قبل الآخر", "إضافة ألف ونون", "زيادة تاء التأنيث دائمًا", "حذف الحرف الأخير"],c:0,e:"مثل: يُخرِج ← مُخرِج، يستخرج ← مستخرِج، بكسر ما قبل الآخر."},
+{q:"اسم الفاعل من الفعل «انطلق» هو؟",options:["مُنطلِق", "مِنطلاق", "طالق", "منطلوق"],c:0,e:"طُبقت القاعدة بإبدال حرف المضارعة ميمًا وكسر ما قبل الآخر."},
+{q:"يعمل اسم الفاعل عمل فعله إذا كان بمعنى؟",options:["الحال أو الاستقبال لا الماضي", "الماضي فقط", "الأمر فقط", "أي زمن دون شرط"],c:0,e:"إذا دل اسم الفاعل على الماضي فإنه لا يعمل عمل الفعل غالبًا."},
+{q:"من شروط عمل اسم الفاعل غير المعرَّف بأل أن يعتمد على؟",options:["نفي أو استفهام أو مبتدأ أو موصوف أو ذي حال", "التنوين فقط", "الإضافة دائمًا", "التصغير"],c:0,e:"يشترط في اسم الفاعل النكرة اعتماده على أحد هذه الأمور ليعمل عمل فعله."},
+{q:"اسم الفاعل المعرَّف بأل يعمل عمل فعله؟",options:["مطلقًا دون اشتراط اعتماد ودلالته على أي زمن", "بشرط الاعتماد فقط", "بشرط النكرة", "لا يعمل مطلقًا"],c:0,e:"إذا اقترن اسم الفاعل بأل فإنه يعمل بلا قيد الاعتماد على ما قبله."},
+{q:"في «محمدٌ قارئٌ درسَه» تُعرب «درسَه»؟",options:["مفعول به لاسم الفاعل «قارئ» منصوب", "فاعل لاسم الفاعل", "خبر ثانٍ", "بدل من قارئ"],c:0,e:"عمل اسم الفاعل «قارئ» عمل فعله المضارع فنصب مفعولاً به."},
+{q:"في «هل مسافرٌ أخوك؟» تُعرب «أخوك»؟",options:["فاعل لاسم الفاعل «مسافر» مرفوع", "مفعول به", "مبتدأ مؤخر", "خبر"],c:0,e:"سبق اسم الفاعل استفهام فعمل عمل فعله ورفع فاعله."},
+{q:"اسم المفعول صفة تُشتق من الفعل للدلالة على؟",options:["من وقع عليه الفعل", "من قام بالفعل", "زمن الفعل", "أداة الفعل"],c:0,e:"يدل اسم المفعول على الذات التي وقع عليها فعل الفاعل."},
+{q:"يُصاغ اسم المفعول من الثلاثي على وزن؟",options:["مفعول", "فاعل", "فعّال", "مِفعال"],c:0,e:"وزن (مفعول) هو الصيغة القياسية لاسم المفعول من الفعل الثلاثي، مثل: كتب - مكتوب."},
+{q:"يُصاغ اسم المفعول من غير الثلاثي بـ؟",options:["إبدال حرف المضارعة ميمًا مضمومة وفتح ما قبل الآخر", "كسر ما قبل الآخر", "زيادة ياء النسب", "حذف حرف المضارعة"],c:0,e:"مثل: يُخرِج ← مُخرَج، بفتح ما قبل الآخر خلافًا لاسم الفاعل."},
+{q:"اسم المفعول من الفعل «استخرج» هو؟",options:["مستخرَج", "مستخرِج", "خارج", "مخروج"],c:0,e:"طُبقت القاعدة بإبدال حرف المضارعة ميمًا وفتح ما قبل الآخر."},
+{q:"يعمل اسم المفعول عمل الفعل المبني للمجهول فيرفع؟",options:["نائب فاعل", "فاعلاً", "مفعولين", "مبتدأ"],c:0,e:"لأنه بمعنى المبني للمجهول فإنه يرفع نائب فاعل كما يرفع الفعل نائبه."},
+{q:"في «الكتابُ مقروءٌ محتواه» تُعرب «محتواه»؟",options:["نائب فاعل لاسم المفعول «مقروء» مرفوع", "مفعول به", "فاعل", "بدل"],c:0,e:"اسم المفعول «مقروء» رفع نائب فاعل كما يرفعه الفعل المبني للمجهول."},
+{q:"من شروط عمل اسم المفعول اعتماده على نفي أو استفهام أو مبتدأ إن كان؟",options:["نكرة غير مقترنة بأل", "معرفة بأل", "مضافًا", "مصغَّرًا"],c:0,e:"كاسم الفاعل تمامًا، يشترط الاعتماد إذا لم يقترن بأل."},
+{q:"صيغ المبالغة أوزان تدل على؟",options:["تكرار وقوع الفعل من الفاعل أو قوته وكثرته", "وقوع الفعل مرة واحدة", "من وقع عليه الفعل فقط", "زمن الفعل"],c:0,e:"تفيد صيغ المبالغة الدلالة على كثرة الفعل ووصف صاحبه بالتكرار أو الشدة فيه."},
+{q:"من أوزان صيغ المبالغة؟",options:["فعّال ومِفعال وفَعول وفعيل وفَعِل", "فاعل ومفعول فقط", "أفعل التفضيل", "اسم الآلة"],c:0,e:"هذه الأوزان الخمسة الأشهر لصيغ المبالغة في اللغة العربية."},
+{q:"كلمة «غفّار» من صيغ المبالغة على وزن؟",options:["فعّال", "مِفعال", "فَعول", "فعيل"],c:0,e:"وزن (فعّال) يدل على كثرة المغفرة ومبالغتها."},
+{q:"كلمة «منحار» من صيغ المبالغة على وزن؟",options:["مِفعال", "فعّال", "فَعول", "فَعِل"],c:0,e:"وزن (مِفعال) يفيد المبالغة أيضًا، وهو من أوزانها الخمسة."},
+{q:"كلمة «صبور» من صيغ المبالغة على وزن؟",options:["فَعول", "فعّال", "مِفعال", "فعيل"],c:0,e:"وزن (فَعول) يدل على كثرة الصبر ومبالغته."},
+{q:"كلمة «رحيم» من صيغ المبالغة على وزن؟",options:["فعيل", "فَعول", "فعّال", "فَعِل"],c:0,e:"وزن (فعيل) من أوزان المبالغة، كما في اسم الله «الرحيم»."},
+{q:"كلمة «حَذِر» من صيغ المبالغة على وزن؟",options:["فَعِل", "فعيل", "فَعول", "مِفعال"],c:0,e:"وزن (فَعِل) أقل الأوزان شيوعًا لكنه يفيد المبالغة كذلك."},
+{q:"تعمل صيغ المبالغة عمل اسم الفاعل فتنصب؟",options:["مفعولاً به بالشروط نفسها", "فاعلاً فقط", "نائب فاعل فقط", "لا تعمل شيئًا"],c:0,e:"صيغ المبالغة فرع عن اسم الفاعل في الدلالة والعمل بنفس شروطه."},
+{q:"في «اللهُ غفّارٌ ذنوبَ التائبين» تُعرب «ذنوبَ»؟",options:["مفعول به لصيغة المبالغة «غفّار» منصوب", "فاعل مرفوع", "مضاف إليه", "بدل من غفّار"],c:0,e:"عملت صيغة المبالغة عمل اسم الفاعل فنصبت مفعولاً به."},
+{q:"الفرق بين اسم الفاعل واسم المفعول في المعنى هو أن الأول يدل على؟",options:["الفاعل والثاني على من وقع عليه الفعل", "الزمن والثاني على المكان", "الأداة والثاني على السبب", "لا فرق بينهما في المعنى"],c:0,e:"هذا هو الفارق الجوهري في الدلالة بين البابين."},
+{q:"إذا دل اسم الفاعل على الثبوت والاستمرار لا الحدوث فإنه يُصبح؟",options:["صفة مشبهة لا يعمل عمل الفعل غالبًا", "اسم مفعول", "صيغة مبالغة", "مصدرًا ميميًا"],c:0,e:"حين تدل الصيغة على صفة ثابتة لازمة تخرج عن حكم اسم الفاعل العامل."},
+{q:"اسم الفاعل من الفعل الأجوف «قال» هو؟",options:["قائل", "قاول", "مقول", "قوّال"],c:0,e:"تُقلب عين الفعل همزة بعد ألف اسم الفاعل في الأجوف الذي عينه واو أو ياء."},
+{q:"اسم المفعول من الفعل الأجوف «باع» هو؟",options:["مَبيع", "مَبوع", "بائع", "مُباع"],c:0,e:"يُصاغ اسم المفعول من الأجوف اليائي على وزن (مَفيع) بعد إعلال خاص."},
+{q:"اسم الفاعل من الفعل الناقص «دعا» هو؟",options:["داعٍ", "داعي", "مدعو", "دعّاء"],c:0,e:"اسم الفاعل من الناقص الذي آخره واو أو ياء يأتي منقوصًا مثل «داعٍ»."},
+],
+
+tamyizMafaeel:[
+{q:"التمييز اسم نكرة منصوب يُذكر لبيان المقصود من اسم مبهم قبله يسمى؟",options:["تمييز الذات (الملحوظ)", "المفعول المطلق", "الحال", "التمييز النسبي"],c:0,e:"يوضح تمييز الذات المقصود من اسم مبهم كالوزن أو الكيل أو العدد."},
+{q:"التمييز الذي يوضح إبهام جملة سابقة يسمى؟",options:["تمييز النسبة (الجملة)", "تمييز الذات", "المفعول لأجله", "التمييز الملحوظ"],c:0,e:"يُزيل الإبهام عن نسبة في جملة تحتمل أكثر من فاعل أو مفعول."},
+{q:"من أنواع تمييز الذات، تمييز يأتي بعد الأعداد المفردة والمركبة يُنصب أو يُجر بحسب موقع؟",options:["العدد المذكور", "الفعل السابق", "الحال", "المصدر"],c:0,e:"تمييز العدد يختلف إعرابه (مفرد منصوب أو جمع مجرور) بحسب فئة العدد."},
+{q:"تمييز العدد من 11 إلى 99 يكون؟",options:["مفردًا منصوبًا", "جمعًا مجرورًا", "مفردًا مجرورًا", "جمعًا منصوبًا"],c:0,e:"مثل «عشرون كتابًا» فالتمييز مفرد منصوب."},
+{q:"تمييز العدد من 3 إلى 10 يكون؟",options:["جمعًا مجرورًا", "مفردًا منصوبًا", "جمعًا منصوبًا", "مفردًا مجرورًا"],c:0,e:"مثل «ثلاثة كتبٍ» فالتمييز جمع مجرور بالإضافة."},
+{q:"تمييز المقادير (الوزن والكيل والمساحة) يُعرب؟",options:["اسمًا منصوبًا بعد اسم المقدار مباشرة", "فاعلًا مرفوعًا", "مضافًا إليه فقط", "خبرًا"],c:0,e:"مثل «اشتريتُ كيلو أرزًا» فالتمييز منصوب بعد اسم المقدار."},
+{q:"في «عندي رطلٌ عسلًا» تُعرب «عسلًا»؟",options:["تمييز منصوب", "فاعل مرفوع", "مبتدأ", "خبر"],c:0,e:"وضّح التمييز نوع المقدار المبهم في كلمة «رطل»."},
+{q:"في «محمدٌ أكثرُ اجتهادًا من زميله» تُعرب «اجتهادًا»؟",options:["تمييز منصوب بعد اسم التفضيل", "حال منصوب", "مفعول مطلق", "مفعول به"],c:0,e:"وضّح التمييز جهة التفضيل المبهمة في «أكثر»."},
+{q:"في «ما أجملَ الحديقةَ منظرًا» تُعرب «منظرًا»؟",options:["تمييز منصوب بعد صيغة التعجب", "فاعل صيغة التعجب", "مفعول به", "حال"],c:0,e:"وضّح التمييز الجهة التي وقع فيها التعجب."},
+{q:"في «طاب محمدٌ نفسًا» تُعرب «نفسًا»؟",options:["تمييز نسبة محول عن الفاعل منصوب", "فاعل مرفوع", "مفعول به", "حال منصوب"],c:0,e:"أصل الجملة «طابت نفسُ محمدٍ»، وحولت النسبة فصار «نفسًا» تمييزًا."},
+{q:"في «اشتعل الرأسُ شيبًا» تُعرب «شيبًا»؟",options:["تمييز نسبة محول عن الفاعل منصوب", "فاعل مرفوع", "مفعول به", "بدل"],c:0,e:"أصلها «اشتعل شيبُ الرأس»، فحُوّلت النسبة وصار «شيبًا» تمييزًا منصوبًا."},
+{q:"التمييز يكون دائمًا في صيغته الإعرابية؟",options:["نكرة منصوبة (أو مجرورة في حالتي المقادير والعدد المضاف)", "معرفة منصوبة", "معرفة مرفوعة", "نكرة مرفوعة"],c:0,e:"الأصل في التمييز النصب، ويجوز جره في مواضع كإضافة المقادير والأعداد."},
+{q:"المفعول لأجله مصدر منصوب يُذكر لبيان؟",options:["سبب وقوع الفعل والباعث عليه", "زمان الفعل", "مكان الفعل", "أداة تنفيذ الفعل"],c:0,e:"يُجيب المفعول لأجله عن سؤال «لماذا فُعل الفعل؟»."},
+{q:"من شروط المفعول لأجله أن يكون؟",options:["مصدرًا قلبيًا متحدًا مع عامله في الوقت والفاعل", "اسم ذات لا مصدر", "مصدرًا حسيًا لفعل خارجي", "جملة فعلية"],c:0,e:"يشترط في المفعول لأجله أن يكون مصدرًا قلبيًا (لا فعل جوارح) متحدًا زمنًا وفاعلًا مع الفعل قبله."},
+{q:"في «اجتهدتُ رغبةً في النجاح» تُعرب «رغبةً»؟",options:["مفعول لأجله منصوب", "مفعول به منصوب", "حال منصوب", "تمييز منصوب"],c:0,e:"بيّن المصدر «رغبة» سبب الاجتهاد فأُعرب مفعولاً لأجله."},
+{q:"في «وقف الطالبُ إجلالًا لمعلمه» تُعرب «إجلالًا»؟",options:["مفعول لأجله منصوب", "حال منصوب", "مفعول مطلق", "مفعول به"],c:0,e:"بيّن المصدر سبب الوقوف فأُعرب مفعولاً لأجله."},
+{q:"إذا فقد المصدر شرط الاتحاد في الفاعل مع عامله فإنه يُجر غالبًا بـ؟",options:["اللام", "الباء", "من", "على"],c:0,e:"عند اختلاف الفاعل يُجر المصدر بحرف يفيد التعليل بدل نصبه مفعولاً لأجله."},
+{q:"المفعول معه اسم منصوب يقع بعد؟",options:["واو المعية الدالة على المصاحبة", "واو العطف المطلقة", "واو الحال", "واو القسم"],c:0,e:"تختص واو المعية بإفادة مصاحبة ما بعدها لما قبلها في الحدث."},
+{q:"في «سرتُ والنيلَ» تُعرب «النيلَ»؟",options:["مفعول معه منصوب", "معطوف مرفوع", "حال منصوب", "مفعول به"],c:0,e:"الواو هنا واو معية تفيد المصاحبة في السير لا العطف."},
+{q:"يجب نصب الاسم بعد واو المعية (لا عطفه) في حال؟",options:["امتناع مشاركة ما قبل الواو لما بعدها في الفعل نفسه", "جواز المشاركة دومًا", "كون ما قبلها فعلاً لازمًا فقط", "كون ما بعدها ضميرًا"],c:0,e:"مثل «استوى الماءُ والخشبةَ» إذ لا يُعقل اشتراك الخشبة في فعل الاستواء، فيتعيّن النصب."},
+{q:"يجوز في الاسم بعد واو المعية النصب على المعية أو الرفع على؟",options:["العطف إذا صحّت المشاركة في الفعل", "الابتداء دائمًا", "الفاعلية المطلقة", "لا يجوز إلا النصب"],c:0,e:"إذا أمكن اشتراك الاسمين في الفعل جاز الوجهان: النصب على المعية أو العطف."},
+{q:"في «لا تنهَ عن خُلُقٍ وتأتيَ مثلَه» يظهر نصب الفعل المضارع بعد واو المعية بـ؟",options:["أنْ مضمرة وجوبًا بعد واو المعية", "لن الناصبة", "لام التعليل", "لا الناهية مباشرة"],c:0,e:"تُضمر «أنْ» وجوبًا بعد واو المعية إذا سبقها طلب، فيُنصب الفعل المضارع."},
+{q:"الفرق بين المفعول معه والحال أن المفعول معه يدل على؟",options:["مصاحبة اسم لاسم آخر في الفعل، بينما الحال يصف هيئة صاحبها", "زمن الفعل", "مكان الفعل", "سبب الفعل"],c:0,e:"المفعول معه يبيّن من شارك في الحدث، والحال يبيّن هيئة صاحبها وقت الفعل."},
+{q:"إعراب التمييز في «كم كتابًا قرأتَ؟» هو؟",options:["تمييز منصوب لأن «كم» استفهامية", "مضاف إليه مجرور", "فاعل مرفوع", "مفعول به"],c:0,e:"تمييز «كم» الاستفهامية يكون مفردًا منصوبًا وجوبًا."},
+{q:"إعراب التمييز في «كم كتابٍ قرأتَ؟» بجرّه يدل على أن «كم» هنا؟",options:["خبرية لا استفهامية", "استفهامية دائمًا", "شرطية", "زائدة"],c:0,e:"تمييز «كم» الخبرية يكون مجرورًا مفردًا أو جمعًا، بخلاف الاستفهامية."},
+{q:"يشترك التمييز والحال في كونهما؟",options:["يزيلان إبهامًا أو يوضحان هيئة، وكلاهما فضلة يمكن حذفه", "منصوبين معرفتين دائمًا", "جملتين لا مفردين", "لا يشتركان في شيء"],c:0,e:"كلاهما من الفضلات التي تكمّل المعنى دون أن تكون ركنًا أساسيًا في الجملة."},
+{q:"إعراب «حبًا» في «أحبك حبًا لا حدّ له» هو؟",options:["مفعول مطلق مؤكد للفعل", "مفعول لأجله", "مفعول معه", "تمييز"],c:0,e:"المصدر «حبًا» من لفظ الفعل نفسه فهو مفعول مطلق لا مفعول لأجله."},
+{q:"المفعول لأجله يختلف عن المفعول المطلق في أن الأول ليس من؟",options:["لفظ الفعل بل يبيّن سببه", "معنى الفعل مطلقًا", "نوع الجملة", "زمن الجملة"],c:0,e:"المفعول المطلق من لفظ الفعل أو معناه لتوكيده، أما المفعول لأجله فيبيّن السبب."},
+{q:"في «جئتُك وطلوعَ الشمسِ» يدل نصب «طلوعَ» على مفعول معه لأن المعنى؟",options:["حصل المجيء مقارنًا لوقت طلوع الشمس لا مشاركًا في الفعل", "طلوع الشمس شارك في المجيء فعليًا", "الجملة معطوفة عطف نسق", "لا يصح النصب هنا"],c:0,e:"يدل المفعول معه هنا على مصاحبة زمنية لا مشاركة حقيقية في الفعل."},
+],
+
+jumlaIsmiyyaFiliyya:[
+{q:"الجملة الاسمية هي جملة تبدأ بـ؟",options:["اسم (مبتدأ) ويليه خبر", "فعل ويليه فاعل", "حرف جر", "أداة شرط"],c:0,e:"يقوم ركنا الجملة الاسمية الأساسيان على المبتدأ والخبر."},
+{q:"الجملة الفعلية هي جملة تبدأ بـ؟",options:["فعل ويليه فاعل أو نائب فاعل", "اسم مرفوع", "حرف نفي", "ظرف زمان"],c:0,e:"يقوم ركنا الجملة الفعلية الأساسيان على الفعل وفاعله."},
+{q:"المبتدأ اسم مرفوع يقع في؟",options:["أول الجملة الاسمية غالبًا ويُخبر عنه", "وسط الجملة دائمًا", "آخر الجملة دائمًا", "جملة الصلة"],c:0,e:"الأصل في المبتدأ أن يتصدر الجملة الاسمية."},
+{q:"الخبر هو الركن الذي؟",options:["يُتمم الفائدة مع المبتدأ ويخبر عن حاله", "يدل على الفاعل", "يدل على المفعول به", "يُحذف دائمًا"],c:0,e:"لا تكتمل الفائدة من الجملة الاسمية إلا بذكر الخبر أو ما ينوب عنه."},
+{q:"من أنواع الخبر: الخبر المفرد وهو؟",options:["ما ليس جملة ولا شبه جملة، سواء كان مفردًا حقيقة أو مثنى أو جمعًا", "كلمة واحدة فقط بلا استثناء", "جملة فعلية", "جار ومجرور"],c:0,e:"يُقصد بالمفرد هنا ما قابل الجملة وشبهها، لا العدد."},
+{q:"من أنواع الخبر: الخبر الجملة، وهي إما؟",options:["جملة اسمية أو جملة فعلية لها محل رفع خبر", "شبه جملة فقط", "مصدر مؤول فقط", "حرف جر مجرد"],c:0,e:"تقع الجملة الاسمية أو الفعلية خبرًا وتكون في محل رفع."},
+{q:"من أنواع الخبر: شبه الجملة، وتشمل؟",options:["الجار والمجرور والظرف المتعلقين بمحذوف", "الفعل والفاعل فقط", "المصدر المؤول فقط", "اسم الإشارة فقط"],c:0,e:"يتعلق الجار والمجرور أو الظرف بخبر محذوف تقديره كائن أو مستقر."},
+{q:"في «العلمُ نورٌ» يُعرب «نورٌ»؟",options:["خبر مرفوع مفرد", "خبر جملة", "خبر شبه جملة", "مبتدأ ثانٍ"],c:0,e:"كلمة مفردة مرفوعة تُتمم معنى الجملة مع المبتدأ فهي خبر مفرد."},
+{q:"في «الطالبُ يجتهدُ» يُعرب «يجتهدُ»؟",options:["خبر جملة فعلية في محل رفع", "خبر مفرد", "فاعل", "حال"],c:0,e:"الجملة الفعلية بعد المبتدأ وقعت خبرًا لها محل من الإعراب."},
+{q:"في «الكتابُ على الطاولةِ» يُعرب «على الطاولةِ»؟",options:["جار ومجرور متعلقان بخبر محذوف تقديره كائن أو مستقر", "خبر مفرد", "فاعل مجرور", "بدل"],c:0,e:"شبه الجملة يتعلق بمحذوف وجوبًا يقدَّر بكلمة عامة كـ«كائن»."},
+{q:"يجب تقديم الخبر على المبتدأ إذا كان المبتدأ؟",options:["نكرة لا مسوّغ للابتداء بها إلا التأخر", "معرفة بأل", "ضميرًا منفصلاً", "علمًا"],c:0,e:"من مسوّغات الابتداء بالنكرة تأخيرها وتقديم الخبر شبه الجملة عليها."},
+{q:"يجب تقديم الخبر على المبتدأ إذا كان الخبر شبه جملة واشتمل المبتدأ على ضمير يعود على؟",options:["شيء في الخبر نفسه", "المتكلم فقط", "المخاطب فقط", "لا يوجد ضمير أصلاً"],c:0,e:"لتجنّب عود الضمير على متأخر لفظًا ورتبة يجب تقديم شبه الجملة."},
+{q:"الجملة الفعلية تتكون في أبسط صورها من؟",options:["فعل وفاعل", "فعل ومفعول به فقط", "مبتدأ وخبر", "حرف وجملة"],c:0,e:"الفعل والفاعل هما العمدة اللذان لا تكتمل بدونهما الجملة الفعلية."},
+{q:"في الجملة الفعلية المبنية للمجهول يحل محل الفاعل؟",options:["نائب الفاعل", "المفعول لأجله", "التمييز", "الحال"],c:0,e:"إذا حُذف الفاعل ناب عنه المفعول به أو غيره وسُمي نائب فاعل."},
+{q:"إذا تقدّم المفعول به على الفاعل وجوبًا فإن ترتيب الجملة يصبح؟",options:["فعل، مفعول به، فاعل", "فعل، فاعل، مفعول به دومًا", "مفعول به، فعل، فاعل", "فاعل، فعل، مفعول به"],c:0,e:"يجب تقديم المفعول إذا التبس الفاعل بالمفعول ولم يوجد قرينة تمنع اللبس إلا الترتيب."},
+{q:"الجملة التي لها محل من الإعراب هي التي؟",options:["تقع موقع مفرد يمكن تأويلها به كخبر أو حال أو مفعول به", "تبدأ الكلام ابتداءً", "جملة الصلة دائمًا", "جملة جواب القسم دائمًا"],c:0,e:"كل جملة تحل محل اسم مفرد فلها محل إعرابي بحسب موقعها."},
+{q:"من الجمل التي لا محل لها من الإعراب: الجملة؟",options:["الابتدائية المستأنفة في أول الكلام", "الواقعة خبرًا", "الواقعة حالاً", "الواقعة مفعولاً به"],c:0,e:"الجملة التي تُستأنف الكلام بها دون أن تقع موقع مفرد لا محل لها."},
+{q:"جملة الصلة (بعد الاسم الموصول) تُعرب؟",options:["لا محل لها من الإعراب لأنها جزء من الموصول", "خبرًا للموصول", "حالاً", "مفعولاً به"],c:0,e:"تكمل جملة الصلة معنى الاسم الموصول ولا تستقل بمحل إعرابي."},
+{q:"جملة جواب الشرط غير الجازم (مثل لو ولولا) تُعرب؟",options:["لا محل لها من الإعراب", "في محل جزم دائمًا", "خبرًا للمبتدأ", "حالاً منصوبة"],c:0,e:"أدوات الشرط غير الجازمة لا تؤثر في إعراب الجملتين فتبقيان بلا محل."},
+{q:"جملة جواب الشرط الجازم إذا اقترنت بالفاء تكون؟",options:["في محل جزم", "لا محل لها مطلقًا", "في محل رفع خبر", "في محل نصب حال"],c:0,e:"إذا صحّ اقتران الجواب بالفاء (لكونه جملة اسمية أو طلبية) فيكون في محل جزم."},
+{q:"الجملة الحالية (الواقعة حالاً) تكون في محل؟",options:["نصب حال", "رفع خبر", "جر مضاف إليه", "جزم جواب شرط"],c:0,e:"تصف الجملة الحالية هيئة صاحب الحال وقت وقوع الفعل، ومحلها النصب."},
+{q:"في «جاء الطالبُ يحملُ كتابَه» تُعرب جملة «يحملُ كتابَه»؟",options:["في محل نصب حال", "في محل رفع خبر", "لا محل لها", "في محل جر مضاف إليه"],c:0,e:"وصفت الجملة هيئة الطالب وقت المجيء فهي حال."},
+{q:"الجملة الواقعة مضافًا إليه بعد ظرف مثل «حين وإذ» تكون في محل؟",options:["جر مضاف إليه", "رفع فاعل", "نصب مفعول به", "لا محل لها"],c:0,e:"تُضاف الظروف الزمانية إلى جمل فتكون تلك الجمل في محل جر."},
+{q:"جملة القسم نفسها (مثل واللهِ) تُعرب؟",options:["لا محل لها من الإعراب", "في محل رفع مبتدأ", "في محل نصب حال", "في محل جزم"],c:0,e:"جملة القسم ابتدائية إنشائية لا محل لها من الإعراب."},
+{q:"جملة جواب القسم (مثل: لأجتهدنّ) تُعرب؟",options:["لا محل لها من الإعراب لأنها جواب إنشائي", "في محل رفع خبر", "في محل جزم", "في محل نصب مفعول به"],c:0,e:"تتعلق جملة جواب القسم بالقسم توكيدًا ولا محل لها إعرابيًا."},
+{q:"في «رأيتُ الهلالَ يظهرُ» تُعرب جملة «يظهرُ»؟",options:["في محل نصب حال أو مفعول به ثانٍ بحسب المعنى", "في محل رفع خبر دائمًا", "لا محل لها مطلقًا", "في محل جر"],c:0,e:"إذا كان الفعل من أفعال الحواس أمكن أن تقع الجملة مفعولاً به ثانيًا أو حالاً."},
+{q:"يمكن أن تقع الجملة الاسمية أو الفعلية مفعولاً به إذا وقعت بعد؟",options:["فعل من أفعال القول (كالقول المصرّح به)", "حرف جر فقط", "أداة شرط جازمة", "أداة نداء"],c:0,e:"مقول القول جملة تقع في محل نصب مفعول به بعد فعل القول."},
+{q:"في «قال المعلمُ: الاجتهادُ طريقُ النجاحِ» تُعرب الجملة الاسمية بعد القول؟",options:["في محل نصب مفعول به (مقول القول)", "لا محل لها من الإعراب", "في محل رفع خبر", "في محل جر"],c:0,e:"جملة مقول القول تقع مفعولاً به لفعل القول وتكون في محل نصب."},
+{q:"الفرق الأساسي بين الجملة التي لها محل والتي لا محل لها هو أن الأولى؟",options:["تقع موقع مفرد يمكن تقديره بكلمة واحدة", "تبدأ بحرف عطف دائمًا", "تحتوي فعلاً ماضيًا فقط", "لا فرق بينهما"],c:0,e:"معيار وجود المحل الإعرابي هو إمكان تأويل الجملة بمفرد يقوم مقامها."},
+],
+
+};
+
+/* ================= STATE ================= */
+let state = {
+  catId:null, list:[], idx:0, answers:[], timer:null, timeLeft:30, locked:false
+};
+const TOTAL_TIME = 30;
+
+/* ================= RENDER HOME ================= */
+const cardsGrid = document.getElementById('cardsGrid');
+CATEGORIES.forEach(cat=>{
+  const div = document.createElement('div');
+  div.className='card';
+  div.innerHTML = `
+    <div class="tag">${cat.tag}</div>
+    <h3>${cat.icon} ${cat.title}</h3>
+    <div class="meta">
+      <span>📋 ${QUESTIONS[cat.id].length} سؤال</span>
+      <span>⏱ 30 ثانية / سؤال</span>
+    </div>
+    <button class="btn">ابدأ الاختبار</button>
+  `;
+  div.querySelector('button').addEventListener('click', ()=>startQuiz(cat.id));
+  cardsGrid.appendChild(div);
+});
+
+/* ================= QUIZ LOGIC ================= */
+const homeView = document.getElementById('homeView');
+const quizView = document.getElementById('quizView');
+const resultsView = document.getElementById('resultsView');
+const breakView = document.getElementById('breakView');
+const finalView = document.getElementById('finalView');
+const PASS_THRESHOLD = 75;
+const BREAK_SECONDS = 10;
+
+/* fullExamSession stays alive across multiple startQuiz() calls while chaining categories */
+let fullExamSession = null;
+
+function startFullExam(){
+  fullExamSession = {
+    queue: CATEGORIES.map(c=>c.id),
+    index: 0,
+    overallCorrect: 0,
+    overallTotal: 0,
+    perCat: []
+  };
+  startQuiz(fullExamSession.queue[0]);
+}
+document.getElementById('startFullExamBtn').addEventListener('click', startFullExam);
+
+function shuffleArray(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+function buildQuizList(catId){
+  const original = QUESTIONS[catId];
+  const shuffledQuestions = shuffleArray(original);
+  return shuffledQuestions.map(q=>{
+    const order = shuffleArray([0,1,2,3]);        // random new position for each option index
+    const options = order.map(i=>q.options[i]);
+    const correct = order.indexOf(q.c);            // where the correct answer landed after shuffling
+    return {q:q.q, options, c:correct, e:q.e};
+  });
+}
+
+function startQuiz(catId){
+  state = {catId, list: buildQuizList(catId), idx:0, answers:[], timer:null, timeLeft:TOTAL_TIME, locked:false};
+  homeView.classList.add('hidden');
+  resultsView.classList.add('hidden');
+  breakView.classList.add('hidden');
+  finalView.classList.add('hidden');
+  quizView.classList.remove('hidden');
+  let title = CATEGORIES.find(c=>c.id===catId).title;
+  if(fullExamSession){
+    title = `${title} — (${fullExamSession.index+1} من ${fullExamSession.queue.length} — اختبار شامل)`;
+  }
+  document.getElementById('quizTitle').textContent = title;
+  renderQuestion();
+}
+
+function renderQuestion(){
+  clearInterval(state.timer);
+  state.timeLeft = TOTAL_TIME;
+  state.locked = false;
+  const q = state.list[state.idx];
+  const total = state.list.length;
+
+  document.getElementById('qNum').textContent = `السؤال ${toArabicNum(state.idx+1)} من ${toArabicNum(total)}`;
+  document.getElementById('qText').textContent = q.q;
+  document.getElementById('progressFill').style.width = `${(state.idx/total)*100}%`;
+  document.getElementById('progressLabel').textContent = `تقدمك في الاختبار: ${state.idx} من ${total}`;
+
+  const optsWrap = document.getElementById('qOptions');
+  optsWrap.innerHTML='';
+  q.options.forEach((opt,i)=>{
+    const b = document.createElement('div');
+    b.className='opt';
+    b.innerHTML = `<span class="bullet">${['أ','ب','ج','د'][i]}</span><span>${opt}</span>`;
+    b.addEventListener('click', ()=> selectAnswer(i));
+    optsWrap.appendChild(b);
+  });
+
+  const explain = document.getElementById('qExplain');
+  explain.classList.remove('show');
+  explain.innerHTML='';
+  document.getElementById('nextBtn').style.display='none';
+
+  startTimer();
+}
+
+function toArabicNum(n){
+  const map = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+  return String(n).split('').map(d=> map[+d] ?? d).join('');
+}
+
+function startTimer(){
+  const ring = document.getElementById('timerRing');
+  const R = 27, C = 2*Math.PI*R;
+  ring.style.strokeDasharray = C;
+  updateRing(1);
+  document.getElementById('timerNum').textContent = state.timeLeft;
+
+  state.timer = setInterval(()=>{
+    state.timeLeft--;
+    document.getElementById('timerNum').textContent = state.timeLeft;
+    updateRing(state.timeLeft/TOTAL_TIME);
+    if(state.timeLeft<=0){
+      clearInterval(state.timer);
+      selectAnswer(-1); // timeout, no answer
+    }
+  },1000);
+
+  function updateRing(frac){
+    ring.style.strokeDashoffset = C*(1-frac);
+    ring.style.stroke = frac>0.5 ? getCss('--good') : (frac>0.25 ? getCss('--gold') : getCss('--bad'));
+  }
+}
+function getCss(v){ return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
+
+function selectAnswer(choice){
+  if(state.locked) return;
+  state.locked = true;
+  clearInterval(state.timer);
+  const q = state.list[state.idx];
+  state.answers.push({choice, correct:q.c});
+
+  const opts = document.querySelectorAll('#qOptions .opt');
+  opts.forEach((el,i)=>{
+    el.classList.add('disabled');
+    if(i===q.c) el.classList.add('correct');
+    if(choice===i && i!==q.c) el.classList.add('wrong');
+  });
+
+  const explain = document.getElementById('qExplain');
+  explain.innerHTML = `<b>الشرح:</b> ${q.e}`;
+  explain.classList.add('show');
+
+  document.getElementById('nextBtn').style.display='inline-flex';
+}
+
+document.getElementById('nextBtn').addEventListener('click', ()=>{
+  if(state.idx < state.list.length-1){
+    state.idx++;
+    renderQuestion();
+  }else{
+    showResults();
+  }
+});
+
+document.getElementById('quitLink').addEventListener('click', ()=>{
+  clearInterval(state.timer);
+  clearInterval(state.breakTimer);
+  fullExamSession = null;
+  quizView.classList.add('hidden');
+  breakView.classList.add('hidden');
+  finalView.classList.add('hidden');
+  homeView.classList.remove('hidden');
+});
+
+/* ================= RESULTS ================= */
+function showResults(){
+  clearInterval(state.timer);
+  quizView.classList.add('hidden');
+
+  let correct=0, wrong=0, skip=0;
+  state.answers.forEach(a=>{
+    if(a.choice===-1) skip++;
+    else if(a.choice===a.correct) correct++;
+    else wrong++;
+  });
+  const total = state.list.length;
+  const pct = Math.round((correct/total)*100);
+
+  /* ---- chained full-exam mode: skip the per-category screen, go to break/final ---- */
+  if(fullExamSession){
+    fullExamSession.overallCorrect += correct;
+    fullExamSession.overallTotal += total;
+    fullExamSession.perCat.push({catId: state.catId, correct, total, pct});
+    fullExamSession.index++;
+
+    if(fullExamSession.index < fullExamSession.queue.length){
+      showBreak(correct, total, pct);
+    }else{
+      showFinalResults();
+    }
+    return;
+  }
+
+  /* ---- normal single-category results ---- */
+  resultsView.classList.remove('hidden');
+  document.getElementById('contactPrompt').classList.remove('hidden');
+  document.getElementById('scorePct').textContent = pct+'%';
+  document.getElementById('scoreWord').textContent = pct>=85 ? 'ممتاز' : pct>=70 ? 'جيد جدًا' : pct>=50 ? 'مقبول' : 'حاول مرة أخرى';
+  document.getElementById('resTitle').textContent = `نتيجتك في درس: ${CATEGORIES.find(c=>c.id===state.catId).title}`;
+  document.getElementById('statCorrect').textContent = correct;
+  document.getElementById('statWrong').textContent = wrong;
+  document.getElementById('statSkip').textContent = skip;
+
+  renderReview();
+}
+
+function renderReview(){
+  const reviewList = document.getElementById('reviewList');
+  reviewList.innerHTML = '<h3>مراجعة الإجابات</h3>';
+  state.list.forEach((q,i)=>{
+    const a = state.answers[i];
+    const ok = a.choice===a.correct;
+    const div = document.createElement('div');
+    div.className = 'rev-item ' + (ok?'ok':'no');
+    div.innerHTML = `
+      <div class="rq">${toArabicNum(i+1)}. ${q.q}</div>
+      <div class="ra">إجابتك: ${a.choice===-1 ? '⏱ لم تتم الإجابة (انتهى الوقت)' : q.options[a.choice]}</div>
+      ${!ok ? `<div class="ra">الإجابة الصحيحة: ${q.options[q.c]}</div>`:''}
+      <div class="re"><b>الشرح:</b> ${q.e}</div>
+    `;
+    reviewList.appendChild(div);
+  });
+}
+
+document.getElementById('retryBtn').addEventListener('click', ()=> startQuiz(state.catId));
+document.getElementById('homeBtn').addEventListener('click', ()=>{
+  fullExamSession = null;
+  resultsView.classList.add('hidden');
+  homeView.classList.remove('hidden');
+});
+
+/* ================= BREAK / INTERMISSION (mandatory 1 minute) ================= */
+function showBreak(correct, total, pct){
+  quizView.classList.add('hidden');
+  breakView.classList.remove('hidden');
+
+  const finishedTitle = CATEGORIES.find(c=>c.id===state.catId).title;
+  const nextCat = CATEGORIES.find(c=>c.id===fullExamSession.queue[fullExamSession.index]);
+  document.getElementById('breakPrevScore').textContent = `نتيجتك في درس «${finishedTitle}»: ${correct} من ${total} (${pct}%)`;
+  document.getElementById('breakNextTitle').textContent = `يبدأ الآن: ${nextCat.icon} ${nextCat.title}`;
+
+  speakText("صلِّ على النبي محمد");
+
+  const ring = document.getElementById('breakRing');
+  const R = 65, C = 2*Math.PI*R;
+  ring.style.strokeDasharray = C;
+  let left = BREAK_SECONDS;
+  document.getElementById('breakNum').textContent = left;
+  ring.style.strokeDashoffset = 0;
+
+  clearInterval(state.breakTimer);
+  state.breakTimer = setInterval(()=>{
+    left--;
+    document.getElementById('breakNum').textContent = left;
+    ring.style.strokeDashoffset = C*(1-left/BREAK_SECONDS);
+    if(left<=0){
+      clearInterval(state.breakTimer);
+      startQuiz(fullExamSession.queue[fullExamSession.index]);
+    }
+  },1000);
+}
+
+/* ================= FINAL COMBINED RESULTS (chained exam) ================= */
+function showFinalResults(){
+  breakView.classList.add('hidden');
+  finalView.classList.remove('hidden');
+  document.getElementById('contactPromptFinal').classList.remove('hidden');
+
+  const {overallCorrect, overallTotal, perCat} = fullExamSession;
+  const pct = Math.round((overallCorrect/overallTotal)*100);
+  const passed = pct >= PASS_THRESHOLD;
+
+  const stamp = document.getElementById('finalStamp');
+  stamp.classList.remove('pass','fail');
+  stamp.classList.add(passed ? 'pass' : 'fail');
+  document.getElementById('finalPct').textContent = pct+'%';
+  document.getElementById('finalWord').textContent = 'النتيجة الإجمالية';
+
+  const passMsg = document.getElementById('finalPassMsg');
+  passMsg.classList.remove('pass','fail');
+  passMsg.classList.add(passed ? 'pass' : 'fail');
+  passMsg.textContent = passed
+    ? `🎉 مبروك! لقد تم اجتياز الاختبار الشامل بنسبة ${pct}% (الحد الأدنى للنجاح 75%)`
+    : `😔 للأسف لم يتم اجتياز الحد الأدنى للنجاح — نسبتك ${pct}% وكانت المطلوبة 75% فأكثر. حاول مرة أخرى!`;
+
+  document.getElementById('finalCorrect').textContent = overallCorrect;
+  document.getElementById('finalWrong').textContent = overallTotal-overallCorrect;
+  document.getElementById('finalTotal').textContent = overallTotal;
+
+  const breakdown = document.getElementById('finalBreakdown');
+  breakdown.innerHTML = '';
+  perCat.forEach(r=>{
+    const cat = CATEGORIES.find(c=>c.id===r.catId);
+    const ok = r.pct>=50;
+    const row = document.createElement('div');
+    row.className = 'cat-row ' + (ok?'ok':'no');
+    row.innerHTML = `<span class="cname">${cat.icon} ${cat.title}</span><span class="cpct">${r.correct}/${r.total} — ${r.pct}%</span>`;
+    breakdown.appendChild(row);
+  });
+}
+
+document.getElementById('retryFullBtn').addEventListener('click', startFullExam);
+document.getElementById('ctaNoThanks').addEventListener('click', ()=>{
+  document.getElementById('contactPrompt').classList.add('hidden');
+});
+document.getElementById('ctaNoThanksFinal').addEventListener('click', ()=>{
+  document.getElementById('contactPromptFinal').classList.add('hidden');
+});
+document.getElementById('homeFromFinalBtn').addEventListener('click', ()=>{
+  fullExamSession = null;
+  finalView.classList.add('hidden');
+  homeView.classList.remove('hidden');
+});
+
+/* ================= TRIAL PERIOD + PASSWORD LOCK ================= */
+const TRIAL_SECONDS = 100;
+const LOCK_KEY = 'bbsata_unlocked_v1';
+const CORRECT_PASSWORD = '55555';
+
+const trialBadge = document.getElementById('trialBadge');
+const trialCount = document.getElementById('trialCount');
+const lockOverlay = document.getElementById('lockOverlay');
+const lockPassInput = document.getElementById('lockPassInput');
+const lockError = document.getElementById('lockError');
+const lockSubmitBtn = document.getElementById('lockSubmitBtn');
+
+document.getElementById('lockWaMonthly').href = waLink("عايز أشترك اشتراك شهري بـ 50 جنيه للحصول على كلمة السر لاختبارات ببساطة", WA_NUMBER);
+document.getElementById('lockWaLifetime').href = waLink("عايز أشترك اشتراك دائم بـ 100 جنيه للحصول على كلمة السر لاختبارات ببساطة", WA_NUMBER);
+
+function isUnlocked(){
+  try{ return localStorage.getItem(LOCK_KEY) === '1'; }catch(e){ return false; }
+}
+function setUnlocked(){
+  try{ localStorage.setItem(LOCK_KEY, '1'); }catch(e){}
+}
+function showLock(){
+  lockOverlay.classList.remove('hidden');
+  lockError.classList.remove('show');
+  lockPassInput.value = '';
+  setTimeout(()=> lockPassInput.focus(), 50);
+}
+function hideLock(){
+  lockOverlay.classList.add('hidden');
+}
+function tryUnlock(){
+  if(lockPassInput.value.trim() === CORRECT_PASSWORD){
+    setUnlocked();
+    hideLock();
+    trialBadge.classList.add('hidden');
+  }else{
+    lockError.classList.add('show');
+    lockPassInput.value = '';
+    lockPassInput.focus();
+  }
+}
+lockSubmitBtn.addEventListener('click', tryUnlock);
+lockPassInput.addEventListener('keydown', (e)=>{ if(e.key === 'Enter') tryUnlock(); });
+
+if(!isUnlocked()){
+  let secondsLeft = TRIAL_SECONDS;
+  trialBadge.classList.remove('hidden');
+  trialCount.textContent = secondsLeft;
+  const trialTimer = setInterval(()=>{
+    secondsLeft--;
+    if(secondsLeft <= 0){
+      clearInterval(trialTimer);
+      trialBadge.classList.add('hidden');
+      showLock();
+    }else{
+      trialCount.textContent = secondsLeft;
+    }
+  }, 1000);
+}
+</script>
+</body>
+</html>
